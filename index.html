@@ -655,11 +655,10 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 .pmr{position:relative;width:min(210px,60vw);aspect-ratio:1;margin:10px auto 0}.pmr>svg{width:100%;height:100%;transform:rotate(-90deg)}
 .pmb{fill:none;stroke:rgba(255,201,206,.15);stroke-width:7}.pmf{fill:none;stroke:url(#pmg);stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(255,90,100,.55));transition:stroke-dashoffset .5s linear}
 .pmi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.pmx{width:26px;height:26px;fill:#FFB3B9;filter:drop-shadow(0 0 7px rgba(255,90,100,.7))}.pom.run .pmx{animation:pmbeat .85s infinite}.pom:not(.run) .pmx{opacity:.55}
+.pmx{width:26px;height:26px;fill:#FFB3B9;filter:drop-shadow(0 0 7px rgba(255,90,100,.7))}.pmx.bt{animation:pmbeat .5s}.pom:not(.run) .pmx{opacity:.55}
 .pom.med .pmc{font-size:42px;margin:0;color:#FFE9EA;text-shadow:0 0 14px rgba(255,90,100,.4)}
-.ecg{direction:ltr;overflow:hidden;height:44px;margin:8px -6px 10px;border-top:1px solid rgba(255,201,206,.14);border-bottom:1px solid rgba(255,201,206,.14);background:repeating-linear-gradient(90deg,rgba(255,201,206,.06) 0 1px,transparent 1px 20px),repeating-linear-gradient(0deg,rgba(255,201,206,.06) 0 1px,transparent 1px 11px)}
-.ecg svg{display:block;width:200%;height:100%}.ecg path{fill:none;stroke:#FF8A93;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;filter:drop-shadow(0 0 3px #FF5A64);opacity:.4}
-.pom.run .ecg path{opacity:1}.pom.run .ecg svg{animation:pmecg 4s linear infinite}
+.ecg{direction:ltr;overflow:hidden;height:60px;margin:8px -6px 10px;border-top:1px solid rgba(255,201,206,.14);border-bottom:1px solid rgba(255,201,206,.14);background:repeating-linear-gradient(90deg,rgba(255,201,206,.06) 0 1px,transparent 1px 20px),repeating-linear-gradient(0deg,rgba(255,201,206,.06) 0 1px,transparent 1px 11px)}
+.ecg canvas{display:block;width:100%;height:100%}
 .pom.med .pma .rfs,.pom.med .pma .rfd{white-space:nowrap;font-size:14.5px;padding:12px 10px}
 .pom.med .pma .rfs{background:linear-gradient(135deg,#B3202D,#6E0F1A);color:#fff;box-shadow:0 4px 14px rgba(110,15,26,.55)}
 .pom.med .pma .rfd{background:#1A0A0C;color:#FFE9EA;border:1px solid #6E0F1A}
@@ -668,7 +667,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 .syb.med{border-top:3px solid #C9303B}.syb.med .syg{height:12px}.syb.med .syg i{background:repeating-linear-gradient(135deg,#C9303B 0 8px,#E8737B 8px 16px)}
 .syb.med .syc i{background:color-mix(in srgb,#C9303B 25%,var(--soft))}.syb.med .syc .td i{background:linear-gradient(180deg,#E8737B,#C9303B)}.syb.med .syr i u{background:linear-gradient(90deg,#E8737B,#C9303B)}.syb.med .syt strong{color:#C9303B}.syb.med .syl .td{color:#C9303B;font-weight:800}
 .syp{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:2px 0 8px}.syp u{display:block;width:22px;height:10px;border-radius:99px;background:linear-gradient(90deg,#C9303B 0 50%,#fff 50%);border:1px solid #C9303B;transform:rotate(-20deg);margin-inline-end:2px}.syp small{color:var(--mu);font-size:12px;margin-inline-start:4px}
-@media(prefers-reduced-motion:reduce){.pom.run .ecg svg,.pom.run .pmx,.pom.run .pmd{animation:none}}
+@media(prefers-reduced-motion:reduce){.pmx.bt,.pom.run .pmd{animation:none}}
 </style>
 </head>
 <body>
@@ -1812,7 +1811,25 @@ function nextCls(){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),mn
   if(l)return{x:l,i,d,dt:new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,+l.start.slice(0,2),+l.start.slice(3))}}return null}
 function nextBox(){const n=nextCls();if(!n)return '';const c=cntTxt(n.dt);return `<div class="nxl" style="--c:${esc(n.x.color)}"><small>⏭️ المحاضرة القادمة</small><b>${esc(n.x.subj)}</b><em class="cnt ${c[1]}">${c[0]}</em><span>${n.i===0?'اليوم':n.i===1?'غداً':RDAYS[n.d]} · ${fmtT(n.x.start)}${n.x.place?' · '+esc(n.x.place):''}</span></div>`}
 function remCls(){return `<div class="rmh"><h3>جدولي الأسبوعي</h3>${remAddBtn('cls','محاضرة')}</div>${nextBox()}<div class="vtg"><button type="button" class="${CV==='list'?'on':''}" onclick="CV='list';remRefresh()">☰ قائمة</button><button type="button" class="${CV==='grid'?'on':''}" onclick="CV='grid';remRefresh()">▦ جدول أسبوعي</button></div>`+(CV==='grid'?remGrid():remDays('cls',true))}
-const ECG=(()=>{const p='h20l4 0l4 -12l5 24l5 -30l5 22l4 -4h13l4 -3l6 0l4 3h26';return 'M0 20'+p.repeat(8)})();
+const ECGS={arr:null,w:0,h:0,x:0,u:0,T:.78,amp:1,ph:0,r:false,beat:false,raf:0,last:0,acc:0,dpr:1};
+function ecgStep(dt,run){ECGS.ph+=dt*1.4;const wander=.035*Math.sin(ECGS.ph);if(!run)return wander*.4+(Math.random()-.5)*.02;
+ ECGS.u+=dt;if(ECGS.u>=ECGS.T){ECGS.u-=ECGS.T;ECGS.T=60/(POM.mode==='f'?78:62)*(.93+Math.random()*.14);ECGS.amp=.9+Math.random()*.2;ECGS.r=false}
+ const f=ECGS.u/ECGS.T,g=(c,w)=>Math.exp(-((f-c)*(f-c))/(2*w*w));
+ let v=.11*g(.17,.034)-.13*g(.272,.01)+g(.292,.012)-.22*g(.312,.012)+.27*g(.52,.05);v*=ECGS.amp;
+ if(!ECGS.r&&f>=.292){ECGS.r=true;ECGS.beat=true}
+ return v+wander+(Math.random()-.5)*.03}
+function ecgInit(){const c=document.getElementById('ecgc');if(!c)return;const r=c.parentNode.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.max(60,Math.round(r.width)),H=Math.max(30,Math.round(r.height));
+ c.width=W*dpr;c.height=H*dpr;ECGS.dpr=dpr;if(!ECGS.arr||ECGS.w!==W){ECGS.arr=new Float32Array(W).fill(NaN);ECGS.x=0;ECGS.w=W}ECGS.h=H;ECGS.last=0;
+ if(!ECGS.raf)ECGS.raf=requestAnimationFrame(ecgLoop);ecgDraw(c)}
+function ecgLoop(ts){const c=document.getElementById('ecgc');if(!c){ECGS.raf=0;return}
+ const dt=ECGS.last?Math.min(.1,(ts-ECGS.last)/1000):0;ECGS.last=ts;const run=POM.run,step=1/120;ECGS.acc+=dt;
+ while(ECGS.acc>=step){ECGS.acc-=step;ECGS.arr[ECGS.x]=ecgStep(step,run);ECGS.x=(ECGS.x+1)%ECGS.w}
+ if(ECGS.beat){ECGS.beat=false;const hx=document.querySelector('.pmx');if(hx&&run){hx.classList.remove('bt');void hx.getBoundingClientRect();hx.classList.add('bt')}}
+ ecgDraw(c);ECGS.raf=requestAnimationFrame(ecgLoop)}
+function ecgDraw(c){const ctx=c.getContext('2d'),W=ECGS.w,H=ECGS.h,a=ECGS.arr,gap=16,run=POM.run;if(!ctx||!a)return;ctx.setTransform(ECGS.dpr,0,0,ECGS.dpr,0,0);ctx.clearRect(0,0,W,H);
+ ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.strokeStyle=POM.mode==='f'?'#FF4D5A':'#FF8A6B';ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=run?7:2;ctx.globalAlpha=run?1:.45;ctx.beginPath();
+ let pen=false,py=0;for(let k=gap;k<W;k++){const j=(ECGS.x+k)%W,v=a[j];if(v!==v){pen=false;continue}const y=H*.62-v*H*.46,x=j;if(!pen||j===0){ctx.moveTo(x,y);pen=true}else ctx.lineTo(x,y);py=y}
+ ctx.stroke();if(run){const j=(ECGS.x+W-1)%W,v=a[j];if(v===v){ctx.shadowBlur=10;ctx.fillStyle='#FFE9EA';ctx.beginPath();ctx.arc(j,H*.62-v*H*.46,2.4,0,7);ctx.fill()}}ctx.globalAlpha=1}
 const PRC=2*Math.PI*54;
 const pomTot=()=>POM.mode==='f'?1500:300;
 function pomOff(left){return (PRC*(1-Math.max(0,Math.min(1,left/pomTot())))).toFixed(1)}
@@ -1821,7 +1838,7 @@ function remStudy(){const m=POM.mode==='f',left=POM.run?Math.max(0,Math.round((P
  <div class="pmt"><button type="button" class="${m?'on':''}" onclick="pomMode('f')">💊 جرعة تركيز ٢٥</button><button type="button" class="${m?'':'on'}" onclick="pomMode('b')">☕ استراحة ٥</button></div>
  ${m?`<select class="pmsj" aria-label="المادة" onchange="POM.subj=this.value"><option value="">بدون مادة محددة</option>${slSubjects().map(x=>`<option${x===POM.subj?' selected':''}>${esc(x)}</option>`).join('')}</select>`:''}
  <div class="pmr"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="pmb" cx="60" cy="60" r="54"/><defs><linearGradient id="pmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient></defs><circle class="pmf" id="pomr" cx="60" cy="60" r="54" stroke-dasharray="${PRC.toFixed(1)}" stroke-dashoffset="${pomOff(left)}"/></svg><div class="pmi"><svg class="pmx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2 0 3.4 1.1 4 2.4h4C14.6 6.1 16 5 18 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg><div id="pomt" class="pmc">${pomFmt(left)}</div></div></div>
- <div class="ecg" aria-hidden="true"><svg viewBox="0 0 800 40" preserveAspectRatio="none"><path d="${ECG}"/></svg></div>
+ <div class="ecg" aria-hidden="true"><canvas id="ecgc"></canvas></div>${(setTimeout(ecgInit,30),'')}
  <div class="pma"><button type="button" class="rfs" onclick="pomToggle()">${POM.run?'⏸ إيقاف مؤقت':(m?'▶ ابدأ':'▶ ابدأ الاستراحة')}</button><button type="button" class="rfd" onclick="pomReset()">↺ إعادة</button></div></div>${slBox()}<div class="rmh"><h3>جدول المذاكرة</h3>${remAddBtn('study','جلسة')}</div>`+(REM.study.length?remDays('study',false):'<p class="rem-empty">ضع أوقات مذاكرتك لكل مادة لتظهر هنا وفي «اليوم».</p>')}
 function remDl(){const now=new Date(),all=REM.dl.filter(x=>dlDate(x)),act=all.filter(x=>!x.done).sort((a,b)=>dlDate(a)-dlDate(b)),late=act.filter(x=>dlDate(x)<now),up=act.filter(x=>dlDate(x)>=now),dn=all.filter(x=>x.done);
  return `<div class="rmh"><h3>اختبارات وتسليمات</h3>${remAddBtn('dl','موعد')}</div>`+(late.length?`<h4 class="rsub late">متأخرة</h4>`+late.map(dlCard).join(''):'')+(up.length?`<h4 class="rsub">القادمة</h4>`+up.map(dlCard).join(''):(late.length?'':'<p class="rem-empty">أضف مواعيد الاختبارات والتسليمات ليظهر العدّ التنازلي ويذكّرك بها.</p>'))+(dn.length?`<h4 class="rsub">المنجزة (${nA(dn.length)})</h4>`+dn.map(dlCard).join(''):'')}
@@ -2065,7 +2082,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ط</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ي</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
