@@ -1,3 +1,6 @@
+let FIRST=!!(document.getElementById('app')&&document.getElementById('app').children.length);
+const _pf=new Set();const prefetch=a=>{try{const h=a&&a.getAttribute&&a.getAttribute('href');if(!h||h[0]==='#'||/^(https?:|mailto:|tel:)/.test(h)||_pf.has(h))return;_pf.add(h);const l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l)}catch(_){}};
+['pointerenter','touchstart','focusin'].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a)prefetch(a)},{passive:true,capture:true}));
 const RID=()=>document.body.dataset.route||'home';
 const PAGE=id=>(!id||id==='home')?'index.html':id+'.html';
 function GO(id){id=String(id||'home').replace(/^#/,'');location.href=PAGE(id)}
@@ -568,7 +571,7 @@ function gpaHTML(){return ph(GPI,'حاسبة المعدل التراكمي','GPA
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lenis=null;
 if(!RM&&window.Lenis){try{lenis=new Lenis({lerp:.1,smoothWheel:true});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}catch(_){lenis=null}}
-function animIn(){if(RM||!window.gsap||quiet)return;const app=document.getElementById('app');app.style.animation='none';const a=app.querySelectorAll('.hero,.ph,.card,.row,.yc,.ai,.ann,.dly,.ss,.box,.cr,.faq,.q,.hs');gsap.from(a,{y:22,opacity:0,duration:.5,ease:'power2.out',stagger:{each:.04,amount:.5},clearProps:'transform,opacity'});const h=app.querySelector('.hero h1');if(h)gsap.from(h,{filter:'blur(8px)',y:10,opacity:0,duration:.8,ease:'power2.out',clearProps:'filter,transform,opacity'})}
+function animIn(){if(FIRST){FIRST=false;return}if(RM||!window.gsap||quiet)return;const app=document.getElementById('app');app.style.animation='none';const a=app.querySelectorAll('.hero,.ph,.card,.row,.yc,.ai,.ann,.dly,.ss,.box,.cr,.faq,.q,.hs');gsap.from(a,{y:22,opacity:0,duration:.5,ease:'power2.out',stagger:{each:.04,amount:.5},clearProps:'transform,opacity'});const h=app.querySelector('.hero h1');if(h)gsap.from(h,{filter:'blur(8px)',y:10,opacity:0,duration:.8,ease:'power2.out',clearProps:'filter,transform,opacity'})}
 function countUp(el){const t=parseFloat(el.textContent);if(RM||!window.gsap||isNaN(t))return;const dec=(el.textContent.split('.')[1]||'').length,o={v:0};gsap.to(o,{v:t,duration:.9,ease:'power2.out',onUpdate:()=>{el.textContent=o.v.toFixed(dec)}})}
 function fx(sel){document.querySelectorAll(sel+' .rb b').forEach(countUp);if(!RM&&window.gsap)gsap.from(sel+' .rb',{scale:.85,opacity:0,duration:.45,stagger:.08,ease:'back.out(1.6)',clearProps:'transform,opacity'})}
 const DATES={fnd:[],maj:[]}; // أضف تواريخ بالشكل ['الحدث','التاريخ']

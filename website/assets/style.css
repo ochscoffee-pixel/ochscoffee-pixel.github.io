@@ -539,6 +539,9 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 .sitefoot .sf-b{margin-top:16px;text-align:center;font-size:12px}
 @media(max-width:640px){.sitefoot .sf-in{grid-template-columns:1fr 1fr}.sitefoot .sf-c:first-child{grid-column:1/-1}}
 
+@keyframes pgin{from{opacity:0}}
+body{animation:pgin .22s ease both}
+@media(prefers-reduced-motion:reduce){body{animation:none}}
 @media(min-width:900px){
  html{background:var(--soft)!important}
  html::before,html::after{display:none!important}
