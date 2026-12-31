@@ -819,6 +819,7 @@ html.pvlock,html.pvlock body{overflow:hidden}
 .pvx{margin:0 auto}.pvp{position:relative;background:#fff;margin:0 0 10px;box-shadow:0 2px 10px rgba(0,0,0,.18);border-radius:4px;overflow:hidden}.pvp canvas{display:block}.pvn{position:absolute;top:6px;inset-inline-start:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 8px;border-radius:8px;direction:ltr}
 .pve{text-align:center;padding:60px 20px;color:var(--mu);font-size:15px}.pvg{display:inline-block;margin-top:10px;background:var(--p);color:#fff;border-radius:12px;padding:12px 18px;text-decoration:none;font-weight:800}
 
+.rwi.rwp{background:#f6f6f6;padding:0}.ph .ic img.rwp{width:56px;height:56px}.row .ic img.rwp{width:38px;height:38px}
 </style>
 </head>
 <body>
@@ -916,7 +917,7 @@ const MAJORS=[['nursing',NUI,'التمريض','Nursing','تمتد دراسة ا�
 ['him',HMI,'إدارة المعلومات الصحية','Health Information Management','يجمع بين تقنية المعلومات والقطاع الصحي لإدارة السجلات الطبية.']];
 const SEMS={s1:'الفصل الأول',s2:'الفصل الثاني',s3:'الفصل الثالث'};
 const B='https://ochscoffee.blogspot.com/',B2='https://ochs03coffee.blogspot.com/';
-const SEMD={s1:{k:{1:[['📖','Reading'],['✍️','Writing']]},u:B+'2022/08/blog-post_73.html',s:['Listening & Speaking','Reading & Writing','Grammar','CALL','English Vocabulary','Medical Terms','Introductory Units']},s2:{u:B+'2022/08/level-2.html',s:['Listening & Speaking','Reading & Writing','Grammar','Video','Math','Medical Terms','SRA Research','IT']},s3:{u:B+'2022/08/blog-post_7.html',h:[0,1,2,3],s:['Foundation IELTS Masterclass: Listening','Foundation IELTS Masterclass: Speaking','Foundation IELTS Masterclass: Reading','IELTS Writing Academic: A Step-by-Step Approach','Medical Terms','MRP','Seminar','IT','Math','English','IELTS'],k:{9:[['🎧','Listening'],['📖','Reading'],['🗣️','Speaking'],['✍️','Writing']]}}};
+const SEMD={s1:{k:{1:[['<img class=\"rwi rwp\" src=\"icons/reading.webp\" alt=\"Reading\">','Reading'],['<img class=\"rwi rwp\" src=\"icons/writing.webp\" alt=\"Writing\">','Writing']]},u:B+'2022/08/blog-post_73.html',s:['Listening & Speaking','Reading & Writing','Grammar','CALL','English Vocabulary','Medical Terms','Introductory Units']},s2:{u:B+'2022/08/level-2.html',s:['Listening & Speaking','Reading & Writing','Grammar','Video','Math','Medical Terms','SRA Research','IT']},s3:{u:B+'2022/08/blog-post_7.html',h:[0,1,2,3],s:['Foundation IELTS Masterclass: Listening','Foundation IELTS Masterclass: Speaking','Foundation IELTS Masterclass: Reading','IELTS Writing Academic: A Step-by-Step Approach','Medical Terms','MRP','Seminar','IT','Math','English','IELTS'],k:{9:[['🎧','Listening'],['📖','Reading'],['🗣️','Speaking'],['✍️','Writing']]}}};
 const D='https://drive.google.com/drive/folders/',DRIVE={nursing:D+'11I-HL2BL8ZramMPmRvIp7OAuG4MNRgr2?usp=sharing',pharmacy:D+'11a80BlF9vMRlEi5MRqaa0eis5L-eHZBG?usp=sharing',physio:D+'11NceeVnn0sDZAqnKWI5M6XyRLm8M_XCs?usp=sharing',imaging:D+'11_5wDS3056w4GwXrM605ovwbJVmMBw-W?usp=sharing',lab:D+'11Zaki_aiW3DGCnezc4Q66doHMyJtv-oB?usp=sharing',him:D+'11OhKQbNPY_PsDb9xWHZOu9Q4DU61_ycp?usp=sharing'};
 const ext=(i,t,d,u)=>`<a class="card" target="_blank" rel="noopener" href="${u}"><span class="ic">${i}</span><b>${t}</b><small>${d}</small></a>`;
 // عدّل هذه البيانات حسب التقويم الفعلي
@@ -2557,7 +2558,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · غ</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ف</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
