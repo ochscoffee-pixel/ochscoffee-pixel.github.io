@@ -1630,7 +1630,7 @@ const gmBank=id=>(GMB[id]||'').split('\n').map(l=>l.split('|')).filter(p=>p.leng
 const gmShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function gmQs(id,n){const bank=gmBank(id);return gmShuf(bank).slice(0,n).map(c=>{const rev=Math.random()<.3,others=gmShuf(bank.filter(x=>x.t!==c.t&&x.a!==c.a)).slice(0,3),opts=gmShuf([c].concat(others)),a=opts.indexOf(c);
  return rev?{text:'أيّ مصطلح يعني: «'+c.a+'»؟',opts:opts.map(x=>x.t),a,rev:true}:{text:'ما معنى «'+c.t+'»؟',opts:opts.map(x=>x.a),a,rev:false}})}
-const gmCfg=()=>window.__PEER_CFG||{debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}]}};
+const gmCfg=()=>window.__PEER_CFG||{debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}],iceCandidatePoolSize:4}};
 function gmLoad(){return new Promise((res,rej)=>{if(window.Peer)return res();const s=document.createElement('script');s.src=window.__PEER_SRC||'peerjs.min.js';s.onload=()=>window.Peer?res():rej();s.onerror=()=>{if(s.dataset.f)return rej();const f=document.createElement('script');f.dataset.f=1;f.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';f.onload=()=>window.Peer?res():rej();f.onerror=()=>rej();document.head.appendChild(f)};document.head.appendChild(s)})}
 function gmR(){const e=document.getElementById('gmroot');if(e)e.innerHTML=gmView();document.body.classList.toggle('gmon',/^(game|play-)/.test(RID()));document.body.classList.toggle('gmlive',!!G&&['q','res','count','board','wait2','final'].includes(G.phase))}
 const gmClean=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,n);
@@ -1693,7 +1693,7 @@ async function gmJoin(code,name){
  code=String(code||'').replace(/\D/g,'');name=gmClean(name,20);if(code.length!==6)return toast('اكتب كود اللعبة (6 أرقام)');if(!name)return toast('اكتب اسمك');
  G={role:'player',phase:'conn',code,name,peer:null,conn:null,slots:{},major:null,q:null,res:null,board:[],answered:false,msg:''};gmR();
  try{await gmLoad()}catch(_){return gmErr('تعذّر تحميل مكتبة الاتصال. تحقق من الإنترنت ثم أعد المحاولة.')}
- const me=G,fail=m=>{if(G===me)gmErr(m)},to=setTimeout(()=>fail('تعذّر الاتصال بالمقدّم. تأكد من الكود وأنكما متصلان بالإنترنت.'),15000);
+ const me=G,fail=m=>{if(G===me)gmErr(m)},to=setTimeout(()=>fail('تعذّر الاتصال بالمقدّم. جرّب الاتصال بنفس شبكة الواي فاي التي يستخدمها المقدّم، أو أعد المحاولة.'),25000);
  const p=new Peer(undefined,gmCfg());me.peer=p;
  p.on('open',()=>{const c=p.connect('ochs-'+code,{reliable:true,serialization:'json'});me.conn=c;
   c.on('open',()=>{clearTimeout(to);c.send({t:'join',name})});c.on('data',d=>{if(G===me)gmPMsg(d)});
@@ -2029,7 +2029,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · هـ</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · و</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
