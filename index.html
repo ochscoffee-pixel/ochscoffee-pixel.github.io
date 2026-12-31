@@ -644,30 +644,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 .gmrw{display:flex;align-items:center;gap:10px;margin:8px 0}.gmk{flex:0 0 32px;text-align:center;font-size:20px;font-weight:800}.gmbx{flex:1;position:relative;background:var(--soft);border-radius:12px;overflow:hidden;min-height:44px}.gmbx i{position:absolute;inset:0 auto 0 0;right:0;left:auto;background:color-mix(in srgb,var(--p) 25%,transparent);border-radius:12px}.gmbn{position:relative;padding:6px 12px;display:flex;flex-direction:column}.gmbn b{font-size:14px}.gmbn small{font-size:11.5px;color:var(--mu)}.gmrw em{flex:0 0 66px;font-style:normal;font-weight:800;color:var(--p);text-align:left}.gmrw em small{display:block;color:var(--ok);font-size:11.5px}
 .gmpod{text-align:center}.gmpd{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-top:10px}.gmpd>div{flex:1;border-radius:14px 14px 0 0;padding:10px 4px;background:var(--soft)}.gmpd .p1{min-height:170px;background:linear-gradient(#F6C945,#E0A800);color:#3a2b00}.gmpd .p2{min-height:140px;background:linear-gradient(#D5D9E3,#B0B7C8);color:#222}.gmpd .p3{min-height:120px;background:linear-gradient(#D9A072,#B9783F);color:#2d1700}.gmpd span{font-size:30px;display:block}.gmpd b{display:block;font-size:14px}.gmpd small{display:block;font-size:11.5px;opacity:.85}.gmpd em{font-style:normal;font-weight:800;font-size:16px;display:block;margin-top:4px}
 @media(max-width:899px){body.gmon.gmlive .ph{display:none}body.gmon #tabs,body.gmon #ig,body.gmon #cbfab{display:none!important}}
-
-/* ===== medical-themed pomodoro (red gradient) ===== */
-.pom.med{--g1:#FF9AA2;--g2:#E5303F;background:radial-gradient(120% 100% at 50% 0%,#141011 0%,#050505 60%,#000 100%);border:1px solid #2A1114;box-shadow:0 8px 22px rgba(0,0,0,.45);position:relative;overflow:hidden;color:#FFE9EA}
-.pom.med.rst{--g1:#FFD6C8;--g2:#FF8A6B;background:radial-gradient(120% 100% at 50% 0%,#17110F 0%,#060505 60%,#000 100%);border-color:#2D1815}
-.pmh{display:flex;align-items:center;gap:8px;margin-bottom:10px;text-align:right}.pmh b{flex:1;font-size:15px;color:#FFE9EA}.pmh small{font-size:11.5px;color:#FFC9CE;border:1px solid rgba(255,201,206,.45);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.pmd{width:9px;height:9px;border-radius:50%;background:rgba(255,201,206,.35)}.pom.run .pmd{background:#FF6B76;box-shadow:0 0 8px #FF6B76;animation:pmblink 1s infinite}
-.pom.med .pmt{flex-wrap:nowrap}.pom.med .pmt button{white-space:nowrap;font-size:13px;padding:7px 12px;border-color:rgba(255,201,206,.4);color:#FFE9EA}
-.pom.med .pmt button.on{background:linear-gradient(135deg,#B3202D,#6E0F1A);color:#fff;border-color:transparent;font-weight:700}
-.pmr{position:relative;width:min(210px,60vw);aspect-ratio:1;margin:10px auto 0}.pmr>svg{width:100%;height:100%;transform:rotate(-90deg)}
-.pmb{fill:none;stroke:rgba(255,201,206,.15);stroke-width:7}.pmf{fill:none;stroke:url(#pmg);stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(255,90,100,.55));transition:stroke-dashoffset .5s linear}
-.pmi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.pmx{width:26px;height:26px;fill:#FFB3B9;filter:drop-shadow(0 0 7px rgba(255,90,100,.7))}.pmx.bt{animation:pmbeat .5s}.pom:not(.run) .pmx{opacity:.55}
-.pom.med .pmc{font-size:42px;margin:0;color:#FFE9EA;text-shadow:0 0 14px rgba(255,90,100,.4)}
-.ecg{direction:ltr;overflow:hidden;height:60px;margin:8px -6px 10px;border-top:1px solid rgba(255,201,206,.14);border-bottom:1px solid rgba(255,201,206,.14);background:repeating-linear-gradient(90deg,rgba(255,201,206,.06) 0 1px,transparent 1px 20px),repeating-linear-gradient(0deg,rgba(255,201,206,.06) 0 1px,transparent 1px 11px)}
-.ecg canvas{display:block;width:100%;height:100%}
-.pom.med .pma .rfs,.pom.med .pma .rfd{white-space:nowrap;font-size:14.5px;padding:12px 10px}
-.pom.med .pma .rfs{background:linear-gradient(135deg,#B3202D,#6E0F1A);color:#fff;box-shadow:0 4px 14px rgba(110,15,26,.55)}
-.pom.med .pma .rfd{background:#1A0A0C;color:#FFE9EA;border:1px solid #6E0F1A}
-.pom.med .pmsj{border-color:rgba(255,201,206,.4);background:rgba(255,201,206,.1);color:#FFE9EA}
-@keyframes pmecg{to{transform:translateX(-50%)}}@keyframes pmbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.28)}30%{transform:scale(1)}45%{transform:scale(1.18)}}@keyframes pmblink{50%{opacity:.25}}
-.syb.med{border-top:3px solid #C9303B}.syb.med .syg{height:12px}.syb.med .syg i{background:repeating-linear-gradient(135deg,#C9303B 0 8px,#E8737B 8px 16px)}
-.syb.med .syc i{background:color-mix(in srgb,#C9303B 25%,var(--soft))}.syb.med .syc .td i{background:linear-gradient(180deg,#E8737B,#C9303B)}.syb.med .syr i u{background:linear-gradient(90deg,#E8737B,#C9303B)}.syb.med .syt strong{color:#C9303B}.syb.med .syl .td{color:#C9303B;font-weight:800}
-.syp{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:2px 0 8px}.syp u{display:block;width:22px;height:10px;border-radius:99px;background:linear-gradient(90deg,#C9303B 0 50%,#fff 50%);border:1px solid #C9303B;transform:rotate(-20deg);margin-inline-end:2px}.syp small{color:var(--mu);font-size:12px;margin-inline-start:4px}
-@media(prefers-reduced-motion:reduce){.pmx.bt,.pom.run .pmd{animation:none}}
 </style>
 </head>
 <body>
@@ -1811,35 +1787,7 @@ function nextCls(){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),mn
   if(l)return{x:l,i,d,dt:new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,+l.start.slice(0,2),+l.start.slice(3))}}return null}
 function nextBox(){const n=nextCls();if(!n)return '';const c=cntTxt(n.dt);return `<div class="nxl" style="--c:${esc(n.x.color)}"><small>⏭️ المحاضرة القادمة</small><b>${esc(n.x.subj)}</b><em class="cnt ${c[1]}">${c[0]}</em><span>${n.i===0?'اليوم':n.i===1?'غداً':RDAYS[n.d]} · ${fmtT(n.x.start)}${n.x.place?' · '+esc(n.x.place):''}</span></div>`}
 function remCls(){return `<div class="rmh"><h3>جدولي الأسبوعي</h3>${remAddBtn('cls','محاضرة')}</div>${nextBox()}<div class="vtg"><button type="button" class="${CV==='list'?'on':''}" onclick="CV='list';remRefresh()">☰ قائمة</button><button type="button" class="${CV==='grid'?'on':''}" onclick="CV='grid';remRefresh()">▦ جدول أسبوعي</button></div>`+(CV==='grid'?remGrid():remDays('cls',true))}
-const ECGS={arr:null,w:0,h:0,x:0,u:0,T:.78,amp:1,ph:0,r:false,beat:false,raf:0,last:0,acc:0,dpr:1};
-function ecgStep(dt,run){ECGS.ph+=dt*1.4;const wander=.035*Math.sin(ECGS.ph);if(!run)return wander*.4+(Math.random()-.5)*.02;
- ECGS.u+=dt;if(ECGS.u>=ECGS.T){ECGS.u-=ECGS.T;ECGS.T=60/(POM.mode==='f'?78:62)*(.93+Math.random()*.14);ECGS.amp=.9+Math.random()*.2;ECGS.r=false}
- const f=ECGS.u/ECGS.T,g=(c,w)=>Math.exp(-((f-c)*(f-c))/(2*w*w));
- let v=.11*g(.17,.034)-.13*g(.272,.01)+g(.292,.012)-.22*g(.312,.012)+.27*g(.52,.05);v*=ECGS.amp;
- if(!ECGS.r&&f>=.292){ECGS.r=true;ECGS.beat=true}
- return v+wander+(Math.random()-.5)*.03}
-function ecgInit(){const c=document.getElementById('ecgc');if(!c)return;const r=c.parentNode.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.max(60,Math.round(r.width)),H=Math.max(30,Math.round(r.height));
- c.width=W*dpr;c.height=H*dpr;ECGS.dpr=dpr;if(!ECGS.arr||ECGS.w!==W){ECGS.arr=new Float32Array(W).fill(NaN);ECGS.x=0;ECGS.w=W}ECGS.h=H;ECGS.last=0;
- if(!ECGS.raf)ECGS.raf=requestAnimationFrame(ecgLoop);ecgDraw(c)}
-function ecgLoop(ts){const c=document.getElementById('ecgc');if(!c){ECGS.raf=0;return}
- const dt=ECGS.last?Math.min(.1,(ts-ECGS.last)/1000):0;ECGS.last=ts;const run=POM.run,step=1/120;ECGS.acc+=dt;
- while(ECGS.acc>=step){ECGS.acc-=step;ECGS.arr[ECGS.x]=ecgStep(step,run);ECGS.x=(ECGS.x+1)%ECGS.w}
- if(ECGS.beat){ECGS.beat=false;const hx=document.querySelector('.pmx');if(hx&&run){hx.classList.remove('bt');void hx.getBoundingClientRect();hx.classList.add('bt')}}
- ecgDraw(c);ECGS.raf=requestAnimationFrame(ecgLoop)}
-function ecgDraw(c){const ctx=c.getContext('2d'),W=ECGS.w,H=ECGS.h,a=ECGS.arr,gap=16,run=POM.run;if(!ctx||!a)return;ctx.setTransform(ECGS.dpr,0,0,ECGS.dpr,0,0);ctx.clearRect(0,0,W,H);
- ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.strokeStyle=POM.mode==='f'?'#FF4D5A':'#FF8A6B';ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=run?7:2;ctx.globalAlpha=run?1:.45;ctx.beginPath();
- let pen=false,py=0;for(let k=gap;k<W;k++){const j=(ECGS.x+k)%W,v=a[j];if(v!==v){pen=false;continue}const y=H*.62-v*H*.46,x=j;if(!pen||j===0){ctx.moveTo(x,y);pen=true}else ctx.lineTo(x,y);py=y}
- ctx.stroke();if(run){const j=(ECGS.x+W-1)%W,v=a[j];if(v===v){ctx.shadowBlur=10;ctx.fillStyle='#FFE9EA';ctx.beginPath();ctx.arc(j,H*.62-v*H*.46,2.4,0,7);ctx.fill()}}ctx.globalAlpha=1}
-const PRC=2*Math.PI*54;
-const pomTot=()=>POM.mode==='f'?1500:300;
-function pomOff(left){return (PRC*(1-Math.max(0,Math.min(1,left/pomTot())))).toFixed(1)}
-function remStudy(){const m=POM.mode==='f',left=POM.run?Math.max(0,Math.round((POM.end-Date.now())/1000)):POM.left;
- return `<div class="pom med ${m?'fo':'rst'} ${POM.run?'run':''}" id="pomc"><div class="pmh"><span class="pmd"></span><b>🩺 مراقب التركيز</b><small>${m?'جرعة تركيز':'فترة استراحة'}</small></div>
- <div class="pmt"><button type="button" class="${m?'on':''}" onclick="pomMode('f')">💊 جرعة تركيز ٢٥</button><button type="button" class="${m?'':'on'}" onclick="pomMode('b')">☕ استراحة ٥</button></div>
- ${m?`<select class="pmsj" aria-label="المادة" onchange="POM.subj=this.value"><option value="">بدون مادة محددة</option>${slSubjects().map(x=>`<option${x===POM.subj?' selected':''}>${esc(x)}</option>`).join('')}</select>`:''}
- <div class="pmr"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="pmb" cx="60" cy="60" r="54"/><defs><linearGradient id="pmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient></defs><circle class="pmf" id="pomr" cx="60" cy="60" r="54" stroke-dasharray="${PRC.toFixed(1)}" stroke-dashoffset="${pomOff(left)}"/></svg><div class="pmi"><svg class="pmx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2 0 3.4 1.1 4 2.4h4C14.6 6.1 16 5 18 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg><div id="pomt" class="pmc">${pomFmt(left)}</div></div></div>
- <div class="ecg" aria-hidden="true"><canvas id="ecgc"></canvas></div>${(setTimeout(ecgInit,30),'')}
- <div class="pma"><button type="button" class="rfs" onclick="pomToggle()">${POM.run?'⏸ إيقاف مؤقت':(m?'▶ ابدأ':'▶ ابدأ الاستراحة')}</button><button type="button" class="rfd" onclick="pomReset()">↺ إعادة</button></div></div>${slBox()}<div class="rmh"><h3>جدول المذاكرة</h3>${remAddBtn('study','جلسة')}</div>`+(REM.study.length?remDays('study',false):'<p class="rem-empty">ضع أوقات مذاكرتك لكل مادة لتظهر هنا وفي «اليوم».</p>')}
+function remStudy(){const m=POM.mode==='f';return `<div class="pom"><div class="pmt"><button type="button" class="${m?'on':''}" onclick="pomMode('f')">تركيز ٢٥</button><button type="button" class="${m?'':'on'}" onclick="pomMode('b')">استراحة ٥</button></div>${m?`<select class="pmsj" aria-label="المادة" onchange="POM.subj=this.value"><option value="">بدون مادة محددة</option>${slSubjects().map(x=>`<option${x===POM.subj?' selected':''}>${esc(x)}</option>`).join('')}</select>`:''}<div id="pomt" class="pmc">${pomFmt(POM.run?Math.max(0,Math.round((POM.end-Date.now())/1000)):POM.left)}</div><div class="pma"><button type="button" class="rfs" onclick="pomToggle()">${POM.run?'⏸ إيقاف مؤقت':'▶ ابدأ'}</button><button type="button" class="rfd" onclick="pomReset()">↺ إعادة</button></div></div>${slBox()}<div class="rmh"><h3>جدول المذاكرة</h3>${remAddBtn('study','جلسة')}</div>`+(REM.study.length?remDays('study',false):'<p class="rem-empty">ضع أوقات مذاكرتك لكل مادة لتظهر هنا وفي «اليوم».</p>')}
 function remDl(){const now=new Date(),all=REM.dl.filter(x=>dlDate(x)),act=all.filter(x=>!x.done).sort((a,b)=>dlDate(a)-dlDate(b)),late=act.filter(x=>dlDate(x)<now),up=act.filter(x=>dlDate(x)>=now),dn=all.filter(x=>x.done);
  return `<div class="rmh"><h3>اختبارات وتسليمات</h3>${remAddBtn('dl','موعد')}</div>`+(late.length?`<h4 class="rsub late">متأخرة</h4>`+late.map(dlCard).join(''):'')+(up.length?`<h4 class="rsub">القادمة</h4>`+up.map(dlCard).join(''):(late.length?'':'<p class="rem-empty">أضف مواعيد الاختبارات والتسليمات ليظهر العدّ التنازلي ويذكّرك بها.</p>'))+(dn.length?`<h4 class="rsub">المنجزة (${nA(dn.length)})</h4>`+dn.map(dlCard).join(''):'')}
 function remTodo(){const l=REM.todo.slice().sort((a,b)=>(a.done-b.done)||(b.star-a.star));return `<form class="tdf" onsubmit="return remAddTodo(event)"><input id="tdi" maxlength="120" placeholder="اكتب مهمة جديدة..." autocomplete="off"><button class="rmadd">إضافة</button></form>`+(l.length?l.map(x=>`<div class="tdr${x.done?' dn':''}"><button type="button" class="ck2" onclick="remTodoT('${x.id}')" aria-label="تم">${x.done?'✓':''}</button><span>${esc(x.text)}</span><button type="button" class="tds${x.star?' on':''}" onclick="remTodoS('${x.id}')" aria-label="مهم">★</button><button type="button" class="tdx" onclick="remTodoD('${x.id}')" aria-label="حذف">✕</button></div>`).join('')+(REM.todo.some(x=>x.done)?'<button type="button" class="rfd rwide" onclick="remTodoC()">حذف المنجزة</button>':''):'<p class="rem-empty">لا توجد مهام، اكتب أول مهمة 👆</p>')}
@@ -1899,24 +1847,23 @@ function slBox(){const wk=slWeek(),tot=wk.reduce((a,x)=>a+x.m,0),goal=SL.goal*60
  const bySub={};wk.forEach(x=>x.e.forEach(e=>{const n=e.s||'بدون مادة';bySub[n]=(bySub[n]||0)+e.m}));const subs=Object.entries(bySub).sort((a,b)=>b[1]-a[1]).slice(0,5),sm=subs.length?subs[0][1]:1;
  const lab=SL.wk===0?'هذا الأسبوع':SL.wk===-1?'الأسبوع الماضي':fmtD(wk[0].d)+' ← '+fmtD(wk[6].d);
  const td=SL.log[todayK]||[];
- return `<div class="syb med" id="slbox"><div class="syh"><button type="button" onclick="SL.wk--;remRefresh()" aria-label="الأسبوع السابق">›</button><b>🩺 السجل الحيوي للمذاكرة · ${lab}</b><button type="button"${SL.wk>=0?' disabled style="opacity:.4"':''} onclick="SL.wk++;remRefresh()" aria-label="الأسبوع التالي">‹</button></div>
- <div class="syt"><strong>${slFmt(tot)}</strong><span>من الجرعة الأسبوعية ${nA(SL.goal)} ساعة</span></div>
- <div class="syp" aria-label="جرعات اليوم">${(()=>{const n=Math.floor(td.reduce((a,x)=>a+x.m,0)/25);return n?Array.from({length:Math.min(n,12)},()=>'<u></u>').join('')+`<small>${nA(n)} جرعة تركيز اليوم</small>`:'<small>لا جرعات تركيز اليوم بعد</small>'})()}</div>
+ return `<div class="syb" id="slbox"><div class="syh"><button type="button" onclick="SL.wk--;remRefresh()" aria-label="الأسبوع السابق">›</button><b>⏱️ ساعات مذاكرتي · ${lab}</b><button type="button"${SL.wk>=0?' disabled style="opacity:.4"':''} onclick="SL.wk++;remRefresh()" aria-label="الأسبوع التالي">‹</button></div>
+ <div class="syt"><strong>${slFmt(tot)}</strong><span>من هدف ${nA(SL.goal)} ساعة</span></div>
  <div class="syg"><i style="width:${Math.min(100,Math.round(tot/goal*100))}%"></i></div>
- <div class="sym"><span>${tot>=goal?'❤️ اكتملت جرعتك الأسبوعية':'متبقٍ '+slFmt(goal-tot)}</span><label>الجرعة: <select onchange="SL.goal=+this.value;slSave();remRefresh()">${[3,5,8,10,15,20,25,30,40].map(g=>`<option value="${g}"${g===SL.goal?' selected':''}>${nA(g)} ساعة</option>`).join('')}</select></label></div>
+ <div class="sym"><span>${tot>=goal?'🎉 حققت هدفك الأسبوعي':'متبقٍ '+slFmt(goal-tot)}</span><label>الهدف: <select onchange="SL.goal=+this.value;slSave();remRefresh()">${[3,5,8,10,15,20,25,30,40].map(g=>`<option value="${g}"${g===SL.goal?' selected':''}>${nA(g)} ساعة</option>`).join('')}</select></label></div>
  <div class="syc">${wk.map(x=>`<div class="${x.k===todayK?'td':''}"><em>${x.m?(x.m>=60?nA(+(x.m/60).toFixed(1))+'س':nA(x.m)+'د'):''}</em><i style="height:${Math.round(x.m/mx*88)}px"></i></div>`).join('')}</div>
  <div class="syl">${wk.map(x=>`<span class="${x.k===todayK?'td':''}">${RDAYS[x.d.getDay()].replace(/^ال/,'')}</span>`).join('')}</div>
  ${subs.length?`<div class="sys">${subs.map(([n,m])=>`<div class="syr"><span>${esc(n)}</span><i><u style="width:${Math.round(m/sm*100)}%"></u></i><em>${slFmt(m)}</em></div>`).join('')}</div>`:'<p class="rem-empty" style="margin:6px 0 0">لم تُسجَّل مذاكرة في هذا الأسبوع. ابدأ جلسة تركيز أو سجّل وقتًا يدويًا.</p>'}
  ${SL.wk===0&&td.length?td.slice(-4).map(e=>`<div class="syx"><b>✔ ${nA(e.m)} د${e.s?' · '+esc(e.s):''}</b><button type="button" onclick="slDel('${todayK}','${e.id}')" aria-label="حذف">✕</button></div>`).join(''):''}
- <button type="button" class="rfs" style="margin-top:12px;width:100%" onclick="slForm()">➕ سجّل جرعة مذاكرة يدويًا</button></div>`}
+ <button type="button" class="rfs" style="margin-top:12px;width:100%" onclick="slForm()">➕ سجّل وقت مذاكرة يدويًا</button></div>`}
 function slDel(k,id){if(SL.log[k]){SL.log[k]=SL.log[k].filter(e=>e.id!==id);if(!SL.log[k].length)delete SL.log[k];slSave();remRefresh()}}
 function slForm(){const ss=slSubjects(),t=ymd(new Date());
  remSheet(`<div class="insh"><b>➕ تسجيل وقت مذاكرة</b><button type="button" onclick="remClose()" aria-label="إغلاق">✕</button></div><div class="rf"><div class="rfr"><div><label class="rfl" for="sl-m">المدة بالدقائق</label><input id="sl-m" type="number" inputmode="numeric" min="1" max="600" value="45"></div><div><label class="rfl" for="sl-d">التاريخ</label><input id="sl-d" type="date" max="${t}" value="${t}"></div></div><label class="rfl" for="sl-s">المادة (اختياري)</label><input id="sl-s" list="sl-l" maxlength="60" placeholder="اكتب أو اختر مادة"><datalist id="sl-l">${ss.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><div class="rfa"><button type="button" class="rfs" onclick="slSubmit()">حفظ</button></div></div>`)}
 function slSubmit(){const m=Math.round(+document.getElementById('sl-m').value),d=document.getElementById('sl-d').value,sb=document.getElementById('sl-s').value.trim();if(!(m>=1&&m<=600))return toast('أدخل مدة بين 1 و600 دقيقة');if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>ymd(new Date()))return toast('اختر تاريخًا صحيحًا');slAdd(m,sb,d);remClose();toast('✅ سُجّلت '+nA(m)+' دقيقة');SL.wk=0;remRefresh()}
 let POM={mode:'f',end:0,left:1500,run:false,t:null,subj:''};
 const pomFmt=s=>pad(Math.floor(s/60))+':'+pad(s%60);
-function pomTick(){if(!POM.run)return;POM.left=Math.max(0,Math.round((POM.end-Date.now())/1000));const e=document.getElementById('pomt');if(e)e.textContent=pomFmt(POM.left);const rg=document.getElementById('pomr');if(rg)rg.setAttribute('stroke-dashoffset',pomOff(POM.left));
- if(POM.left<=0){POM.run=false;clearInterval(POM.t);const f=POM.mode==='f';if(f)slAdd(25,POM.subj);toast(f?'💉 اكتملت الجرعة وسُجّلت ٢٥ دقيقة، خذ استراحة ٥ دقائق':'⏳ انتهت الاستراحة، حان وقت الجرعة التالية!');try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}POM.mode=f?'b':'f';POM.left=f?300:1500;remRefresh()}}
+function pomTick(){if(!POM.run)return;POM.left=Math.max(0,Math.round((POM.end-Date.now())/1000));const e=document.getElementById('pomt');if(e)e.textContent=pomFmt(POM.left);
+ if(POM.left<=0){POM.run=false;clearInterval(POM.t);const f=POM.mode==='f';if(f)slAdd(25,POM.subj);toast(f?'🎉 انتهت جلسة التركيز وسُجّلت ٢٥ دقيقة، خذ استراحة ٥ دقائق':'⏳ انتهت الاستراحة، لنكمل!');try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}POM.mode=f?'b':'f';POM.left=f?300:1500;remRefresh()}}
 function pomToggle(){if(POM.run){POM.run=false;clearInterval(POM.t);POM.left=Math.max(0,Math.round((POM.end-Date.now())/1000))}else{POM.run=true;POM.end=Date.now()+POM.left*1000;POM.t=setInterval(pomTick,500)}remRefresh()}
 function pomReset(){POM.run=false;clearInterval(POM.t);POM.left=POM.mode==='f'?1500:300;remRefresh()}
 function pomMode(m){POM.run=false;clearInterval(POM.t);POM.mode=m;POM.left=m==='f'?1500:300;remRefresh()}
@@ -2082,7 +2029,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ي</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ك</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
