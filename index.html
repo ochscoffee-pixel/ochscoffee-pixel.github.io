@@ -922,7 +922,7 @@ const ext=(i,t,d,u)=>`<a class="card" target="_blank" rel="noopener" href="${u}"
 // عدّل هذه البيانات حسب التقويم الفعلي
 const MOODLE_URL=''; // ضع رابط مودل الرسمي هنا
 const QUIZ=[['ما هي عاصمة سلطنة عُمان؟',['صلالة','مسقط','نزوى','صحار'],1],['ما ناتج 15 × 4؟',['45','60','55','70'],1],['أي من التالي عضو في الجهاز الهضمي؟',['القلب','الرئة','المعدة','الكلى'],2],['What is the plural of "child"?',['Childs','Children','Childes','Child'],1],['ما الرمز الكيميائي للماء؟',['CO₂','H₂O','O₂','NaCl'],1]];
-const RWI='<img class="rwi" src="icons/q-rw.webp" alt="Q Skills for Success">';const SUBI={'s1-0':['q-ls','Q Skills for Success Listening & Speaking'],'s1-1':['q-rw','Q Skills for Success Reading & Writing'],'s1-2':['grammar','English Grammar in Use'],'s1-4':['vocab','English Vocabulary in Use'],'s1-5':['medical','Illustrated Guide to Medical Terminology']};
+const RWI='<img class="rwi" src="icons/q-rw.webp" alt="Q Skills for Success">';const SUBI={'s1-0':['q-ls','Q Skills for Success Listening & Speaking'],'s1-1':['q-rw','Q Skills for Success Reading & Writing'],'s1-2':['grammar','English Grammar in Use'],'s1-4':['vocab','English Vocabulary in Use'],'s1-5':['medical','Illustrated Guide to Medical Terminology'],'s1-3':['books','CALL'],'s1-6':['books','Introductory Units']};
 const subIc=(k,j)=>{const x=SUBI[k+'-'+j];return x?`<img class="rwi" src="icons/${x[0]}.webp" alt="${x[1]}">`:'📖'};
 const rows=(a)=>`<div class="list">${a.map(r=>`<${r[3]?'a href="#'+r[3]+'"':'div'} class="row"><span class="ic">${r[0]}</span><div><b>${r[1]}</b><small>${r[2]||''}</small></div></${r[3]?'a':'div'}>`).join('')}</div>`;
 const box=(t,p,c)=>`<div class="box"${c?` style="border-right-color:${c}"`:''}><h4>${t}</h4><p>${p}</p></div>`;
@@ -2557,7 +2557,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ظ</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · غ</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
