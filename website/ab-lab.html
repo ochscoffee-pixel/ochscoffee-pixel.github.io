@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ochs-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<meta name="description" content="نبذة عن المختبرات الطبية بكالوريوس علوم المختبرات الطبية منشور المختبرات الطبية افتح التفاصيل على إنستغرام 🎓 بكالوريوس علوم المختبرات الطبية الأهداف 🎯…">
+<link rel="canonical" href="https://ochscoffee-pixel.github.io/website/ab-lab.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_OM"><meta property="og:site_name" content="OCHSCOFFEE"><meta property="og:title" content="نبذة عن المختبرات الطبية | OCHSCOFFEE"><meta property="og:description" content="نبذة عن المختبرات الطبية بكالوريوس علوم المختبرات الطبية منشور المختبرات الطبية افتح التفاصيل على إنستغرام 🎓 بكالوريوس علوم المختبرات الطبية الأهداف 🎯…"><meta property="og:url" content="https://ochscoffee-pixel.github.io/website/ab-lab.html"><meta property="og:image" content="https://ochscoffee-pixel.github.io/website/apple-touch-icon-v2.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151C33" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OCHSCOFFEE">
+<meta name="application-name" content="OCHSCOFFEE">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192-v2.png">
+<title>نبذة عن المختبرات الطبية | OCHSCOFFEE</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body data-route="ab-lab">
+<header class="inner">
+  <a class="logo" href="index.html"><img class="lg" alt="OCHSCOFFEE"></a>
+  <div id="ttl">نبذة عن المختبرات الطبية</div>
+  <button id="back" class="on" onclick="goBack()" aria-label="رجوع">→</button>
+  <a class="hb" href="search.html" aria-label="بحث">🔍</a><a class="hb" id="bell" href="notifications.html" aria-label="الإشعارات">🔔</a>
+  <button class="hb" id="theme" onclick="toggleTheme()" aria-label="وضع راحة العين">🌙</button><a class="hb" id="dash" href="dashboard.html" aria-label="لوحة التحكم">⚙️</a>
+</header>
+<div id="splash"><img class="lg" alt="OCHSCOFFEE"><small>منصة OCHSCOFFEE</small><svg class="spl-ecg" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/><path class="g" pathLength="1" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/><path class="m" pathLength="1" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/></svg></div>
+<div id="editbar"><span>✏️ وضع التحرير</span><button id="etg" onclick="editOn=!editOn;upBar()">✏️ تحرير النصوص</button><button onclick="exitEdit()">إنهاء</button></div>
+<nav id="crumbs" class="on"><a href="index.html">🏠 الرئيسية</a><span>›</span><a href="majors.html">التخصصات</a><span>›</span><a href="m-lab.html">المختبرات الطبية</a><span>›</span><span class="cur">نبذة عن المختبرات الطبية</span></nav>
+<div id="toast"></div>
+<div id="npb"></div><div id="np" role="dialog" aria-label="الإشعارات"><div class="nh"><b>🔔 الإشعارات</b><button type="button" id="nall">تحديد الكل كمقروء</button></div><div id="nl"></div><a class="nf" id="nmore" href="notifications.html">عرض كل الإشعارات</a></div>
+<div id="modal"><div class="mbox"><b>تعديل النص</b><textarea id="mtx" rows="4"></textarea><div><button class="btn" onclick="saveEdit()">💾 حفظ</button><button class="btn alt" onclick="closeModal()">إلغاء</button><button class="btn alt" id="mrev" onclick="revertEdit()">↩️ استرجاع الأصل</button></div></div></div>
+<a id="ig" href="https://www.instagram.com/ochscoffee/" target="_blank" rel="noopener" aria-label="حساب إنستغرام OCHSCOFFEE"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#fff"/></svg></a>
+<a id="cbfab" href="chat.html" aria-label="المساعد الذكي">💬</a>
+<main id="app"><div class="ph"><span class="ic"><img src="assets/img/bf2d845b174c.png" alt=""></span><div><h2>نبذة عن المختبرات الطبية</h2><p>بكالوريوس علوم المختبرات الطبية</p></div></div><img class="abimg" src="assets/img/46130deadf66.jpg" alt="المختبرات الطبية"><div class="grid"><a class="card" target="_blank" rel="noopener" href="https://www.instagram.com/p/DTQZxORjCI1/"><span class="ic"><svg viewBox="0 0 24 24" width="34" height="34"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="16.4" cy="7.6" r=".9" fill="#fff"/></svg></span><b>منشور المختبرات الطبية</b><small>افتح التفاصيل على إنستغرام</small></a></div><div class="box"><h4>🎓 بكالوريوس علوم المختبرات الطبية</h4><p>الأهداف</p></div><h3 class="sec">🎯 الأهداف</h3><div class="gl"><i>1</i><p>استخدام المعرفة المكتسبة في علم الدم، والكيمياء السريرية، وعلم الأمصال، وعلم الكائنات الدقيقة، وعلم الأنسجة، وعمليات نقل الدم، وضمان الجودة ليقوم بعمله بشكل آمن كفني مبتدئ في المختبرات الطبية.</p></div><div class="gl"><i>2</i><p>الاهتمام بإجراءات السلامة في المختبر.</p></div><div class="gl"><i>3</i><p>استقبال وتجهيز العينات المخبرية للفحص.</p></div><div class="gl"><i>4</i><p>تحديد النتائج الطبيعية وغير الطبيعية بعد إجراء الفحوصات المخبرية بناءً على المعايير الدولية المنشورة.</p></div><div class="gl"><i>5</i><p>تطبيق معايير الجودة الأولية تحت إشراف فني المختبرات الطبية.</p></div><div class="gl"><i>6</i><p>تطبيق المعرفة بالأجهزة المخبرية لإجراء الفحوصات العادية.</p></div><div class="gl"><i>7</i><p>بزل الأوردة (سحب الدم).</p></div><div class="gl"><i>8</i><p>إجراء الفحوصات في قسم علم الدم وقسم علم الكيمياء السريرية، متضمناً فحص الشرائح، والفحوصات المتعلقة بالبول والبراز، وفحوصات الحساسية للبكتيريا (معرفة المضاد الحيوي القاتل للبكتيريا)، وفحوصات الخلايا والأنسجة الأساسية، والفحوصات الروتينية في بنك الدم.</p></div><div class="gl"><i>9</i><p>عمل وتجهيز مزارع البكتيريا وكل الفحوصات التي تؤدي إلى معرفة وتشخيص نوعية البكتيريا.</p></div><div class="gl"><i>10</i><p>التعرف على الطفيليات الرئيسية في عينات الدم والبول والبراز.</p></div><div class="gl"><i>11</i><p>إدراك حاجته الشخصية للتطوير المهني والتعليم المستمر.</p></div></main>
+<footer class="sitefoot"><div class="sf-in"><div class="sf-c"><b>OCHSCOFFEE</b><p>منصة طلابية لطلبة كلية عُمان للعلوم الصحية: مصادر وتواريخ مهمة ومواقع مفيدة.</p></div><div class="sf-c"><b>أقسام الموقع</b><a href="foundation.html">السنة التأسيسية</a><a href="majors.html">التخصصات</a><a href="new.html">الطلاب الجدد</a><a href="library.html">المكتبة</a></div><div class="sf-c"><b>أدوات</b><a href="gpa.html">حاسبة المعدل</a><a href="absence.html">احسب غيابك</a><a href="calendar.html">تواريخ مهمة</a><a href="chat.html">المساعد الذكي</a></div><div class="sf-c"><b>تواصل</b><a href="https://www.instagram.com/ochscoffee/" target="_blank" rel="noopener">إنستغرام</a><a href="index.html">الرئيسية</a></div></div><div class="sf-b">© OCHSCOFFEE · موقع طلابي مستقل غير تابع رسميًا للكلية</div></footer>
+
+<nav id="tabs"><a href="index.html"><i>🏠</i>الرئيسية</a><a href="foundation.html"><i>📘</i>التأسيسية</a><a href="majors.html"><i>🩺</i>التخصصات</a><a href="stores.html"><i>🛍️</i>المتاجر</a><a href="sites.html"><i>🌐</i>المواقع</a><a href="reminders.html"><i>⏰</i>تذكيراتي</a></nav>
+
+
+
+
+<script data-goatcounter="https://ochscoffee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="assets/app.js"></script>
+<script defer src="assets/icons.js"></script>
+</body>
+</html>

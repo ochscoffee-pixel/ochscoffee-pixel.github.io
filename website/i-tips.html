@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ochs-theme')==='dark'?'dark':'light'}catch(e){}</script>
+<meta name="description" content="تجارب الطلاب ونصائحهم 🎓 تجربة طالب Level 1 · اختبار منتصف الفصل المستوى سهل بشكل عام، لكنه يحتاج تقوية، وأكثر ما يحتاجها الاستماع. 🎧 الاستماع…">
+<link rel="canonical" href="https://ochscoffee-pixel.github.io/website/i-tips.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_OM"><meta property="og:site_name" content="OCHSCOFFEE"><meta property="og:title" content="تجارب الطلاب ونصائحهم | OCHSCOFFEE"><meta property="og:description" content="تجارب الطلاب ونصائحهم 🎓 تجربة طالب Level 1 · اختبار منتصف الفصل المستوى سهل بشكل عام، لكنه يحتاج تقوية، وأكثر ما يحتاجها الاستماع. 🎧 الاستماع…"><meta property="og:url" content="https://ochscoffee-pixel.github.io/website/i-tips.html"><meta property="og:image" content="https://ochscoffee-pixel.github.io/website/apple-touch-icon-v2.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151C33" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OCHSCOFFEE">
+<meta name="application-name" content="OCHSCOFFEE">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192-v2.png">
+<title>تجارب الطلاب ونصائحهم | OCHSCOFFEE</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body data-route="i-tips">
+<header class="inner">
+  <a class="logo" href="index.html"><img class="lg" alt="OCHSCOFFEE"></a>
+  <div id="ttl">تجارب الطلاب ونصائحهم</div>
+  <button id="back" class="on" onclick="goBack()" aria-label="رجوع">→</button>
+  <a class="hb" href="search.html" aria-label="بحث">🔍</a><a class="hb" id="bell" href="notifications.html" aria-label="الإشعارات">🔔</a>
+  <button class="hb" id="theme" onclick="toggleTheme()" aria-label="وضع راحة العين">🌙</button><a class="hb" id="dash" href="dashboard.html" aria-label="لوحة التحكم">⚙️</a>
+</header>
+<div id="splash"><img class="lg" alt="OCHSCOFFEE"><small>منصة OCHSCOFFEE</small><svg class="spl-ecg" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/><path class="g" pathLength="1" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/><path class="m" pathLength="1" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/></svg></div>
+<div id="editbar"><span>✏️ وضع التحرير</span><button id="etg" onclick="editOn=!editOn;upBar()">✏️ تحرير النصوص</button><button onclick="exitEdit()">إنهاء</button></div>
+<nav id="crumbs" class="on"><a href="index.html">🏠 الرئيسية</a><span>›</span><a href="foundation.html">السنة التأسيسية</a><span>›</span><span class="cur">تجارب الطلاب ونصائحهم</span></nav>
+<div id="toast"></div>
+<div id="npb"></div><div id="np" role="dialog" aria-label="الإشعارات"><div class="nh"><b>🔔 الإشعارات</b><button type="button" id="nall">تحديد الكل كمقروء</button></div><div id="nl"></div><a class="nf" id="nmore" href="notifications.html">عرض كل الإشعارات</a></div>
+<div id="modal"><div class="mbox"><b>تعديل النص</b><textarea id="mtx" rows="4"></textarea><div><button class="btn" onclick="saveEdit()">💾 حفظ</button><button class="btn alt" onclick="closeModal()">إلغاء</button><button class="btn alt" id="mrev" onclick="revertEdit()">↩️ استرجاع الأصل</button></div></div></div>
+<a id="ig" href="https://www.instagram.com/ochscoffee/" target="_blank" rel="noopener" aria-label="حساب إنستغرام OCHSCOFFEE"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#fff"/></svg></a>
+<a id="cbfab" href="chat.html" aria-label="المساعد الذكي">💬</a>
+<main id="app"><div class="ph"><span class="ic"><img src="assets/img/665af9fbb7f7.png" alt=""></span><div><h2>تجارب الطلاب ونصائحهم</h2><p></p></div></div><div class="box" style="border-right-color:var(--gold)"><h4>🎓 تجربة طالب Level 1 · اختبار منتصف الفصل</h4><p>المستوى سهل بشكل عام، لكنه يحتاج تقوية، وأكثر ما يحتاجها الاستماع.</p></div><div class="faq"><button onclick="this.parentNode.classList.toggle('open')"><span>🎧 الاستماع (Listening)</span><span>▼</span></button><p>إن لم تكن معتاداً على الاستماع المكثف فستحتاج تقوية، فالتسجيل يُشغَّل مرة واحدة فقط، وفيه أصوات متداخلة، وأحياناً تكون اللهجة (الأكسنت) غير مفهومة. هذه أكثر مهارة تحتاج تدريباً.</p></div><div class="faq"><button onclick="this.parentNode.classList.toggle('open')"><span>🗣️ التحدث (Speaking)</span><span>▼</span></button><p>سهل لكنه يحتاج ممارسة أثناء الحصة. لا ينفع أن تكون ساكتاً ولا تشارك، والتحدث إجباري لأن العروض التقديمية (Presentations) مكثفة.</p></div><div class="faq"><button onclick="this.parentNode.classList.toggle('open')"><span>📖✍️ القراءة والكتابة (Reading & Writing)</span><span>▼</span></button><p>سهلتان وممتعتان. المنهج تأسيسي يستخدم معلوماتك السابقة من المدرسة ليبني عندك قواعد قوية في المهارات، والمعلمة تعطيك كنوزاً وتقنيات كثيرة. كن متابعاً واكتب وحلّ قدر ما تستطيع، فهناك Writing أو Reading كل يومين تقريباً، فستمارس رغماً عنك وهذا شيء جميل.</p></div><div class="faq"><button onclick="this.parentNode.classList.toggle('open')"><span>📚 القواعد والمفردات (Grammar & Vocabulary)</span><span>▼</span></button><p>أخف مادتين، بمعدل 3 أو 4 ساعات فقط في الأسبوع، وحتى اختباراتهما أخف، لكنهما تحتاجان ممارسة.<br>• <b>Grammar</b> معها مادة <b>Intro</b> خاصة بالمكتبة، ساعة واحدة في الأسبوع.<br>• <b>Vocabulary</b> معها مادة <b>CALL</b>، يدرسها الطالب وحده عبر روابط تعطيها المعلمة، وساعة واحدة في الأسبوع.</p></div><div class="faq"><button onclick="this.parentNode.classList.toggle('open')"><span>📝 مواضيع الاختبارات</span><span>▼</span></button><p><b>Reading:</b> مواضيع كثيفة قليلاً، مثل: الزهايمر والنسيان الشديد، زواج الفتاة المبكر وعدم إكمال تعليمها، علماء وآراؤهم عن اختراع، أو مصممون وآراؤهم عن تصميم.<br><b>Writing:</b> مواضيع خفيفة وعادية، وأنواع الكتابة: Opinion paragraph، Descriptive paragraph، Writing a proposal، Business. أهم شيء أن تركز على نوع الكتابة المطلوب، وستتعلمون كل نوع بالتفصيل.</p></div><div class="faq"><button onclick="this.parentNode.classList.toggle('open')"><span>🩺 المصطلحات الطبية (Medical Terminology)</span><span>▼</span></button><p>تبدأ في الأسبوع السادس. سهلة جداً ولا يعطون واجبات كثيرة في أول Level، لكنها تحتاج تدريباً وحفظاً ومذاكرة يومية لأنها قواعد تُحفظ.</p></div><h3 class="sec">✨ نصائح عامة</h3><div class="list"><div class="row"><span class="ic">📚</span><div><b>المذاكرة المنتظمة</b><small>لا تؤجل</small></div></div><div class="row"><span class="ic">👥</span><div><b>مجموعات الدراسة</b><small>تعلّم مع أصدقائك</small></div></div><div class="row"><span class="ic">🎯</span><div><b>حل نماذج الاختبارات</b><small>مهم جداً</small></div></div><div class="row"><span class="ic">💬</span><div><b>تواصل مع الدكاترة</b><small>لا تتردد</small></div></div></div></main>
+<footer class="sitefoot"><div class="sf-in"><div class="sf-c"><b>OCHSCOFFEE</b><p>منصة طلابية لطلبة كلية عُمان للعلوم الصحية: مصادر وتواريخ مهمة ومواقع مفيدة.</p></div><div class="sf-c"><b>أقسام الموقع</b><a href="foundation.html">السنة التأسيسية</a><a href="majors.html">التخصصات</a><a href="new.html">الطلاب الجدد</a><a href="library.html">المكتبة</a></div><div class="sf-c"><b>أدوات</b><a href="gpa.html">حاسبة المعدل</a><a href="absence.html">احسب غيابك</a><a href="calendar.html">تواريخ مهمة</a><a href="chat.html">المساعد الذكي</a></div><div class="sf-c"><b>تواصل</b><a href="https://www.instagram.com/ochscoffee/" target="_blank" rel="noopener">إنستغرام</a><a href="index.html">الرئيسية</a></div></div><div class="sf-b">© OCHSCOFFEE · موقع طلابي مستقل غير تابع رسميًا للكلية</div></footer>
+
+<nav id="tabs"><a href="index.html"><i>🏠</i>الرئيسية</a><a href="foundation.html"><i>📘</i>التأسيسية</a><a href="majors.html"><i>🩺</i>التخصصات</a><a href="stores.html"><i>🛍️</i>المتاجر</a><a href="sites.html"><i>🌐</i>المواقع</a><a href="reminders.html"><i>⏰</i>تذكيراتي</a></nav>
+
+
+
+
+<script data-goatcounter="https://ochscoffee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="assets/app.js"></script>
+<script defer src="assets/icons.js"></script>
+</body>
+</html>
