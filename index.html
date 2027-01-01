@@ -1182,7 +1182,7 @@ function route(id){
  if(id==='schedule')return['جدول المحاضرات','home',()=>{RT='cls';CV='grid';return ph(REMI,'جدول المحاضرات','محاضراتك الأسبوعية في جدول واحد مع المحاضرة القادمة')+remHTML()}];
  if(id==='reminders')return['تذكيراتي','home',()=>ph(REMI,'تذكيراتي','جدولك ومذاكرتك واختباراتك ومهامك في مكان واحد')+remHTML()];
  if(id==='calendar')return['تواريخ مهمة','reminders',()=>ph(CAL,'تواريخ مهمة','المواعيد المهمة للطلبة')+datesSec(CAL,'تواريخ مهمة لطلبة السنة التأسيسية','fnd','https://www.instagram.com/p/DcsLfc6DMPl/')+datesSec(CAL,'تواريخ مهمة لطلبة التخصصات','maj','https://www.instagram.com/p/DccvNlyjP8T/')];
- if(id==='sites')return['المواقع المهمة','home',()=>ph(SITE,'المواقع المهمة','روابط الكلية والتعلم الإلكتروني')+`<div class="grid">${ext(SITI,'موقع الكلية الرسمي','الموقع الرسمي لكلية عُمان للعلوم الصحية','https://www.ochs.edu.om/')}${ext(MDLI,'Moodle','نظام التعلم الإلكتروني وتسجيل الدخول','https://elearning.ochs.edu.om/login/index.php')}${ext(GPI,'موقع مشاهدة الدرجات','نظام معلومات الطالب (SIS) · الدرجات والنتائج','https://sis.ochs.edu.om/')}</div>`];
+ if(id==='sites')return['المواقع المهمة','home',()=>ph(SITE,'المواقع المهمة','روابط الكلية والتعلم الإلكتروني')+`<div class="grid">${ext(SITI,'موقع الكلية الرسمي','الموقع الرسمي لكلية عُمان للعلوم الصحية','https://www.ochs.edu.om/')}${ext(MDLI,'Moodle','نظام التعلم الإلكتروني وتسجيل الدخول','https://elearning.ochs.edu.om/login/index.php')}${ext('<img class="rwi rwp" src="icons/aplus.webp" alt="A+">','موقع مشاهدة الدرجات','نظام معلومات الطالب (SIS) · الدرجات والنتائج','https://sis.ochs.edu.om/')}</div>`];
  if(id==='library')return['المكتبة','home',()=>ph(LIBI,'المكتبة الأكاديمية','كتب')+`<div class="grid"><a class="card" href="#i-lib-f"><span class="ic">${BFI}</span><b>كتب السنة التأسيسية</b><small>الكتب والمراجع</small></a><a class="card" href="#i-lib-m"><span class="ic">${BSI}</span><b>كتب التخصصات</b><small>الكتب والمراجع</small></a></div>`];
  if(id==='quiz')return['الاختبار','foundation',()=>{
   if(!qs)qs={i:0,a:[],done:false};
@@ -2562,7 +2562,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ك</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ل</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
