@@ -888,8 +888,12 @@ ol.sprs{display:block;list-style:none;margin:10px 0 6px;padding:0;text-align:sta
 .pdt2{background:rgba(255,255,255,.2);border-radius:12px;padding:8px 10px;margin:8px 0;font-weight:800;font-size:14px}
 /* splash: 3 heartbeat sweeps then hide */
 @keyframes ecgp{0%{stroke-dashoffset:1;opacity:1}75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.3}}
-.spl-ecg path.g,.spl-ecg path.m{stroke-dasharray:1 2;stroke-dashoffset:0;animation:ecgp .5s linear 3}
+.spl-ecg path.g,.spl-ecg path.m{stroke-dasharray:1 2;stroke-dashoffset:0;animation:ecgp 1s linear 3}
 @media (prefers-reduced-motion:reduce){.spl-ecg path.g,.spl-ecg path.m{animation:none}}
+/* splash: 3 heartbeats, 1s each */
+#splash .lg{animation:splbeat 1s ease-in-out 3}
+@keyframes splbeat{0%,100%{transform:scale(1)}16%{transform:scale(1.06)}32%{transform:scale(1)}48%{transform:scale(1.035)}66%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#splash .lg{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2999,7 +3003,7 @@ function goBack(){const r=route(location.hash.slice(1)||'home');if(hist>0)histor
 addEventListener('hashchange',()=>{hist++;render();lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.length>1&&location.hash!=='#home')goBack()});
 render();
-setTimeout(()=>document.getElementById('splash').classList.add('hide'),RM?900:1550);
+setTimeout(()=>document.getElementById('splash').classList.add('hide'),RM?900:3000);
 initDb();{const sv0=document.querySelector('#tabs a[href="#services"] i');if(sv0)sv0.innerHTML=SVI}{const li=document.querySelector('#tabs a[href="#sites"] i');if(li)li.innerHTML=SITE;{const re=document.querySelector('#tabs a[href="#reminders"] i');if(re)re.innerHTML=REMI}const li0='<img src="img/688368e732.webp" alt="">';[['home','hm'],['majors','mj'],['stores','st'],['calendar','cal'],['foundation','fnd']].forEach(x=>{const e=document.querySelector('#tabs a[href="#'+x[0]+'"] i');if(e)e.innerHTML='<img src="data:image/png;base64,'+IC3[x[1]]+'" alt="">'})}
 let _day=new Date().toDateString();setInterval(()=>{const n=new Date().toDateString();if(n!==_day){_day=n;const h=location.hash.slice(1)||'home';if(h==='home')render()}},60000);
 addEventListener('click',e=>{if(e.target.closest('.card,.row,.opt,.btn,#tabs a,#back')){try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}}});
