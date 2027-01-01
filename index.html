@@ -2806,6 +2806,7 @@ const GRL2=[
  ['Reported Speech (2)','Unit 50','50.3','10',1],
  ['The Passive and its uses','Unit 42 & Unit 43','42.3 & 43.2','10–11',1]];
 const GRAS2=[['Test 1','Units 7, 8, 9, 10, 15, 26 & 37','5','📝'],['Mid Term','كل الوحدات حتى الأسبوع 6','7','🎯'],['Revision','مراجعة','12','🔁'],['Final Assessment','كل الوحدات المدروسة في المادة','13','🏁']];
+const GRV2=[[['_eeFz69Z3JE',0],['cfYSzcZSw3U',0]],[['2EptvhLbLEU',0],['cLrwWBnzVIc',0]],[['ihZL-u768R0',0],['8QehpHhgN04',0]],[['2qceNc2222g',0]],[['iztrZFlL-uY',0]],[['c2acT1zUuk8',0],['0OgEqojNUew',0]],[['7_-J6-zNYF0',0],['BxbwjdiicEg',0]],[['OQCwz-5J2hE',0]],[['jUzc9V4Wor8',0]],[['ffJr9CG3k2k',0],['by-88eYgndE',0]]];
 let GRD2=[];try{GRD2=JSON.parse(localStorage.getItem('ochs-gr2')||'[]')||[]}catch(_){GRD2=[]}
 function gr2Tog(n){const i=GRD2.indexOf(n),on=i<0;if(on)GRD2.push(n);else GRD2.splice(i,1);try{localStorage.setItem('ochs-gr2',JSON.stringify(GRD2))}catch(_){}
  const e=document.querySelector('[data-g2="'+n+'"]');if(e)e.classList.toggle('done',on);const c=document.getElementById('g2cnt');if(c)c.textContent=GRD2.length+' من '+GRL2.length;const b=document.getElementById('g2bar');if(b)b.style.width=Math.round(GRD2.length/GRL2.length*100)+'%';
@@ -2816,7 +2817,7 @@ function gr2HTML(){return '<h3 class="sec">📅 خطة المادة · الفص�
  +GRL2.map((x,n)=>{const f=gr2Files(n).length;return `<div class="grr${GRD2.includes(n)?' done':''}" data-g2="${n}"><a class="grm" href="#gr-s2-${n}"><span class="grn">${n+1}</span><span class="grt"><b dir="ltr">${x[4]?'★ ':''}${esc(x[0])}</b><small dir="ltr">${esc(x[1])} · Week ${esc(x[3])}</small></span>${f?`<em class="grq">${f} 📄</em>`:''}<span class="grg" aria-hidden="true">‹</span></a><button type="button" class="grk" aria-label="تعليم كمُراجَع" onclick="gr2Tog(${n})"><i>✓</i></button></div>`}).join('')
  +'</div><p class="note">اضغط على الدرس لعرض تفاصيله وملخصاته. والدائرة ✓ لتعليمه بأنك راجعته. ★ = درس يُشرح بالـPowerPoint ومعلوماته ضمن التقييم.</p></div>'}
 function gr2Page(n){const x=GRL2[n],on=GRD2.includes(n),fl=gr2Files(n);
- return ph('📘',x[0],'Grammar · الفصل الثاني · Week '+x[3])
+ const vs=GRV2[n]||[];return ph('📘',x[0],'Grammar · الفصل الثاني · Week '+x[3])+(vs.length?'<h3 class="sec">🎬 شرح فيديو</h3>'+vs.map((q,k)=>grVid(q[0],q[1],k,vs.length)).join('')+'<p class="note" style="margin-top:0">شروحات عربية من يوتيوب (بعضها من قناة zAmericanEnglish ودروس أونلاين والبقية من قنوات أخرى). اضغط على الصورة للتشغيل داخل التطبيق.</p>':'')
  +'<div class="box"><h4>الوحدات في الكتاب</h4><p dir="ltr" style="text-align:left">'+esc(x[1])+'</p><small style="color:var(--mu)">Grammar in Use · Intermediate</small></div>'
  +'<div class="box"><h4>التمارين المطلوبة في الحصة</h4><p dir="ltr" style="text-align:left">Exercises '+esc(x[2])+'</p><small style="color:var(--mu)">بقية التمارين للواجب والتدريب الإضافي.</small></div>'
  +'<div class="box"><h4>الأسبوع</h4><p dir="ltr" style="text-align:left">Week '+esc(x[3])+'</p></div>'
@@ -2971,7 +2972,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ح</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ط</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
