@@ -2383,8 +2383,9 @@ function shopPage(){return ph('🛒','منتجات متنوعة','متجر ال�
 function prodPage(id){const p=PRODS.find(x=>x.id===id);if(!p)return '';return ph(p.ic,p.name,p.en)
  +`<p class="pdt">${esc(p.tag)}</p>`
  +'<div class="pdg">'+p.imgs.map(u=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(p.name)}" loading="lazy"></a>`).join('')+'</div>'
- +(p.price?`<div class="pdpb"><div class="pdp"><small>السعر</small><b><bdi>${p.price}</bdi> ر.ع</b></div><div class="pdd"><span>🚚</span><b>${esc(p.dl)}</b></div></div>`:'')
+ 
  +(p.vid?`<video class="pdv" controls playsinline preload="metadata" poster="${p.imgs[0]}"><source src="${p.vid}" type="video/mp4"></video>`:'')
+ +(p.price?`<div class="pdpb"><div class="pdp"><small>السعر</small><b><bdi>${p.price}</bdi> ر.ع</b></div><div class="pdd"><span>🚚</span><b>${esc(p.dl)}</b></div></div>`:'')
  +'<h3 class="sec">📝 وصف المنتج</h3><div class="box"><p>'+esc(p.desc)+'</p></div>'
  +'<h3 class="sec">✨ المميزات</h3><ul class="pdf">'+p.f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
  +pdOrder(p)}
@@ -2566,7 +2567,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ه</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · و</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
