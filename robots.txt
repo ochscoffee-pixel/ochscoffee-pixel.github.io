@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /website/dashboard.html
+Sitemap: https://ochscoffee-pixel.github.io/sitemap.xml
