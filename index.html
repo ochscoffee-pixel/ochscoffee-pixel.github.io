@@ -890,6 +890,13 @@ ol.sprs{display:block;list-style:none;margin:10px 0 6px;padding:0;text-align:sta
 @keyframes ecgp{0%{stroke-dashoffset:1;opacity:1}75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.3}}
 .spl-ecg path.g,.spl-ecg path.m{stroke-dasharray:1 2;stroke-dashoffset:0;animation:ecgp .5s linear 3}
 @media (prefers-reduced-motion:reduce){.spl-ecg path.g,.spl-ecg path.m{animation:none}}
+/* splash: big beat in the middle, line runs to the end, repeated 3 times */
+.spl-ecg{height:120px;top:calc(50% + 74px)}
+.spl-ecg path.b{stroke-opacity:0!important}
+.spl-ecg path{stroke-width:3}.spl-ecg path.g{stroke-width:10}
+.spl-ecg path.g,.spl-ecg path.m{stroke-dasharray:1 2;stroke-dashoffset:1;animation:ecgrun 1.6s linear 3!important}
+@keyframes ecgrun{0%{stroke-dashoffset:1}78%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.spl-ecg path.g,.spl-ecg path.m{animation:none!important;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -900,7 +907,7 @@ ol.sprs{display:block;list-style:none;margin:10px 0 6px;padding:0;text-align:sta
   <a class="hb" href="#search" aria-label="بحث">🔍</a><a class="hb" id="bell" href="#notifications" aria-label="الإشعارات">🔔</a>
   <button class="hb" id="theme" onclick="toggleTheme()" aria-label="وضع راحة العين">🌙</button><a class="hb" id="dash" href="#dashboard" aria-label="لوحة التحكم">⚙️</a>
 </header>
-<div id="splash"><img class="lg" alt="OCHSCOFFEE"><small>منصة OCHSCOFFEE</small><svg class="spl-ecg" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/><path class="g" pathLength="1" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/><path class="m" pathLength="1" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/></svg></div>
+<div id="splash"><img class="lg" alt="OCHSCOFFEE"><small>منصة OCHSCOFFEE</small><svg class="spl-ecg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M0 70H150q10 -16 20 0h12l7 8 11 -70 12 86 7 -24h22q16 -26 32 0H400"/><path class="g" pathLength="1" d="M0 70H150q10 -16 20 0h12l7 8 11 -70 12 86 7 -24h22q16 -26 32 0H400"/><path class="m" pathLength="1" d="M0 70H150q10 -16 20 0h12l7 8 11 -70 12 86 7 -24h22q16 -26 32 0H400"/></svg></div>
 <div id="editbar"><span>✏️ وضع التحرير</span><button id="etg" onclick="editOn=!editOn;upBar()">✏️ تحرير النصوص</button><button onclick="exitEdit()">إنهاء</button></div>
 <nav id="crumbs"></nav>
 <div id="toast"></div>
