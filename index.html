@@ -896,12 +896,12 @@ ol.sprs{display:block;list-style:none;margin:10px 0 6px;padding:0;text-align:sta
 #splash .lg,.spl-ecg path.g,.spl-ecg path.m{animation-play-state:paused!important}
 #splash.go .lg,#splash.go .spl-ecg path.g,#splash.go .spl-ecg path.m{animation-play-state:running!important}
 @media (prefers-reduced-motion:reduce){#splash .lg{animation:none!important}}
-/* splash: one heart line, drawn once over 3s with 3 beats (one per second) */
+/* splash: one beat per second, three times */
 .spl-ecg path.b{stroke-opacity:0!important}
-.spl-ecg path.g,.spl-ecg path.m{stroke-dasharray:1 2;stroke-dashoffset:1;animation:ecgone 3s linear forwards!important}
-@keyframes ecgone{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.spl-ecg path.g,.spl-ecg path.m{stroke-dasharray:1 2;stroke-dashoffset:1;animation:ecgbeat 1s linear 3 forwards!important}
+@keyframes ecgbeat{0%{stroke-dashoffset:1}72%,100%{stroke-dashoffset:0}}
 #splash .lg{animation:splbeat 1s ease-in-out 3}
-@keyframes splbeat{0%,30%{transform:scale(1)}48%{transform:scale(1.07)}64%{transform:scale(1)}78%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes splbeat{0%{transform:scale(1)}26%{transform:scale(1.07)}44%{transform:scale(1)}56%{transform:scale(1.035)}72%,100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.spl-ecg path.g,.spl-ecg path.m{animation:none!important;stroke-dashoffset:0}}
 </style>
 </head>
@@ -913,7 +913,7 @@ ol.sprs{display:block;list-style:none;margin:10px 0 6px;padding:0;text-align:sta
   <a class="hb" href="#search" aria-label="بحث">🔍</a><a class="hb" id="bell" href="#notifications" aria-label="الإشعارات">🔔</a>
   <button class="hb" id="theme" onclick="toggleTheme()" aria-label="وضع راحة العين">🌙</button><a class="hb" id="dash" href="#dashboard" aria-label="لوحة التحكم">⚙️</a>
 </header>
-<div id="splash"><img class="lg" alt="OCHSCOFFEE"><small>منصة OCHSCOFFEE</small><svg class="spl-ecg" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M0 48H48l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9h74l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9h74l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H600"/><path class="g" pathLength="1" d="M0 48H48l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9h74l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9h74l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H600"/><path class="m" pathLength="1" d="M0 48H48l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9h74l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9h74l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H600"/></svg></div>
+<div id="splash"><img class="lg" alt="OCHSCOFFEE"><small>منصة OCHSCOFFEE</small><svg class="spl-ecg" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/><path class="g" pathLength="1" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/><path class="m" pathLength="1" d="M0 48H120l9-7 8 7h14l8 12 13-44 14 62 11-30h31l9-9 9 9H400"/></svg></div>
 <div id="editbar"><span>✏️ وضع التحرير</span><button id="etg" onclick="editOn=!editOn;upBar()">✏️ تحرير النصوص</button><button onclick="exitEdit()">إنهاء</button></div>
 <nav id="crumbs"></nav>
 <div id="toast"></div>
