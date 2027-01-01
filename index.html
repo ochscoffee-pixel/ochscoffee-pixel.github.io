@@ -820,6 +820,9 @@ html.pvlock,html.pvlock body{overflow:hidden}
 .pve{text-align:center;padding:60px 20px;color:var(--mu);font-size:15px}.pvg{display:inline-block;margin-top:10px;background:var(--p);color:#fff;border-radius:12px;padding:12px 18px;text-decoration:none;font-weight:800}
 
 .rwi.rwp{background:#f6f6f6;padding:0}.ph .ic img.rwp{width:56px;height:56px}.row .ic img.rwp{width:38px;height:38px}
+.pdpb{display:flex;gap:8px;margin-bottom:12px}.pdp{flex:0 0 auto;background:var(--card);border:1.5px solid var(--p);border-radius:16px;padding:10px 16px;text-align:center}.pdp small{display:block;color:var(--mu);font-size:11.5px;font-weight:800}.pdp b{font-size:24px;color:var(--p)}
+.pdd{flex:1;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1.5px solid var(--ok);border-radius:16px;padding:10px 12px}.pdd span{font-size:22px}.pdd b{font-size:13.5px;line-height:1.6}
+.pdpr{display:inline-block;margin-top:6px;background:color-mix(in srgb,var(--p) 12%,var(--soft));color:var(--p);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:800}
 </style>
 </head>
 <body>
@@ -2371,14 +2374,14 @@ function libPage(id){
  MAJORS.forEach(m=>{const a=L.filter(x=>x.mid===m[0]);if(!a.length)return;h+='<h3 class="sec">🩺 '+esc(m[2])+'</h3>'+libCards(a.map(x=>{const sub=((((CURR[x.mid]||{})[x.n]||{}).subs)||[])[x.i]||'';return [x.t,'السنة '+x.n+(sub?' · '+sub:''),x.u]}))});return h}
 /* ===== shop products ===== */
 const SHOPN='96871119371';
-const PRODS=[{id:'1',ic:'🚗',name:'طاولة سيارة 2 في 1',en:'\u20662-in-1 Steering Wheel Tray\u2069',tag:'اشتغل أو ادرس أو تناول وجبتك وأنت في السيارة',
+const PRODS=[{id:'1',ic:'🚗',name:'طاولة سيارة 2 في 1',en:'\u20662-in-1 Steering Wheel Tray\u2069',tag:'اشتغل أو ادرس أو تناول وجبتك وأنت في السيارة',price:'6',dl:'توصيل مجاني إلى كلية عُمان للعلوم الصحية · فرع مسقط',
  imgs:['shop/car-tray-1.webp','shop/car-tray-2.webp'],vid:'shop/car-tray.mp4',
  desc:'طاولة عملية تُثبَّت على مقود السيارة وتُستخدم كمساحة للعمل أو الدراسة أو لتناول الطعام. تصميمها الذكي بمساحة واسعة يناسب اللابتوب والتابلت والوجبات، ومعها حامل مخصص للمشروبات لتجنّب الانسكابات. وعند عدم الاستخدام تتحول إلى مساحة تخزين للأغراض.',
  f:['طاولة عملية للعمل أو لتناول الطعام داخل السيارة','تصميم ذكي بمساحة واسعة تناسب اللابتوب والتابلت والوجبات','حامل مخصص للمشروبات لتجنّب الانسكابات','2 في 1: تتحول إلى مساحة تخزين للأغراض عند عدم الاستخدام','سهلة التركيب، عملية، ومتعددة الاستخدامات']}];
-function pdOrder(p){const m=encodeURIComponent('من منصة OCHSCOFFEE\nالسلام عليكم، أرغب بطلب: '+p.name);return `<div class="pdo"><b>📲 طريقة الطلب</b><p>للطلب والاستفسار عن السعر والتوفر تواصل على الرقم:</p><div class="pdn" dir="ltr">71119371</div><div class="pdb"><a class="pdw" target="_blank" rel="noopener" href="https://wa.me/${SHOPN}?text=${m}">💬 اطلب عبر واتساب</a></div></div>`}
-function shopPage(){return ph('🛒','منتجات متنوعة','متجر المنصة')+'<div class="grid">'+PRODS.map(p=>`<a class="card" href="#prod-${p.id}"><span class="ic">${p.ic}</span><b>${esc(p.name)}</b><small>${esc(p.tag)}</small></a>`).join('')+'</div>'}
+function pdOrder(p){const m=encodeURIComponent('من منصة OCHSCOFFEE\nالسلام عليكم، أرغب بطلب: '+p.name);return `<div class="pdo"><b>📲 طريقة الطلب</b><p>للطلب تواصل على الرقم:</p><div class="pdn" dir="ltr">71119371</div><div class="pdb"><a class="pdw" target="_blank" rel="noopener" href="https://wa.me/${SHOPN}?text=${m}">💬 اطلب عبر واتساب</a></div></div>`}
+function shopPage(){return ph('🛒','منتجات متنوعة','متجر المنصة')+'<div class="grid">'+PRODS.map(p=>`<a class="card" href="#prod-${p.id}"><span class="ic">${p.ic}</span><b>${esc(p.name)}</b><small>${esc(p.tag)}</small>${p.price?`<span class="pdpr"><bdi>${p.price}</bdi> ر.ع · توصيل مجاني</span>`:''}</a>`).join('')+'</div>'}
 function prodPage(id){const p=PRODS.find(x=>x.id===id);if(!p)return '';return ph(p.ic,p.name,p.en)
- +`<p class="pdt">${esc(p.tag)}</p>`
+ +`<p class="pdt">${esc(p.tag)}</p>`+(p.price?`<div class="pdpb"><div class="pdp"><small>السعر</small><b><bdi>${p.price}</bdi> ر.ع</b></div><div class="pdd"><span>🚚</span><b>${esc(p.dl)}</b></div></div>`:'')
  +'<div class="pdg">'+p.imgs.map(u=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(p.name)}" loading="lazy"></a>`).join('')+'</div>'
  +(p.vid?`<video class="pdv" controls playsinline preload="metadata" poster="${p.imgs[0]}"><source src="${p.vid}" type="video/mp4"></video>`:'')
  +'<h3 class="sec">📝 وصف المنتج</h3><div class="box"><p>'+esc(p.desc)+'</p></div>'
@@ -2562,7 +2565,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · م</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 31-12-2026 · ن</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
