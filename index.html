@@ -2451,7 +2451,7 @@ const PRODS=[{id:'1',cat:'misc',ic:'🚗',name:'طاولة سيارة 2 في 1',
  imgs:['shop/car-tray-1.webp','shop/car-tray-2.webp'],vid:'shop/car-tray.mp4',
  desc:'طاولة عملية تُثبَّت على مقود السيارة وتُستخدم كمساحة للعمل أو الدراسة أو لتناول الطعام. تصميمها الذكي بمساحة واسعة يناسب اللابتوب والتابلت والوجبات، ومعها حامل مخصص للمشروبات لتجنّب الانسكابات. وعند عدم الاستخدام تتحول إلى مساحة تخزين للأغراض.',
  f:['طاولة عملية للعمل أو لتناول الطعام داخل السيارة','تصميم ذكي بمساحة واسعة تناسب اللابتوب والتابلت والوجبات','حامل مخصص للمشروبات لتجنّب الانسكابات','2 في 1: تتحول إلى مساحة تخزين للأغراض عند عدم الاستخدام','سهلة التركيب، عملية، ومتعددة الاستخدامات']}];
-function pdOrder(p){const m=encodeURIComponent('السلام عليكم، أنا جاي من منصة OCHSCOFFEE بخصم '+SHOPD+' وأرغب بطلب: '+p.name);return `<div class="pdo"><b>📲 طريقة الطلب</b><div class="pdt2">🎟️ خصم <bdi>${SHOPD}</bdi> للطلاب عند الطلب من المنصة</div><ol class="sprs"><li><span>1</span>اضغط «اطلب عبر واتساب»</li><li><span>2</span>ستفتح رسالة جاهزة باسم المنتج ومعها خصمك، أرسلها</li><li><span>3</span>نؤكد معك الطلب وتفاصيل الاستلام</li></ol><p>أو تواصل مباشرة على الرقم:</p><div class="pdn" dir="ltr">71119371</div><div class="pdb"><a class="pdw" target="_blank" rel="noopener" href="https://wa.me/${SHOPN}?text=${m}">💬 اطلب عبر واتساب</a></div></div>`}
+function pdOrder(p){const m=encodeURIComponent('السلام عليكم،\nأنا جاي من منصة OCHSCOFFEE بخصم '+SHOPD+'\nوأرغب بطلب: '+p.name);return `<div class="pdo"><b>📲 طريقة الطلب</b><div class="pdt2">🎟️ خصم <bdi>${SHOPD}</bdi> للطلاب عند الطلب من المنصة</div><ol class="sprs"><li><span>1</span>اضغط «اطلب عبر واتساب»</li><li><span>2</span>ستفتح رسالة جاهزة باسم المنتج ومعها خصمك، أرسلها</li><li><span>3</span>نؤكد معك الطلب وتفاصيل الاستلام</li></ol><p>أو تواصل مباشرة على الرقم:</p><div class="pdn" dir="ltr">71119371</div><div class="pdb"><a class="pdw" target="_blank" rel="noopener" href="https://wa.me/${SHOPN}?text=${m}">💬 اطلب عبر واتساب</a></div></div>`}
 const pdStore=id=>PRODS.filter(p=>(p.cat||'misc')===id);
 function pdCard(p){return `<a class="sprc" href="#prod-${p.id}"><div class="spri"><img src="${p.imgs[0]}" alt="${esc(p.name)}" loading="lazy">${p.dl?'<span class="sprb">🚚 توصيل مجاني</span>':''}</div><div class="sprm"><b>${esc(p.name)}</b><small dir="ltr">${esc(p.en||'')}</small><div class="sprp">${p.price?`<strong><bdi>${p.price}</bdi> ر.ع</strong>`:'<strong>اسأل عن السعر</strong>'}<span>عرض ‹</span></div></div></a>`}
 function shopPage(id){id=id||'misc';const st=storeList().find(x=>x.url==='#store-'+id),L=pdStore(id);return ph(st?stIc(st):'🛒',st?st.name:'المتجر',L.length+' '+(L.length===1?'منتج':'منتجات'))
@@ -2981,7 +2981,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 01-01-2027 · غ</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 01-01-2027 · ف</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
