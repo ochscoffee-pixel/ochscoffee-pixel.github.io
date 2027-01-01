@@ -2445,7 +2445,7 @@ function libPage(id){
  MAJORS.forEach(m=>{const a=L.filter(x=>x.mid===m[0]);if(!a.length)return;h+='<h3 class="sec">🩺 '+esc(m[2])+'</h3>'+libCards(a.map(x=>{const sub=((((CURR[x.mid]||{})[x.n]||{}).subs)||[])[x.i]||'';return [x.t,'السنة '+x.n+(sub?' · '+sub:''),x.u]}))});return h}
 /* ===== shop products ===== */
 const SHOPN='96871119371';
-const SHOPD='5–10%';/* خصم الطالب عند الطلب من المنصة */
+const SHOPD='5%';/* خصم الطالب عند الطلب من المنصة */
 // المنتجات: أضف كائناً جديداً {id,cat:'misc',ic,name,en,tag,price,dl,imgs:[..],vid,desc,f:[..]}
 const PRODS=[{id:'1',cat:'misc',ic:'🚗',name:'طاولة سيارة 2 في 1',en:'\u20662-in-1 Steering Wheel Tray\u2069',tag:'اشتغل أو ادرس أو تناول وجبتك وأنت في السيارة',price:'6',dl:'توصيل مجاني إلى كلية عُمان للعلوم الصحية · فرع مسقط',
  imgs:['shop/car-tray-1.webp','shop/car-tray-2.webp'],vid:'shop/car-tray.mp4',
@@ -2981,7 +2981,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 01-01-2027 · ع</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 01-01-2027 · غ</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
