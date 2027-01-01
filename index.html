@@ -885,6 +885,7 @@ ol.sprs{display:block;list-style:none;margin:10px 0 6px;padding:0;text-align:sta
 .sprl .pda{width:52px;height:64px;font-size:40px;background:rgba(255,255,255,.18);position:absolute}.sprl .pdcn{top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(255,255,255,.2);font-size:13px}.sprl .sprx{position:absolute}
 .sprl .pda{top:calc(50% - 32px);border-radius:14px}.sprl .pdal{left:12px;right:auto;inset-inline-end:auto}.sprl .pdar{right:12px;left:auto;inset-inline-end:auto}
 
+.pdt2{background:rgba(255,255,255,.2);border-radius:12px;padding:8px 10px;margin:8px 0;font-weight:800;font-size:14px}
 </style>
 </head>
 <body>
@@ -2444,12 +2445,13 @@ function libPage(id){
  MAJORS.forEach(m=>{const a=L.filter(x=>x.mid===m[0]);if(!a.length)return;h+='<h3 class="sec">🩺 '+esc(m[2])+'</h3>'+libCards(a.map(x=>{const sub=((((CURR[x.mid]||{})[x.n]||{}).subs)||[])[x.i]||'';return [x.t,'السنة '+x.n+(sub?' · '+sub:''),x.u]}))});return h}
 /* ===== shop products ===== */
 const SHOPN='96871119371';
+const SHOPD='5–10%';/* خصم الطالب عند الطلب من المنصة */
 // المنتجات: أضف كائناً جديداً {id,cat:'misc',ic,name,en,tag,price,dl,imgs:[..],vid,desc,f:[..]}
 const PRODS=[{id:'1',cat:'misc',ic:'🚗',name:'طاولة سيارة 2 في 1',en:'\u20662-in-1 Steering Wheel Tray\u2069',tag:'اشتغل أو ادرس أو تناول وجبتك وأنت في السيارة',price:'6',dl:'توصيل مجاني إلى كلية عُمان للعلوم الصحية · فرع مسقط',
  imgs:['shop/car-tray-1.webp','shop/car-tray-2.webp'],vid:'shop/car-tray.mp4',
  desc:'طاولة عملية تُثبَّت على مقود السيارة وتُستخدم كمساحة للعمل أو الدراسة أو لتناول الطعام. تصميمها الذكي بمساحة واسعة يناسب اللابتوب والتابلت والوجبات، ومعها حامل مخصص للمشروبات لتجنّب الانسكابات. وعند عدم الاستخدام تتحول إلى مساحة تخزين للأغراض.',
  f:['طاولة عملية للعمل أو لتناول الطعام داخل السيارة','تصميم ذكي بمساحة واسعة تناسب اللابتوب والتابلت والوجبات','حامل مخصص للمشروبات لتجنّب الانسكابات','2 في 1: تتحول إلى مساحة تخزين للأغراض عند عدم الاستخدام','سهلة التركيب، عملية، ومتعددة الاستخدامات']}];
-function pdOrder(p){const m=encodeURIComponent('من منصة OCHSCOFFEE\nالسلام عليكم، أرغب بطلب: '+p.name);return `<div class="pdo"><b>📲 طريقة الطلب</b><ol class="sprs"><li><span>1</span>اضغط «اطلب عبر واتساب»</li><li><span>2</span>ستفتح رسالة جاهزة باسم المنتج، أرسلها</li><li><span>3</span>نؤكد معك الطلب وتفاصيل الاستلام</li></ol><p>أو تواصل مباشرة على الرقم:</p><div class="pdn" dir="ltr">71119371</div><div class="pdb"><a class="pdw" target="_blank" rel="noopener" href="https://wa.me/${SHOPN}?text=${m}">💬 اطلب عبر واتساب</a></div></div>`}
+function pdOrder(p){const m=encodeURIComponent('السلام عليكم، أنا جاي من منصة OCHSCOFFEE بخصم '+SHOPD+' وأرغب بطلب: '+p.name);return `<div class="pdo"><b>📲 طريقة الطلب</b><div class="pdt2">🎟️ خصم <bdi>${SHOPD}</bdi> للطلاب عند الطلب من المنصة</div><ol class="sprs"><li><span>1</span>اضغط «اطلب عبر واتساب»</li><li><span>2</span>ستفتح رسالة جاهزة باسم المنتج ومعها خصمك، أرسلها</li><li><span>3</span>نؤكد معك الطلب وتفاصيل الاستلام</li></ol><p>أو تواصل مباشرة على الرقم:</p><div class="pdn" dir="ltr">71119371</div><div class="pdb"><a class="pdw" target="_blank" rel="noopener" href="https://wa.me/${SHOPN}?text=${m}">💬 اطلب عبر واتساب</a></div></div>`}
 const pdStore=id=>PRODS.filter(p=>(p.cat||'misc')===id);
 function pdCard(p){return `<a class="sprc" href="#prod-${p.id}"><div class="spri"><img src="${p.imgs[0]}" alt="${esc(p.name)}" loading="lazy">${p.dl?'<span class="sprb">🚚 توصيل مجاني</span>':''}</div><div class="sprm"><b>${esc(p.name)}</b><small dir="ltr">${esc(p.en||'')}</small><div class="sprp">${p.price?`<strong><bdi>${p.price}</bdi> ر.ع</strong>`:'<strong>اسأل عن السعر</strong>'}<span>عرض ‹</span></div></div></a>`}
 function shopPage(id){id=id||'misc';const st=storeList().find(x=>x.url==='#store-'+id),L=pdStore(id);return ph(st?stIc(st):'🛒',st?st.name:'المتجر',L.length+' '+(L.length===1?'منتج':'منتجات'))
@@ -2979,7 +2981,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 01-01-2027 · س</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 01-01-2027 · ع</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid));
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
