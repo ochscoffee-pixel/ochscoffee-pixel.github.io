@@ -1305,7 +1305,7 @@ function route(id){
  {const dm=id.match(/^rd-s1-(\d+)$/);const du=dm&&RDU.find(x=>x.n===+dm[1]);if(du)return['Reading · '+du.t,'sk-s1-1-0',()=>rdPage(du)]}
  if(id==='bk-s1-1')return['Book Review Form','sk-s1-1-1',()=>bkPage()];
  {const tm=id.match(/^gt-(\d+)$/);const tu=tm&&gtU(tm[1]);if(tu)return['Test · Unit '+tu.n,'gr-s1-'+tu.g,()=>gtPage(tu)]}
- {if(id==='mathplan-s2')return['خطة مادة Math · الفصل الثاني','sb-s2-4',()=>mpPage()];if(id==='mathquiz')return['اختبارات Math التفاعلية','sb-s2-4',()=>mqHub()];const mq=id.match(/^mq-([a-z0-9]+)$/);if(mq&&mqSet(mq[1]))return[mqSet(mq[1]).t,'mathquiz',()=>mqPage(mq[1])]}
+ {if(id==='mathplan-s2')return['خطة مادة Math · الفصل الثاني','sb-s2-4',()=>mpPage()];if(id==='mathquiz')return['أسئلة مراجعة Math','sb-s2-4',()=>mqHub()];const mq=id.match(/^mq-([a-z0-9]+)$/);if(mq&&mqSet(mq[1]))return[mqSet(mq[1]).t,'mathquiz',()=>mqPage(mq[1])]}
  {if(id==='grplan-s2')return['خطة مادة Grammar · الفصل الثاني','sb-s2-2',()=>gr2Plan()];const g2=id.match(/^gr-s2-(\d+)$/);if(g2&&GRL2[+g2[1]])return[GRL2[+g2[1]][0],'sb-s2-2',()=>gr2Page(+g2[1])]}
  {const um=id.match(/^wu-s1-(\d+)$/);if(um&&WUD[um[1]])return[WUD[um[1]].t,'sk-s1-1-1',()=>wuPage(um[1])]}
  {const mm=id.match(/^mt-s1-(\d+)$/);if(mm&&MCD[mm[1]])return[MCD[mm[1]].t,'sb-s1-5',()=>mcPage(mm[1])]}
@@ -1377,7 +1377,7 @@ window.addEventListener('hashchange',closeNP);
 function updBell(){const n=allNotes().filter(x=>!getSeen().has(x.id)).length,b=document.getElementById('bell');if(!b)return;b.innerHTML='🔔'+(n?'<b>'+(n>9?'9+':n)+'</b>':'');b.classList.toggle('rg',n>0);b.setAttribute('aria-label','الإشعارات'+(n?' ('+n+' جديد)':''))}
 function idx(){const a=[[SVI,'الخدمات الطلابية','الاستشارة والاقتراحات والشكاوي وبطاقة الطالب وبيانات الخريجين','services'],['🗂️','بطاقات المصطلحات الطبية','بادئات ولواحق وجذور واختصارات طبية','cards'],['🎮','الألعاب','تحدّي التخصصات ولعبة Quoridor','games'],[PZI,'تحدّي التخصصات','لعبة كاهوت مباشرة بين التخصصات عن المصطلحات الطبية','game'],['♟️','لعبة Quoridor (كوريدور)','لعبة استراتيجية للاعبين · ضد الكمبيوتر أو مع صديق','quoridor']];
  [['new',NWI,'الطلاب الجدد'],['foundation',FND,'السنة التأسيسية'],['majors',MJI,'التخصصات الطبية'],['reminders',REMI,'تذكيراتي (جدول، مذاكرة، اختبارات، مهام)'],['calendar',CAL,'تواريخ مهمة'],['gpa',GPI,'حاسبة المعدل التراكمي GPA'],['absence',ABI,'احسب غيابك'],['hs',HSI,'السكن'],['tr',TRI,'المواصلات'],['stores',STI,'المتاجر'],['library',LIBI,'المكتبة الأكاديمية'],['quizgen',QGI,'أنشئ اختبارك من السلايدات'],['start','🚀','ابدأ من هنا (طالب جديد)']].forEach(x=>a.push([x[1],x[2],'',x[0]]));a.push([MNI,'مُعين','المساعد الذكي · الأسئلة الشائعة · اسأل عن القبول والدراسة','chat']);
- PRODS.forEach(p=>a.push([p.ic,p.name+' · '+p.en,'المتاجر · منتجات متنوعة','prod-'+p.id]));a.push(['🛒','منتجات متنوعة','المتاجر','store-misc']);a.push(['🧮','اختبارات Math التفاعلية','Math · اختبار نصفي كويز Moodle تدريب','mathquiz']);MQSETS.forEach(q=>a.push([q.ic,q.t,'اختبارات Math التفاعلية','mq-'+q.id]));MPF.forEach(f=>a.push(['📄',f[0],'ملفات Math · '+f[1],'mathplan-s2']));a.push(['📚','Book Review Form · نموذج مراجعة الكتاب','Writing · اختبار الكتاب المفتوح · تدريب تفاعلي','bk-s1-1']);a.push(['🗓️','خطة مادة Math · الفصل الثاني','Math · FND 201 · الأسابيع والتقييم والمخرجات','mathplan-s2']);a.push(['🗓️','خطة مادة Grammar · الفصل الثاني','Grammar · FND102 · الدروس والأسابيع والتقييمات','grplan-s2']);GRL2.forEach((x,n)=>a.push(['📘',x[0],'Grammar · الفصل الثاني · '+x[1],'gr-s2-'+n]));GTU.forEach(u=>a.push(['📝','Grammar Test · Unit '+u.n+' · '+u.t,'Grammar · اختبار تفاعلي','gt-'+u.n]));RDU.forEach(u=>a.push([u.ic,'Reading Practice · '+u.t,'Reading · تدريب تفاعلي · '+u.d,'rd-s1-'+u.n]));Object.keys(WUD).forEach(k=>a.push([WUD[k].ic,WUD[k].t+' · '+WUD[k].ar,'Writing · Reading & Writing · الفصل الأول','wu-s1-'+k]));Object.keys(MCD).forEach(k=>a.push([MCD[k].ic,'Medical Terminology · '+MCD[k].t+' · '+MCD[k].ar,'Medical Terms · الفصل الأول · السنة التأسيسية','mt-s1-'+k]));['1','2','3','w'].forEach(k=>a.push([IUD[k].ic,IUD[k].t+' · '+IUD[k].ar,'Introductory Units · الفصل الأول · السنة التأسيسية','iu-s1-'+k]));WRD.W.forEach((x,i)=>a.push([x.ic,x.t+' · '+x.ar,'Writing · Reading & Writing · الفصل الأول · أنواع الفقرات','wr-s1-'+(i+1)]));a.push(['🎯','Marking Criteria · معايير تصحيح الفقرة','Writing · الفصل الأول','wr-s1-m']);a.push(['📋','Course Syllabus · English 1 FND 101','الخطة الدراسية · الفصل الأول · التقييم والحضور','syl-s1']);LSU.forEach(u=>a.push(['🎧','Listening Practice · Unit '+u.n,'Listening & Speaking · الفصل الأول · '+u.t,'ls-s1-'+u.n]));GRL.forEach((x,n)=>a.push(['📘',x[0],'Grammar · الفصل الأول · '+x[1],'gr-s1-'+n]));Object.keys(SEMD).forEach((k,i)=>{a.push([[SM1,SM2,SM3][i],SEMS[k],'Level '+(i+1),k]);SEMD[k].s.forEach((s,j)=>{if(!(SEMD[k].h||[]).includes(j))a.push(['📖',s,SEMS[k]+' · Level '+(i+1),'sb-'+k+'-'+j])});Object.keys(SEMD[k].k||{}).forEach(x=>SEMD[k].k[x].forEach((q,n)=>a.push([q[0],SEMD[k].s[x]+' · '+q[1],SEMS[k]+' · Level '+(i+1)+' · اختبارات وملخصات','sk-'+k+'-'+x+'-'+n])))});
+ PRODS.forEach(p=>a.push([p.ic,p.name+' · '+p.en,'المتاجر · منتجات متنوعة','prod-'+p.id]));a.push(['🛒','منتجات متنوعة','المتاجر','store-misc']);a.push(['🧮','أسئلة مراجعة Math','Math · مراجعة ميدتيرم فاينل كويز Moodle تدريب','mathquiz']);MQSETS.forEach(q=>a.push([q.ic,q.t,'أسئلة مراجعة Math','mq-'+q.id]));MPF.forEach(f=>a.push(['📄',f[0],'ملفات Math · '+f[1],'mathplan-s2']));a.push(['📚','Book Review Form · نموذج مراجعة الكتاب','Writing · اختبار الكتاب المفتوح · تدريب تفاعلي','bk-s1-1']);a.push(['🗓️','خطة مادة Math · الفصل الثاني','Math · FND 201 · الأسابيع والتقييم والمخرجات','mathplan-s2']);a.push(['🗓️','خطة مادة Grammar · الفصل الثاني','Grammar · FND102 · الدروس والأسابيع والتقييمات','grplan-s2']);GRL2.forEach((x,n)=>a.push(['📘',x[0],'Grammar · الفصل الثاني · '+x[1],'gr-s2-'+n]));GTU.forEach(u=>a.push(['📝','Grammar Test · Unit '+u.n+' · '+u.t,'Grammar · اختبار تفاعلي','gt-'+u.n]));RDU.forEach(u=>a.push([u.ic,'Reading Practice · '+u.t,'Reading · تدريب تفاعلي · '+u.d,'rd-s1-'+u.n]));Object.keys(WUD).forEach(k=>a.push([WUD[k].ic,WUD[k].t+' · '+WUD[k].ar,'Writing · Reading & Writing · الفصل الأول','wu-s1-'+k]));Object.keys(MCD).forEach(k=>a.push([MCD[k].ic,'Medical Terminology · '+MCD[k].t+' · '+MCD[k].ar,'Medical Terms · الفصل الأول · السنة التأسيسية','mt-s1-'+k]));['1','2','3','w'].forEach(k=>a.push([IUD[k].ic,IUD[k].t+' · '+IUD[k].ar,'Introductory Units · الفصل الأول · السنة التأسيسية','iu-s1-'+k]));WRD.W.forEach((x,i)=>a.push([x.ic,x.t+' · '+x.ar,'Writing · Reading & Writing · الفصل الأول · أنواع الفقرات','wr-s1-'+(i+1)]));a.push(['🎯','Marking Criteria · معايير تصحيح الفقرة','Writing · الفصل الأول','wr-s1-m']);a.push(['📋','Course Syllabus · English 1 FND 101','الخطة الدراسية · الفصل الأول · التقييم والحضور','syl-s1']);LSU.forEach(u=>a.push(['🎧','Listening Practice · Unit '+u.n,'Listening & Speaking · الفصل الأول · '+u.t,'ls-s1-'+u.n]));GRL.forEach((x,n)=>a.push(['📘',x[0],'Grammar · الفصل الأول · '+x[1],'gr-s1-'+n]));Object.keys(SEMD).forEach((k,i)=>{a.push([[SM1,SM2,SM3][i],SEMS[k],'Level '+(i+1),k]);SEMD[k].s.forEach((s,j)=>{if(!(SEMD[k].h||[]).includes(j))a.push(['📖',s,SEMS[k]+' · Level '+(i+1),'sb-'+k+'-'+j])});Object.keys(SEMD[k].k||{}).forEach(x=>SEMD[k].k[x].forEach((q,n)=>a.push([q[0],SEMD[k].s[x]+' · '+q[1],SEMS[k]+' · Level '+(i+1)+' · اختبارات وملخصات','sk-'+k+'-'+x+'-'+n])))});
  MAJORS.forEach(m=>a.push([m[1],'تخصص '+m[2],m[3],'m-'+m[0]]));
  Object.keys(INFO).forEach(k=>a.push([ICO[k]||INFO[k][0],INFO[k][1],'',k]));
  a.push([CAL,'تواريخ مهمة لطلبة السنة التأسيسية','','calendar']);a.push([CAL,'تواريخ مهمة لطلبة التخصصات','','calendar']);REG.forEach((r,i)=>{a.push([HSI,'سكنات '+r,'','hs-'+i]);a.push([TRI,'مواصلات '+r,'','tr-'+i])});STORES.forEach(t=>a.push([t.emoji,t.name,t.desc,t.url||'stores']));MAJORS.forEach(m=>{a.push(['📖','نبذة عن '+m[2],'','ab-'+m[0]]);a.push(['🥼','مواصفات الزي الرسمي ('+m[2]+')','','u-'+m[0]])});MAJORS.forEach(m=>[1,2,3,4].forEach(n=>(((CURR[m[0]]||{})[n]||{}).sc||[]).forEach((c,k)=>{if(c)a.push(['🗂️',semLbl(n,k,m[0]),m[2]+' · '+YN[n-1],'ms-'+m[0]+'-'+n+'-'+k])})));MAJORS.forEach(m=>[1,2,3,4].forEach(n=>(((CURR[m[0]]||{})[n]||{}).subs||[]).forEach((x,i)=>a.push(['📖',x,m[2]+' · '+YN[n-1],'mb-'+m[0]+'-'+n+'-'+i]))));BL.forEach(b=>a.push([b.icon||'🔗',b.title,b.text||'',b.kind==='link'?b.url:b.kind==='section'?'c-'+b.id:b.parent]));
@@ -3171,7 +3171,7 @@ const mqM=(q,o,a,e)=>({k:'m',q:q,o:o,a:a,e:e||''}),mqT=(q,a,e)=>({k:'t',q:q,a:a,
 const MQTERMS=['Factor','Multiple','Significant figure','Standard form','Formula','Linear equation'];
 const mqDef=(q,i)=>{const o=[0,1,3,5].map(k=>MQTERMS[(i+k)%6]).sort();return mqM(q,o,o.indexOf(MQTERMS[i]),'= '+MQTERMS[i])};
 const MQSETS=[
-{id:'mid',ic:'🎯',t:'اختبار نصفي شامل (100 درجة)',d:'نموذج اختبار منتصف الفصل: اختيار من متعدد، كسور ونسب، أسس وتحويلات، جبر.',q:[].concat(
+{id:'mid',ic:'🎯',t:'أسئلة مراجعة للميدتيرم',d:'أسئلة على نمط الميدتيرم (100 درجة): اختيار من متعدد، كسور ونسب، أسس وتحويلات، جبر.',q:[].concat(
  mqG('Question 1 · Multiple choice',[
   mqM('Which of the following is irrational?',['0.125','√7','3/8','2.5'],1,'√7 is not a perfect square root, so it cannot be written as a fraction.'),
   mqM('LCM of 6 and 15 is:',['15','30','45','60'],1,'6 = 2×3, 15 = 3×5 → LCM = 2×3×5 = 30'),
@@ -3217,7 +3217,7 @@ const MQSETS=[
   mqN('Graph of y = −x + 4: what is the gradient?','-1','m = −1 (the line goes down)'),
   mqN('Graph of y = −x + 4: what is the y-intercept?','4','c = 4 → (0, 4)')])
 )},
-{id:'fnd',ic:'📘',t:'كويز FND-201 (الأعداد والعوامل والنسب)',d:'كويز الكلية: أنواع الأعداد، العوامل والمضاعفات، الكسور، النسب المئوية.',q:[].concat(
+{id:'fnd',ic:'📘',t:'أسئلة مراجعة لأول 3 دروس',d:'أنواع الأعداد، العوامل والمضاعفات والأعداد الأولية، الكسور، العشري والنسب المئوية.',q:[].concat(
  mqG('Section A · Multiple choice',[
   mqM('Which of the following is an irrational number?',['0.25','3/4','√2','0.6'],2,'√2 = 1.41421… never ends and never repeats.'),
   mqM('Which number is a prime number?',['21','29','39','49'],1,'21 = 3×7, 39 = 3×13, 49 = 7×7. 29 has only the factors 1 and 29.'),
@@ -3247,7 +3247,7 @@ const MQSETS=[
   mqN('Find 25% of 240.','60','240 ÷ 4 = 60'),
   mqN('In a class the ratio of boys to girls is 3 : 5. If there are 24 boys, how many girls are there?','40','24 ÷ 3 = 8 per part → 5 × 8 = 40')])
 )},
-{id:'p40',ic:'📝',t:'نصفي تدريبي (40 درجة)',d:'8 أجزاء × 5 أسئلة: عوامل، أنواع الأعداد، كسور، نسب، أسس، قياس، معادلات.',q:[].concat(
+{id:'p40',ic:'📝',t:'أسئلة مراجعة للميدتيرم · نموذج 40 درجة',d:'8 أجزاء × 5 أسئلة: عوامل، أنواع الأعداد، كسور، نسب، أسس، قياس، معادلات.',q:[].concat(
  mqG('Part A · Factors, multiples & prime',[
   mqN('Find all factors of 48.\n(separate with commas)','1,2,3,4,6,8,12,16,24,48','48 = 1×48 = 2×24 = 3×16 = 4×12 = 6×8',{ty:'set',d:'1, 2, 3, 4, 6, 8, 12, 16, 24, 48'}),
   mqN('Write the first five multiples of 9.','9,18,27,36,45','9×1, 9×2, 9×3, 9×4, 9×5',{ty:'set',ord:1,d:'9, 18, 27, 36, 45'}),
@@ -3443,7 +3443,7 @@ const MQSETS=[
   mqN('Solve the equation: 3x + 5 − x = 6x − 15','5','2x + 5 = 6x − 15 → 20 = 4x → x = 5'),
   mqN('The ratio of nurses to doctors is 20 : 1. If the total number of doctors and nurses is 210, how many doctors are there?','10','210 ÷ 21 = 10')])
 )},
-{id:'trig',ic:'📐',t:'Pythagoras والنسب المثلثية',d:'نظرية فيثاغورس، sin وcos وtan، مسائل الأسبوع 10، وواجب زوايا الارتفاع والانخفاض. استخدم الآلة الحاسبة بوضع Degrees.',q:[].concat(
+{id:'trig',ic:'📐',t:'أسئلة مراجعة للفاينل · Pythagoras والنسب المثلثية',d:'نظرية فيثاغورس، sin وcos وtan، مسائل الأسبوع 10، وواجب زوايا الارتفاع والانخفاض. استخدم الآلة الحاسبة بوضع Degrees.',q:[].concat(
  mqG('Week 10 · Pythagoras’ theorem',[
   mqM('A triangle has sides 5 cm, 12 cm and 13 cm. Is it right-angled?',['Yes, because 5² + 12² = 13²','No, because 5 + 12 ≠ 13','Yes, because 13 is the longest side','No, because 13 is odd'],0,'25 + 144 = 169 = 13² → Pythagoras holds, so the angle opposite 13 is 90°.'),
   mqT('A triangle with sides 7 cm, 8 cm and 10 cm is right-angled.',false,'7² + 8² = 49 + 64 = 113, but 10² = 100 → not equal.'),
@@ -3467,13 +3467,14 @@ const MQSETS=[
 ];
 (function(){
  const sp=(id,parts)=>{const i=MQSETS.findIndex(x=>x.id===id),b=MQSETS[i],out=parts.map(p=>({id:p[0],ic:p[1],t:p[2],d:p[3],q:b.q.filter(x=>p[4].some(g=>x.g.indexOf(g)===0))}));MQSETS.splice.apply(MQSETS,[i,1].concat(out))};
- sp('q1',[['q1','🧪','كويز 1 ومراجعة كاهوت','أسئلة كويز 1 (اختيار ومسائل) ومراجعة على نمط كاهوت: أعداد، نسب، صيغة قياسية، تحويلات.',['Quiz 1','Revision']],
-  ['sf','🔢','الأرقام المعنوية والتقريب','عدد الأرقام المعنوية، التقريب لأرقام معنوية ولمنازل عشرية، والدقة في الجمع والطرح.',['Significant']],
-  ['pyr','🗂️','ورقة نصفي سابقة','نسب وتناسب، تحويل وحدات، أسس، تحليل للعوامل الأولية، وجدول التحويل بين الكسر والعشري والنسبة.',['Previous']]]);
- sp('mdl',[['mdl1','💻','نماذج Moodle (١)','صح/خطأ واختيار وإجابات قصيرة: أعداد أولية، تقريب، نسب، صيغ.',['Moodle model 1','Moodle model 2','Moodle model 3','Moodle model 4','Moodle model 5']],
-  ['mdl2','💻','نماذج Moodle (٢)','أسس، نسب، تحويلات، أعداد عشرية دورية، ومطابقة التعريفات.',['Moodle model 6','Moodle model 7','Moodle model 8','Moodle model 9']]]);
+ sp('q1',[['q1','🧪','أسئلة مراجعة للكويز 1','أسئلة الكويز 1 ومراجعة على نمط كاهوت: أعداد، نسب، صيغة قياسية، تحويلات.',['Quiz 1','Revision']],
+  ['sf','🔢','أسئلة مراجعة: الأرقام المعنوية والتقريب','عدد الأرقام المعنوية، التقريب لأرقام معنوية ولمنازل عشرية، والدقة في الجمع والطرح.',['Significant']],
+  ['pyr','🗂️','أسئلة مراجعة للميدتيرم · ورقة سنة سابقة','نسب وتناسب، تحويل وحدات، أسس، تحليل للعوامل الأولية، وجدول التحويل بين الكسر والعشري والنسبة.',['Previous']]]);
+ sp('mdl',[['mdl1','💻','أسئلة مراجعة (نمط Moodle) ١','صح/خطأ واختيار وإجابات قصيرة: أعداد أولية، تقريب، نسب، صيغ.',['Moodle model 1','Moodle model 2','Moodle model 3','Moodle model 4','Moodle model 5']],
+  ['mdl2','💻','أسئلة مراجعة (نمط Moodle) ٢','أسس، نسب، تحويلات، أعداد عشرية دورية، ومطابقة التعريفات.',['Moodle model 6','Moodle model 7','Moodle model 8','Moodle model 9']]]);
 })();
 
+MQSETS.sort((a,b)=>['fnd','q1','sf','mid','p40','pyr','mdl1','mdl2','trig'].indexOf(a.id)-['fnd','q1','sf','mid','p40','pyr','mdl1','mdl2','trig'].indexOf(b.id));
 /* ===== Math level 2: interactive quizzes (engine) ===== */
 const MQ={id:'',q:[],i:0,a:[],fin:false,shuf:0,all:0};
 let MQB={};try{MQB=JSON.parse(localStorage.getItem('ochs-mq')||'{}')||{}}catch(e){MQB={}}
@@ -3557,13 +3558,13 @@ function mqTx(t){return esc(t).replace(/\n/g,'<br>')}
 function mqView(){const s=mqSet(MQ.id);if(!s)return '';
  if(!MQ.q.length){const b=MQB[s.id],gs=[];s.q.forEach(x=>{if(x.g&&gs.indexOf(x.g)<0)gs.push(x.g)});
   return `<div class="qgc"><p class="qgok">${esc(s.d)}</p><p class="qgn"><b>${s.q.length}</b> سؤالًا${b&&b[1]===s.q.length?` · أفضل نتيجة لك: <b dir="ltr">${b[0]} / ${b[1]}</b>`:''}</p>`
-   +(gs.length>1?`<details class="qgd"><summary>محتوى الاختبار (${gs.length} أقسام)</summary><ul class="qgul" dir="ltr" style="text-align:left">${gs.map(g=>'<li>'+esc(g)+'</li>').join('')}</ul></details>`:'')
-   +`<ul class="qgul"><li>بعد كل سؤال يظهر الحل الصحيح وطريقة الوصول إليه.</li><li>في الأسئلة الكتابية اكتب الجواب بأي صيغة صحيحة: <bdi dir="ltr">3/4</bdi> أو <bdi dir="ltr">0.75</bdi> أو <bdi dir="ltr">75%</bdi> حسب المطلوب، والأس بالرمز <bdi dir="ltr">^</bdi> مثل <bdi dir="ltr">2^4</bdi>، والضرب <bdi dir="ltr">*</bdi> أو <bdi dir="ltr">×</bdi>.</li><li>إن كان جوابك صحيحًا بصيغة لم يتعرّف عليها الاختبار فاضغط «إجابتي صحيحة».</li></ul>`
-   +`<button type="button" class="gqn" onclick="mqStart(0)">▶ ابدأ الاختبار</button><button type="button" class="qgln" onclick="mqStart(1)">🔀 ابدأ بترتيب عشوائي</button></div>`}
+   +(gs.length>1?`<details class="qgd"><summary>محتوى الأسئلة (${gs.length} أقسام)</summary><ul class="qgul" dir="ltr" style="text-align:left">${gs.map(g=>'<li>'+esc(g)+'</li>').join('')}</ul></details>`:'')
+   +`<ul class="qgul"><li>بعد كل سؤال يظهر الحل الصحيح وطريقة الوصول إليه.</li><li>في الأسئلة الكتابية اكتب الجواب بأي صيغة صحيحة: <bdi dir="ltr">3/4</bdi> أو <bdi dir="ltr">0.75</bdi> أو <bdi dir="ltr">75%</bdi> حسب المطلوب، والأس بالرمز <bdi dir="ltr">^</bdi> مثل <bdi dir="ltr">2^4</bdi>، والضرب <bdi dir="ltr">*</bdi> أو <bdi dir="ltr">×</bdi>.</li><li>إن كان جوابك صحيحًا بصيغة لم تتعرّف عليها الصفحة فاضغط «إجابتي صحيحة».</li></ul>`
+   +`<button type="button" class="gqn" onclick="mqStart(0)">▶ ابدأ المراجعة</button><button type="button" class="qgln" onclick="mqStart(1)">🔀 ابدأ بترتيب عشوائي</button></div>`}
  if(MQ.fin){const L=MQ.q.length,sc=mqScore(),pc=Math.round(sc/L*100),miss=MQ.q.map((q,i)=>[q,MQ.a[i]]).filter(x=>!(x[1]&&x[1].ok));
-  return `<div class="gqr ${pc>=80?'ok':pc>=60?'mid':'no'}"><b dir="ltr">${sc} / ${L}</b><em dir="ltr">${pc}%</em><span>${sc===L?'🏆 ممتاز! علامة كاملة':pc>=80?'👏 رائع':pc>=60?'👍 جيد، راجع الأخطاء':'📚 راجع الدرس وأعد المحاولة'}</span><button type="button" onclick="mqStart(${MQ.shuf})">↺ أعد الاختبار</button></div>`
+  return `<div class="gqr ${pc>=80?'ok':pc>=60?'mid':'no'}"><b dir="ltr">${sc} / ${L}</b><em dir="ltr">${pc}%</em><span>${sc===L?'🏆 ممتاز! علامة كاملة':pc>=80?'👏 رائع':pc>=60?'👍 جيد، راجع الأخطاء':'📚 راجع الدرس وأعد المحاولة'}</span><button type="button" onclick="mqStart(${MQ.shuf})">↺ أعد المراجعة</button></div>`
    +(miss.length?`<h4 class="gqm">الأسئلة التي أخطأت فيها (${miss.length})</h4>`+miss.map(x=>`<div class="gq gqmiss"><b dir="auto">${mqTx(x[0].q)}</b><p dir="auto">✔ ${esc(mqShow(x[0]))}</p>${x[0].e?`<small class="mqsol" dir="auto">${mqTx(x[0].e)}</small>`:''}</div>`).join('')+`<button type="button" class="gqn" onclick="mqRetry()">🎯 أعد الأسئلة التي أخطأت فيها فقط</button>`:'')
-   +`<p class="gqp"><a href="#mathquiz">← كل اختبارات Math</a></p>`}
+   +`<p class="gqp"><a href="#mathquiz">← كل أسئلة المراجعة</a></p>`}
  const L=MQ.q.length,i=MQ.i,q=MQ.q[i],a=MQ.a[i],ans=!!a,last=i===L-1;let body;
  if(q.k==='n')body=ans?`<div class="mqyo" dir="auto">${a.sk?'— لم تُجب —':'إجابتك: <bdi dir="ltr">'+esc(a.v)+'</bdi>'}</div>`:`<div class="qgfi"><input id="mqi" class="qgin mqin" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتب إجابتك" onkeydown="if(event.key==='Enter')mqChk()"><div class="mqbt"><button type="button" class="gqn" onclick="mqChk()">تحقق</button><button type="button" class="mqsk" onclick="mqGive()">أظهر الحل</button></div></div>`;
  else{const opts=q.k==='t'?['صح (True)','خطأ (False)']:q.o,long=opts.some(t=>String(t).length>24),cor=q.k==='t'?(q.a?0:1):q.a;
@@ -3576,13 +3577,13 @@ function mqView(){const s=mqSet(MQ.id);if(!s)return '';
   +`<div class="gq">${q.g?`<span class="qgk" dir="ltr">${esc(q.g)}</span>`:''}<div class="gqt"><span>${i+1}</span><b dir="auto">${mqTx(q.q)}</b></div>${body}${fb}</div>`
   +`<p class="gqp"><a href="javascript:mqBack()">إنهاء والعودة</a></p>`}
 function mqBack(){MQ.q=[];MQ.fin=false;mqDraw();mqTop()}
-function mqHub(){return ph('🧮','اختبارات Math التفاعلية','Basic Mathematics · FND 201 · الفصل الثاني')
- +'<div class="box"><p style="margin:0;line-height:1.9">'+MQSETS.reduce((n,s)=>n+s.q.length,0)+' سؤالًا من نماذج الاختبارات والكويزات وتدريبات المادة، تُصحَّح فورًا مع شرح الحل.</p></div>'
+function mqHub(){return ph('🧮','أسئلة مراجعة Math','Basic Mathematics · FND 201 · الفصل الثاني')
+ +'<div class="box"><p style="margin:0;line-height:1.9">'+MQSETS.reduce((n,s)=>n+s.q.length,0)+' سؤالًا من أوراق الميدتيرم والكويزات وتدريبات المادة، تُصحَّح فورًا مع شرح الحل.</p></div>'
  +'<div class="grid">'+MQSETS.map(s=>{const b=MQB[s.id],done=b&&b[1]===s.q.length;return `<a class="card" href="#mq-${s.id}"><span class="ic">${s.ic}</span><b>${esc(s.t)}</b><small>${s.q.length} سؤالًا${done?' · ✓ '+b[0]+'/'+b[1]:''}</small></a>`}).join('')+'</div>'
- +'<p class="note">الأسئلة مكتوبة من أوراق الاختبار والتدريبات المعطاة في المادة. إن رأيت جوابًا غير صحيح فاستخدم زر «أبلغ عن مشكلة» أسفل الصفحة.</p>'}
+ +'<p class="note">الأسئلة مكتوبة من أوراق المراجعة والتدريبات المعطاة في المادة. إن رأيت جوابًا غير صحيح فاستخدم زر «أبلغ عن مشكلة» أسفل الصفحة.</p>'}
 function mqPage(id){const s=mqSet(id);MQ.id=id;MQ.q=[];MQ.i=0;MQ.a=[];MQ.fin=false;
- return ph(s.ic,s.t,s.q.length+' سؤالًا')+'<div id="mqm" class="qg">'+mqView()+'</div><p class="gqp"><a href="#mathquiz">← كل اختبارات Math</a></p>'}
-const MQH=()=>'<h3 class="sec">🧮 اختبارات تفاعلية</h3><div class="grid"><a class="card" href="#mathquiz"><span class="ic">🧮</span><b>اختبارات Math التفاعلية</b><small>'+MQSETS.reduce((n,s)=>n+s.q.length,0)+' سؤالًا مع الحل · نصفي، كويزات، Moodle</small></a></div>';
+ return ph(s.ic,s.t,s.q.length+' سؤالًا')+'<div id="mqm" class="qg">'+mqView()+'</div><p class="gqp"><a href="#mathquiz">← كل أسئلة المراجعة</a></p>'}
+const MQH=()=>'<h3 class="sec">🧮 أسئلة مراجعة تفاعلية</h3><div class="grid"><a class="card" href="#mathquiz"><span class="ic">🧮</span><b>أسئلة مراجعة Math</b><small>'+MQSETS.reduce((n,s)=>n+s.q.length,0)+' سؤالًا مع الحل · ميدتيرم، فاينل، كويزات، Moodle</small></a></div>';
 
 const MPF=[["Arithmetic Introduction", "الأسبوع 1 · مقدمة في الحساب", "docs/MP-Arithmetic-Introduction.pdf"], ["Types of Number", "الأسبوع 1 · أنواع الأعداد", "docs/MP-Types-of-Number.pdf"], ["Factors, Multiples & Prime", "الأسبوع 1 · العوامل والمضاعفات والأعداد الأولية", "docs/MP-Factors-Multiples-Prime.pdf"], ["Operations on Fractions", "الأسبوعان 2–3 · العمليات على الكسور", "docs/MP-Operations-on-Fractions.pdf"], ["Decimals, Fractions & Percentages", "الأسبوعان 2–3 · العشري والكسر والنسبة المئوية", "docs/MP-Decimals-Fractions-Percentages.pdf"], ["Ratio & Percentage", "الأسبوعان 2–3 · النسبة والتناسب والنسب المئوية", "docs/MP-Ratio-and-Percentage.pdf"], ["Exponents", "الأسبوع 4 · الأسس", "docs/MP-Exponents.pdf"], ["Measurements", "الأسبوع 5 · القياسات وتحويل الوحدات", "docs/MP-Measurements.pdf"], ["Linear Equations", "الأسبوع 6 · المعادلات الخطية", "docs/MP-Linear-Equations.pdf"], ["Simultaneous Linear Equations", "الأسبوعان 6–7 · المعادلات الآنية", "docs/MP-Simultaneous-Equations.pdf"], ["Sectors & Arcs", "الأسبوع 7 · القطاعات والأقواس", "docs/MP-Sectors-and-Arcs.pdf"], ["Angles", "الأسبوع 8 · الزوايا", "docs/MP-Angles.pdf"], ["Pythagoras & Trigonometry", "الأسبوع 10 · فيثاغورس وsin وcos وtan", "docs/MP-Week10-Pythagoras-Trigonometry.pdf"], ["Angle of Elevation & Depression", "الأسبوع 11 · زاويتا الارتفاع والانخفاض", "docs/MP-Elevation-Depression.pdf"], ["Final.pdf · ملف المراجعة النهائية", "رابط Google Drive", "https://drive.google.com/open?id=1VncvXPIX6WOUNdOufGdSoRLCCBRPbw1L"], ["Course Syllabus FND 201", "توصيف المادة · الفصل الثاني 2025-26", "docs/MP-Course-Syllabus-FND201.pdf"]];
 
@@ -3693,7 +3694,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 02-01-2027 · ن٢</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid))+rptHTML(rid);
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 02-01-2027 · س٢</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid))+rptHTML(rid);
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
