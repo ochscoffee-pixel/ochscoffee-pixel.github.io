@@ -3136,15 +3136,19 @@ function qgHTML(){return ph(QGI,'أنشئ اختبارك','ارفع سلايدا
 const HG=(t,a)=>'<h3 class="sec">'+t+'</h3>'+sub(a);
 /* ===== الإبلاغ عن مشكلة + ابدأ من هنا ===== */
 const REPORT_FORM='',REPORT_ENTRY='';/* اختياري: رابط Google Form (viewform) ورقم الحقل entry.xxxx ، وإن تُركا فارغين يُرسَل البلاغ واتساب */
-const RPTN=SHOPN;
+const RPTIG='https://ig.me/m/ochscoffee';
 const RPTT=[['link','🔗 رابط لا يعمل'],['info','⚠️ معلومة خاطئة أو قديمة'],['bug','🐞 خطأ في الموقع'],['idea','💡 اقتراح']];
 function rptHTML(id){return /^(dashboard|edit-news|search|quiz|game|play-)/.test(id)?'':'<div class="rpt"><button type="button" onclick="rptOpen()">🚩 أبلغ عن مشكلة أو رابط لا يعمل</button></div>'}
 function rptOpen(){const t=(document.getElementById('ttl')||{}).textContent||document.title;
- remSheet('<div class="insh"><b>🚩 أبلغ عن مشكلة</b><button type="button" onclick="remClose()" aria-label="إغلاق">✕</button></div><div class="rf"><div class="rfl">الصفحة: <b>'+esc(t)+'</b></div><div class="rfl">نوع المشكلة</div><div class="dch">'+RPTT.map((x,k)=>'<label><input type="radio" name="rpt" value="'+x[0]+'"'+(k?'':' checked')+'><span>'+x[1]+'</span></label>').join('')+'</div><div class="rfl">التفاصيل (اختياري)</div><textarea id="rptx" class="qgin" rows="3" maxlength="400" placeholder="مثال: الرابط يطلب صلاحية الوصول"></textarea><button type="button" class="rfs" onclick="rptSend()">'+(REPORT_FORM?'إرسال البلاغ':'إرسال عبر واتساب')+'</button></div>')}
+ remSheet('<div class="insh"><b>🚩 أبلغ عن مشكلة</b><button type="button" onclick="remClose()" aria-label="إغلاق">✕</button></div><div class="rf"><div class="rfl">الصفحة: <b>'+esc(t)+'</b></div><div class="rfl">نوع المشكلة</div><div class="dch">'+RPTT.map((x,k)=>'<label><input type="radio" name="rpt" value="'+x[0]+'"'+(k?'':' checked')+'><span>'+x[1]+'</span></label>').join('')+'</div><div class="rfl">التفاصيل (اختياري)</div><textarea id="rptx" class="qgin" rows="3" maxlength="400" placeholder="مثال: الرابط يطلب صلاحية الوصول"></textarea>'+(REPORT_FORM?'':'<p class="qgn">سيُنسخ نص البلاغ ثم تُفتح محادثة إنستجرام، ألصقه فيها وأرسله.</p>')+'<button type="button" class="rfs" onclick="rptSend()">'+(REPORT_FORM?'إرسال البلاغ':'إرسال عبر إنستجرام')+'</button></div>')}
 function rptSend(){const ck=document.querySelector('input[name="rpt"]:checked'),ty=RPTT.find(x=>ck&&x[0]===ck.value)||RPTT[0],tx=((document.getElementById('rptx')||{}).value||'').trim(),t=(document.getElementById('ttl')||{}).textContent||document.title;
  const m='🚩 بلاغ من منصة OCHSCOFFEE\nالنوع: '+ty[1]+'\nالصفحة: '+t+'\nالرابط: '+location.href+(tx?'\nالتفاصيل: '+tx:'');
- const u=REPORT_FORM?REPORT_FORM+(REPORT_ENTRY?(REPORT_FORM.indexOf('?')>0?'&':'?')+REPORT_ENTRY+'='+encodeURIComponent(m):''):'https://wa.me/'+RPTN+'?text='+encodeURIComponent(m);
- remClose();window.open(u,'_blank','noopener');toast('شكرًا لك، وصل بلاغك إلى الرسالة الجاهزة')}
+ remClose();
+ if(REPORT_FORM){window.open(REPORT_FORM+(REPORT_ENTRY?(REPORT_FORM.indexOf('?')>0?'&':'?')+REPORT_ENTRY+'='+encodeURIComponent(m):''),'_blank','noopener');toast('شكرًا لك');return}
+ const fin=ok=>{toast(ok?'✅ نُسخ البلاغ، ألصقه في محادثة إنستجرام وأرسله':'افتح المحادثة واكتب البلاغ: '+t)};
+ let ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(()=>fin(true),()=>fin(false));ok=true}}catch(_){}
+ if(!ok){try{const a=document.createElement('textarea');a.value=m;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(_){}fin(ok)}
+ window.open(RPTIG,'_blank','noopener')}
 const STEPS=[['1','القبول والتسجيل','الإجراءات والمستندات المطلوبة للتسجيل','i-admission'],['2','اختبار تحديد المستوى','ما هو، ونماذج وتجارب الطلاب السابقين','i-placement'],['3','السكن','سكنات الطلبة حسب منطقتك','hs']];
 function startHTML(){return ph('🚀','ابدأ من هنا','٣ خطوات تبدأ بها رحلتك في الكلية')
  +'<div class="grid">'+STEPS.map(x=>'<a class="card" href="#'+x[3]+'"><span class="ic"><b class="stn">'+x[0]+'</b></span><b>'+x[1]+'</b><small>'+x[2]+'</small></a>').join('')+'</div>'
@@ -3257,7 +3261,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 01-01-2027 · ح٢</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid))+rptHTML(rid);
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 01-01-2027 · ط٢</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid))+rptHTML(rid);
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
