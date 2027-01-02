@@ -2832,6 +2832,9 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 (SUBL['s2-5']=SUBL['s2-5']||{}).b=SUBL['s1-5'].b.slice();
 (SUBL['s2-1']=SUBL['s2-1']||{}).b=[['كتاب Reading & Writing · Q Skills for Success 3','https://drive.google.com/file/d/1UqsnarKne-3bKZiZOxh0Ec3HLBOPelQk/view','Google Drive · ملف']];
 (SUBL['s2-7']=SUBL['s2-7']||{}).b=[['كتاب Information Technology 1 · FND301','docs/IT1-FND301-Book.pdf','PDF · 39 صفحة · يُفتح داخل التطبيق']];
+(SUBL['s2-1']).s=[['Paraphrasing · وحدة إضافية للكتابة FND 102','docs/WR2-Paraphrasing-Unit.pdf','PDF · 10 صفحات · يُفتح داخل التطبيق'],['ملاحظات بخط اليد · All types of writing FND 102','docs/WR2-All-Types-of-Writing.pdf','PDF · 12 صفحة · يُفتح داخل التطبيق'],['قائمة مفردات (١) · إنجليزي وعربي','docs/VOC2-Word-List-1.pdf','PDF · 4 صفحات · يُفتح داخل التطبيق'],['قائمة مفردات (٢) · جداول','docs/VOC2-Word-List-2.pdf','PDF · صفحة واحدة · يُفتح داخل التطبيق']];
+(SUBL['s2-2']).s=[['ملخص وحدات الجرامر للفاينل · Level 2 (Hoor Waleed)','docs/GR2-Units-Summary-Hoor-Waleed.pdf','PDF · 7 صفحات بخط اليد · يُفتح داخل التطبيق']];
+(SUBL['s2-6']=SUBL['s2-6']||{}).s=[['نموذج تقرير SRA · Preventing Coronary Heart Disease','docs/SRA-Sample-Report-1.pdf','PDF · 3 صفحات · يُفتح داخل التطبيق']];
 (SUBL['s2-7']).s=[['ملخص IT للميدتيرم · IT Mid-Exam Summary','docs/IT-Mid-Exam-Summary.pdf','PDF · 4 صفحات · يُفتح داخل التطبيق'],['ملاحظات بخط اليد · أنواع الحواسيب','docs/IT-Handwritten-Computer-Types.pdf','PDF · صفحة واحدة · يُفتح داخل التطبيق']];
 (SUBL['s2-5']).s=[['ملخص Medical Terminology · Chapter 2','docs/MT-Summary-Ch2.pdf','PDF · صفحتان · يُفتح داخل التطبيق'],['ملاحظات بخط اليد · بنية الجسم','docs/MT-Handwritten-Notes.pdf','PDF · 5 صفحات · يُفتح داخل التطبيق']];
 (SUBL['s2-0']=SUBL['s2-0']||{}).b=[['كتاب Listening & Speaking · Skills for Success 3','https://drive.google.com/file/d/1vstld9k3nBthkTX8pRRh7RjTKbK-V-hV/view','Google Drive · ملف']];
@@ -3910,7 +3913,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 02-01-2027 · م٣</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid))+rptHTML(rid);
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 02-01-2027 · ن٣</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid))+rptHTML(rid);
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
