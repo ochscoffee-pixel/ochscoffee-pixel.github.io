@@ -951,6 +951,12 @@ textarea.qgin{resize:vertical;min-height:120px;margin-bottom:6px}
 .cbav img,#cbfab img{display:block;width:100%;height:100%;object-fit:contain}
 .cbav.big{background:var(--soft)}
 #cbfab img{width:34px;height:34px}
+.mqsol{line-height:1.85;white-space:normal}
+.mqyo{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 8px;color:var(--mu)}
+.mqin{text-align:left;font-size:16px}
+.mqbt{display:flex;gap:8px}.mqbt .gqn{flex:1}
+.mqsk{border:1.5px solid var(--bd);background:var(--soft);color:var(--mu);border-radius:12px;padding:0 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.mqov{display:block;width:100%;background:none;border:1.5px dashed var(--p);color:var(--p);border-radius:12px;padding:10px;font:inherit;font-size:13.5px;font-weight:700;margin:0 0 10px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1299,7 +1305,7 @@ function route(id){
  {const dm=id.match(/^rd-s1-(\d+)$/);const du=dm&&RDU.find(x=>x.n===+dm[1]);if(du)return['Reading · '+du.t,'sk-s1-1-0',()=>rdPage(du)]}
  if(id==='bk-s1-1')return['Book Review Form','sk-s1-1-1',()=>bkPage()];
  {const tm=id.match(/^gt-(\d+)$/);const tu=tm&&gtU(tm[1]);if(tu)return['Test · Unit '+tu.n,'gr-s1-'+tu.g,()=>gtPage(tu)]}
- {if(id==='mathplan-s2')return['خطة مادة Math · الفصل الثاني','sb-s2-4',()=>mpPage()]}
+ {if(id==='mathplan-s2')return['خطة مادة Math · الفصل الثاني','sb-s2-4',()=>mpPage()];if(id==='mathquiz')return['اختبارات Math التفاعلية','sb-s2-4',()=>mqHub()];const mq=id.match(/^mq-([a-z0-9]+)$/);if(mq&&mqSet(mq[1]))return[mqSet(mq[1]).t,'mathquiz',()=>mqPage(mq[1])]}
  {if(id==='grplan-s2')return['خطة مادة Grammar · الفصل الثاني','sb-s2-2',()=>gr2Plan()];const g2=id.match(/^gr-s2-(\d+)$/);if(g2&&GRL2[+g2[1]])return[GRL2[+g2[1]][0],'sb-s2-2',()=>gr2Page(+g2[1])]}
  {const um=id.match(/^wu-s1-(\d+)$/);if(um&&WUD[um[1]])return[WUD[um[1]].t,'sk-s1-1-1',()=>wuPage(um[1])]}
  {const mm=id.match(/^mt-s1-(\d+)$/);if(mm&&MCD[mm[1]])return[MCD[mm[1]].t,'sb-s1-5',()=>mcPage(mm[1])]}
@@ -1371,7 +1377,7 @@ window.addEventListener('hashchange',closeNP);
 function updBell(){const n=allNotes().filter(x=>!getSeen().has(x.id)).length,b=document.getElementById('bell');if(!b)return;b.innerHTML='🔔'+(n?'<b>'+(n>9?'9+':n)+'</b>':'');b.classList.toggle('rg',n>0);b.setAttribute('aria-label','الإشعارات'+(n?' ('+n+' جديد)':''))}
 function idx(){const a=[[SVI,'الخدمات الطلابية','الاستشارة والاقتراحات والشكاوي وبطاقة الطالب وبيانات الخريجين','services'],['🗂️','بطاقات المصطلحات الطبية','بادئات ولواحق وجذور واختصارات طبية','cards'],['🎮','الألعاب','تحدّي التخصصات ولعبة Quoridor','games'],[PZI,'تحدّي التخصصات','لعبة كاهوت مباشرة بين التخصصات عن المصطلحات الطبية','game'],['♟️','لعبة Quoridor (كوريدور)','لعبة استراتيجية للاعبين · ضد الكمبيوتر أو مع صديق','quoridor']];
  [['new',NWI,'الطلاب الجدد'],['foundation',FND,'السنة التأسيسية'],['majors',MJI,'التخصصات الطبية'],['reminders',REMI,'تذكيراتي (جدول، مذاكرة، اختبارات، مهام)'],['calendar',CAL,'تواريخ مهمة'],['gpa',GPI,'حاسبة المعدل التراكمي GPA'],['absence',ABI,'احسب غيابك'],['hs',HSI,'السكن'],['tr',TRI,'المواصلات'],['stores',STI,'المتاجر'],['library',LIBI,'المكتبة الأكاديمية'],['quizgen',QGI,'أنشئ اختبارك من السلايدات'],['start','🚀','ابدأ من هنا (طالب جديد)']].forEach(x=>a.push([x[1],x[2],'',x[0]]));a.push([MNI,'مُعين','المساعد الذكي · الأسئلة الشائعة · اسأل عن القبول والدراسة','chat']);
- PRODS.forEach(p=>a.push([p.ic,p.name+' · '+p.en,'المتاجر · منتجات متنوعة','prod-'+p.id]));a.push(['🛒','منتجات متنوعة','المتاجر','store-misc']);a.push(['📚','Book Review Form · نموذج مراجعة الكتاب','Writing · اختبار الكتاب المفتوح · تدريب تفاعلي','bk-s1-1']);a.push(['🗓️','خطة مادة Math · الفصل الثاني','Math · FND 201 · الأسابيع والتقييم والمخرجات','mathplan-s2']);a.push(['🗓️','خطة مادة Grammar · الفصل الثاني','Grammar · FND102 · الدروس والأسابيع والتقييمات','grplan-s2']);GRL2.forEach((x,n)=>a.push(['📘',x[0],'Grammar · الفصل الثاني · '+x[1],'gr-s2-'+n]));GTU.forEach(u=>a.push(['📝','Grammar Test · Unit '+u.n+' · '+u.t,'Grammar · اختبار تفاعلي','gt-'+u.n]));RDU.forEach(u=>a.push([u.ic,'Reading Practice · '+u.t,'Reading · تدريب تفاعلي · '+u.d,'rd-s1-'+u.n]));Object.keys(WUD).forEach(k=>a.push([WUD[k].ic,WUD[k].t+' · '+WUD[k].ar,'Writing · Reading & Writing · الفصل الأول','wu-s1-'+k]));Object.keys(MCD).forEach(k=>a.push([MCD[k].ic,'Medical Terminology · '+MCD[k].t+' · '+MCD[k].ar,'Medical Terms · الفصل الأول · السنة التأسيسية','mt-s1-'+k]));['1','2','3','w'].forEach(k=>a.push([IUD[k].ic,IUD[k].t+' · '+IUD[k].ar,'Introductory Units · الفصل الأول · السنة التأسيسية','iu-s1-'+k]));WRD.W.forEach((x,i)=>a.push([x.ic,x.t+' · '+x.ar,'Writing · Reading & Writing · الفصل الأول · أنواع الفقرات','wr-s1-'+(i+1)]));a.push(['🎯','Marking Criteria · معايير تصحيح الفقرة','Writing · الفصل الأول','wr-s1-m']);a.push(['📋','Course Syllabus · English 1 FND 101','الخطة الدراسية · الفصل الأول · التقييم والحضور','syl-s1']);LSU.forEach(u=>a.push(['🎧','Listening Practice · Unit '+u.n,'Listening & Speaking · الفصل الأول · '+u.t,'ls-s1-'+u.n]));GRL.forEach((x,n)=>a.push(['📘',x[0],'Grammar · الفصل الأول · '+x[1],'gr-s1-'+n]));Object.keys(SEMD).forEach((k,i)=>{a.push([[SM1,SM2,SM3][i],SEMS[k],'Level '+(i+1),k]);SEMD[k].s.forEach((s,j)=>{if(!(SEMD[k].h||[]).includes(j))a.push(['📖',s,SEMS[k]+' · Level '+(i+1),'sb-'+k+'-'+j])});Object.keys(SEMD[k].k||{}).forEach(x=>SEMD[k].k[x].forEach((q,n)=>a.push([q[0],SEMD[k].s[x]+' · '+q[1],SEMS[k]+' · Level '+(i+1)+' · اختبارات وملخصات','sk-'+k+'-'+x+'-'+n])))});
+ PRODS.forEach(p=>a.push([p.ic,p.name+' · '+p.en,'المتاجر · منتجات متنوعة','prod-'+p.id]));a.push(['🛒','منتجات متنوعة','المتاجر','store-misc']);a.push(['🧮','اختبارات Math التفاعلية','Math · اختبار نصفي كويز Moodle تدريب','mathquiz']);MQSETS.forEach(q=>a.push([q.ic,q.t,'اختبارات Math التفاعلية','mq-'+q.id]));MPF.forEach(f=>a.push(['📄',f[0],'ملفات Math · '+f[1],'mathplan-s2']));a.push(['📚','Book Review Form · نموذج مراجعة الكتاب','Writing · اختبار الكتاب المفتوح · تدريب تفاعلي','bk-s1-1']);a.push(['🗓️','خطة مادة Math · الفصل الثاني','Math · FND 201 · الأسابيع والتقييم والمخرجات','mathplan-s2']);a.push(['🗓️','خطة مادة Grammar · الفصل الثاني','Grammar · FND102 · الدروس والأسابيع والتقييمات','grplan-s2']);GRL2.forEach((x,n)=>a.push(['📘',x[0],'Grammar · الفصل الثاني · '+x[1],'gr-s2-'+n]));GTU.forEach(u=>a.push(['📝','Grammar Test · Unit '+u.n+' · '+u.t,'Grammar · اختبار تفاعلي','gt-'+u.n]));RDU.forEach(u=>a.push([u.ic,'Reading Practice · '+u.t,'Reading · تدريب تفاعلي · '+u.d,'rd-s1-'+u.n]));Object.keys(WUD).forEach(k=>a.push([WUD[k].ic,WUD[k].t+' · '+WUD[k].ar,'Writing · Reading & Writing · الفصل الأول','wu-s1-'+k]));Object.keys(MCD).forEach(k=>a.push([MCD[k].ic,'Medical Terminology · '+MCD[k].t+' · '+MCD[k].ar,'Medical Terms · الفصل الأول · السنة التأسيسية','mt-s1-'+k]));['1','2','3','w'].forEach(k=>a.push([IUD[k].ic,IUD[k].t+' · '+IUD[k].ar,'Introductory Units · الفصل الأول · السنة التأسيسية','iu-s1-'+k]));WRD.W.forEach((x,i)=>a.push([x.ic,x.t+' · '+x.ar,'Writing · Reading & Writing · الفصل الأول · أنواع الفقرات','wr-s1-'+(i+1)]));a.push(['🎯','Marking Criteria · معايير تصحيح الفقرة','Writing · الفصل الأول','wr-s1-m']);a.push(['📋','Course Syllabus · English 1 FND 101','الخطة الدراسية · الفصل الأول · التقييم والحضور','syl-s1']);LSU.forEach(u=>a.push(['🎧','Listening Practice · Unit '+u.n,'Listening & Speaking · الفصل الأول · '+u.t,'ls-s1-'+u.n]));GRL.forEach((x,n)=>a.push(['📘',x[0],'Grammar · الفصل الأول · '+x[1],'gr-s1-'+n]));Object.keys(SEMD).forEach((k,i)=>{a.push([[SM1,SM2,SM3][i],SEMS[k],'Level '+(i+1),k]);SEMD[k].s.forEach((s,j)=>{if(!(SEMD[k].h||[]).includes(j))a.push(['📖',s,SEMS[k]+' · Level '+(i+1),'sb-'+k+'-'+j])});Object.keys(SEMD[k].k||{}).forEach(x=>SEMD[k].k[x].forEach((q,n)=>a.push([q[0],SEMD[k].s[x]+' · '+q[1],SEMS[k]+' · Level '+(i+1)+' · اختبارات وملخصات','sk-'+k+'-'+x+'-'+n])))});
  MAJORS.forEach(m=>a.push([m[1],'تخصص '+m[2],m[3],'m-'+m[0]]));
  Object.keys(INFO).forEach(k=>a.push([ICO[k]||INFO[k][0],INFO[k][1],'',k]));
  a.push([CAL,'تواريخ مهمة لطلبة السنة التأسيسية','','calendar']);a.push([CAL,'تواريخ مهمة لطلبة التخصصات','','calendar']);REG.forEach((r,i)=>{a.push([HSI,'سكنات '+r,'','hs-'+i]);a.push([TRI,'مواصلات '+r,'','tr-'+i])});STORES.forEach(t=>a.push([t.emoji,t.name,t.desc,t.url||'stores']));MAJORS.forEach(m=>{a.push(['📖','نبذة عن '+m[2],'','ab-'+m[0]]);a.push(['🥼','مواصفات الزي الرسمي ('+m[2]+')','','u-'+m[0]])});MAJORS.forEach(m=>[1,2,3,4].forEach(n=>(((CURR[m[0]]||{})[n]||{}).sc||[]).forEach((c,k)=>{if(c)a.push(['🗂️',semLbl(n,k,m[0]),m[2]+' · '+YN[n-1],'ms-'+m[0]+'-'+n+'-'+k])})));MAJORS.forEach(m=>[1,2,3,4].forEach(n=>(((CURR[m[0]]||{})[n]||{}).subs||[]).forEach((x,i)=>a.push(['📖',x,m[2]+' · '+YN[n-1],'mb-'+m[0]+'-'+n+'-'+i]))));BL.forEach(b=>a.push([b.icon||'🔗',b.title,b.text||'',b.kind==='link'?b.url:b.kind==='section'?'c-'+b.id:b.parent]));
@@ -2927,7 +2933,8 @@ const MPW=[
  ['FIN','Final Assignment · Week 13','Total marks = 100']];
 const MPC=['Describe the set of real numbers, all its subsets and their relationship.','Simplify fractions, ratios, decimals, and percentages.','Use the laws of exponent in algebraic expressions.','Convert different units of measurement.','Solve linear equations, inequalities and their graphs.','Determine the relationship between degree and radian.','Calculate the unknown angles in parallel lines, triangles and quadrilaterals.','Solve right angle triangle.','Apply algebraic and trigonometric functions to solve related real-world problems.'];
 const MPS=['Be active learners, responsible and accountable for their learning habits.','Follow policies on attendance and punctuality.','Bring required materials (pens, pencils, folder, etc.) to class.','Work to imposed deadlines: homework and assignments.','Show respect for teachers and others and their right to have differences of opinion.','Recall and use knowledge of the prescribed content and use a variety of study techniques.','Create term planners and study schedules noting key dates and events.','Complete homework on time.','Continually revise one’s work.','Independently access and use computer labs and the internet for learning.','Organise a feasible study schedule that accommodates other responsibilities.'];
-function mpHTML(){return '<h3 class="sec">📅 خطة المادة · الفصل الثاني</h3><div class="grid"><a class="card" href="#mathplan-s2"><span class="ic">🗓️</span><b>خطة دراسة Math · FND 201</b><small>المخرجات والتقييم والخطة الأسبوعية وأرقام الصفحات</small></a></div>'}
+function mpHTML(){return '<h3 class="sec">📅 خطة المادة · الفصل الثاني</h3><div class="grid"><a class="card" href="#mathplan-s2"><span class="ic">🗓️</span><b>خطة دراسة Math · FND 201</b><small>المخرجات والتقييم والخطة الأسبوعية وأرقام الصفحات</small></a></div>'+MQH()+mpFilesHTML()}
+function mpFilesHTML(){return '<h3 class="sec">📄 ملفات الشرح الأسبوعية</h3><p class="note" style="margin-top:0">ملفات المعلم لكل أسبوع، تُفتح داخل التطبيق.</p><div class="grid">'+MPF.map(f=>ext('📄',esc(f[0]),esc(f[1]),esc(f[2]))).join('')+'</div>'}
 function mpPage(){
  return ph('🗓️','خطة مادة Math','Basic Mathematics · FND 201 · الفصل الثاني')
  +'<div class="box"><h4>معلومات المادة</h4><ul class="grx" dir="ltr"><li>Course title: Basic Mathematics</li><li>Course code: FND 201</li><li>Contact hours: 3 h × 12 weeks = 36 h</li></ul></div>'
@@ -2941,7 +2948,7 @@ function mpPage(){
  +'<h3 class="sec">📚 الكتب المقررة</h3><div class="box"><ul class="grx" dir="ltr"><li>Collins Cambridge IGCSE Mathematics (2018), Chris Pearce</li><li>Smith, Alan (2008) IGCSE Mathematics for Edexcel, Hachette UK Company</li></ul></div>'
  +'<h3 class="sec">🌐 مواقع مفيدة للتدريب</h3><div class="grid">'+[['Corbettmaths','https://corbettmaths.com/'],['Khan Academy','https://www.khanacademy.org/'],['Mathplanet','https://www.mathplanet.com/'],['IXL','https://www.ixl.com/']].map(x=>ext('🌐',esc(x[0]),esc(x[1].replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')),esc(x[1]))).join('')+'</div>'
  +'<details class="qdrl" style="margin-top:12px"><summary>🎓 مهارات الدراسة المغطاة في المادة</summary><ul class="grx" dir="ltr" style="list-style:disc;padding-inline-start:22px;margin-bottom:10px">'+MPS.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'
- +'<div class="grnv"><a href="#sb-s2-4">→ Math</a><span></span></div>'}
+ +MQH()+mpFilesHTML()+'<div class="grnv"><a href="#sb-s2-4">→ Math</a><span></span></div>'}
 
 /* ===== أنشئ اختبارك: اختبار من السلايدات (يعمل داخل الجهاز) ===== */
 const QGI='<img src="img/070ad56356.webp" alt="">';
@@ -3158,6 +3165,412 @@ function startHTML(){return ph('🚀','ابدأ من هنا','٣ خطوات تب
  +'<div class="grid">'+STEPS.map(x=>'<a class="card" href="#'+x[3]+'"><span class="ic"><b class="stn">'+x[0]+'</b></span><b>'+x[1]+'</b><small>'+x[2]+'</small></a>').join('')+'</div>'
  +'<h3 class="sec">✅ بعد ذلك</h3>'+sub([['foundation',FND,'السنة التأسيسية','الفصول والمواد والاختبارات'],['tr',TRI,'المواصلات','مواصلات الطلبة حسب منطقتك'],['i-about',COLI,'نبذة عن الكلية','تعرّف على الكلية'],['chat',MNI,'مُعين','اسأل واحصل على جواب فوري']])}
 
+/* ===== math level 2 interactive quizzes ===== */
+/* ===== Math level 2: interactive quizzes (data) ===== */
+const mqM=(q,o,a,e)=>({k:'m',q:q,o:o,a:a,e:e||''}),mqT=(q,a,e)=>({k:'t',q:q,a:a,e:e||''}),mqN=(q,a,e,x)=>Object.assign({k:'n',q:q,a:a,e:e||''},x||{}),mqG=(g,a)=>{a.forEach(x=>{x.g=g});return a};
+const MQTERMS=['Factor','Multiple','Significant figure','Standard form','Formula','Linear equation'];
+const mqDef=(q,i)=>{const o=[0,1,3,5].map(k=>MQTERMS[(i+k)%6]).sort();return mqM(q,o,o.indexOf(MQTERMS[i]),'= '+MQTERMS[i])};
+const MQSETS=[
+{id:'mid',ic:'🎯',t:'اختبار نصفي شامل (100 درجة)',d:'نموذج اختبار منتصف الفصل: اختيار من متعدد، كسور ونسب، أسس وتحويلات، جبر.',q:[].concat(
+ mqG('Question 1 · Multiple choice',[
+  mqM('Which of the following is irrational?',['0.125','√7','3/8','2.5'],1,'√7 is not a perfect square root, so it cannot be written as a fraction.'),
+  mqM('LCM of 6 and 15 is:',['15','30','45','60'],1,'6 = 2×3, 15 = 3×5 → LCM = 2×3×5 = 30'),
+  mqM('HCF of 24 and 36 is:',['6','12','18','24'],1,'24 = 2³×3, 36 = 2²×3² → HCF = 2²×3 = 12'),
+  mqM('Which fraction is terminating?',['2/3','5/6','7/8','√3'],2,'7/8 = 0.875 ends. 2/3 = 0.666… and 5/6 = 0.8333… repeat.'),
+  mqM('2⁴ × 2³ = ?',['2⁷','4⁷','8⁷','2¹²'],0,'Same base → add the exponents: 2⁴⁺³ = 2⁷'),
+  mqM('0.375 as a fraction is:',['3/8','5/8','1/3','7/8'],0,'0.375 = 375/1000 = 3/8'),
+  mqM('Which is a rational number?',['√5','π','0.6','√2'],2,'0.6 = 6/10 = 3/5'),
+  mqM('10² ÷ 10¹ = ?',['1','10','100','1000'],1,'Same base → subtract the exponents: 10²⁻¹ = 10'),
+  mqM('40% of 200 = ?',['40','60','80','120'],2,'0.40 × 200 = 80'),
+  mqM('Which ratio is in its simplest form?',['6:12','10:20','3:5','15:25'],2,'3 and 5 have no common factor. The others simplify (1:2, 1:2, 3:5).')]),
+ mqG('Question 2 · Fractions, ratios & percentages',[
+  mqN('Simplify: 48/60','4/5','HCF(48,60) = 12 → 48÷12 = 4, 60÷12 = 5',{s:1,fr:1}),
+  mqN('Convert 7/20 into a percentage.','35%','7/20 = 35/100 = 35%'),
+  mqN('Convert 65% into a fraction in simplest form.','13/20','65/100 = 13/20',{s:1,fr:1}),
+  mqN('Simplify the ratio 24 : 36','2:3','÷12 → 2 : 3',{ty:'ratio'}),
+  mqN('Find the HCF of 36 and 54.','18','36 = 2²×3², 54 = 2×3³ → HCF = 2×3² = 18'),
+  mqN('Find the LCM of 8 and 20.','40','8 = 2³, 20 = 2²×5 → LCM = 2³×5 = 40'),
+  mqN('A bag costs $120 and is reduced by 15%. Find the new price.','102','120 × 0.85 = 102  (or 120 − 18)'),
+  mqN('Increase 250 by 12%.','280','250 × 1.12 = 280'),
+  mqN('Decrease 400 by 10%.','360','400 × 0.90 = 360'),
+  mqN('Write 0.875 as a fraction.','7/8','875/1000 = 7/8',{s:1,fr:1})]),
+ mqG('Question 3 · Exponents & unit conversion',[
+  mqN('Simplify: 3² × 3⁴',['729','3^6'],'3²⁺⁴ = 3⁶ = 729'),
+  mqN('Simplify: 5⁵ ÷ 5³',['25','5^2'],'5⁵⁻³ = 5² = 25'),
+  mqN('Simplify: (2³)²',['64','2^6'],'Power of a power → multiply: 2⁶ = 64'),
+  mqN('Simplify: 10⁴ ÷ 10²',['100','10^2'],'10⁴⁻² = 10² = 100'),
+  mqN('Convert 6.5 km into metres.','6500','× 1000'),
+  mqN('Convert 2.75 kg into grams.','2750','× 1000'),
+  mqN('Convert 4500 ml into litres.','4.5','÷ 1000'),
+  mqN('Convert 1.2 hours into minutes.','72','1.2 × 60 = 72'),
+  mqN('Convert 3 days into hours.','72','3 × 24 = 72'),
+  mqN('Write 0.0045 in standard form.','4.5×10^-3','Move the point 3 places right → 4.5 × 10⁻³',{ty:'sci',d:'4.5 × 10⁻³'})]),
+ mqG('Question 4 · Algebra, inequalities & graphs',[
+  mqN('Solve: 5x − 15 = 35','10','5x = 50 → x = 10'),
+  mqN('Solve: 4x + 9 = 3x + 21','12','4x − 3x = 21 − 9 → x = 12'),
+  mqN('Solve: 6x − 4 ≤ 20\n(write it like x<=4)','x<=4','6x ≤ 24 → x ≤ 4',{ty:'ineq',d:'x ≤ 4'}),
+  mqN('Solve: 2x + 5 > 11\n(write it like x>3)','x>3','2x > 6 → x > 3',{ty:'ineq',d:'x > 3'}),
+  mqN('If x + y = 18 and x = 7, find y.','11','7 + y = 18 → y = 11'),
+  mqN('If 3x + y = 20 and x = 4, find y.','8','12 + y = 20 → y = 8'),
+  mqN('Graph of y = 3x − 2: what is the gradient (slope)?','3','y = mx + c → m = 3'),
+  mqN('Graph of y = 3x − 2: what is the y-intercept?','-2','c = −2 → the line crosses the y-axis at (0, −2)'),
+  mqN('Graph of y = −x + 4: what is the gradient?','-1','m = −1 (the line goes down)'),
+  mqN('Graph of y = −x + 4: what is the y-intercept?','4','c = 4 → (0, 4)')])
+)},
+{id:'fnd',ic:'📘',t:'كويز FND-201 (الأعداد والعوامل والنسب)',d:'كويز الكلية: أنواع الأعداد، العوامل والمضاعفات، الكسور، النسب المئوية.',q:[].concat(
+ mqG('Section A · Multiple choice',[
+  mqM('Which of the following is an irrational number?',['0.25','3/4','√2','0.6'],2,'√2 = 1.41421… never ends and never repeats.'),
+  mqM('Which number is a prime number?',['21','29','39','49'],1,'21 = 3×7, 39 = 3×13, 49 = 7×7. 29 has only the factors 1 and 29.'),
+  mqM('Which of the following is a multiple of 8?',['18','24','25','14'],1,'24 = 8 × 3'),
+  mqM('Which statement is true?',['All even numbers are prime','1 is a prime number','The only even prime number is 2','All prime numbers are odd'],2,'2 is prime and even, so “all primes are odd” is false; 1 is not prime.')]),
+ mqG('Section B · True or false',[
+  mqT('A factor divides a number exactly with no remainder.',true,''),
+  mqT('0 is a natural number.',false,'Natural numbers start from 1 (0 belongs to the whole numbers).'),
+  mqT('Every rational number can be written as a fraction.',true,'That is the definition of a rational number: a/b with b ≠ 0.'),
+  mqT('The HCF is always greater than the LCM.',false,'HCF ≤ the numbers ≤ LCM. The HCF is never larger than the LCM.'),
+  mqT('A terminating decimal can be converted to a fraction.',true,'e.g. 0.75 = 75/100 = 3/4')]),
+ mqG('Section C · Short answer',[
+  mqN('List all the factors of 24.\n(separate with commas)','1,2,3,4,6,8,12,24','24 = 1×24 = 2×12 = 3×8 = 4×6',{ty:'set',d:'1, 2, 3, 4, 6, 8, 12, 24'}),
+  mqN('Write the prime factorization of 36.','2^2*3^2','36 = 2×2×3×3 = 2² × 3²\n(write it like 2^2*3^2)',{ty:'pf',d:'2² × 3²'}),
+  mqN('Find the HCF of 18 and 36.','18','18 = 2×3², 36 = 2²×3² → HCF = 2×3² = 18'),
+  mqN('Find the LCM of 15 and 20.','60','15 = 3×5, 20 = 2²×5 → LCM = 2²×3×5 = 60'),
+  mqM('Is 29 prime or composite?',['Prime: its only factors are 1 and 29','Composite: it is divisible by 3','Composite: it is an odd number','Prime: it is smaller than 30'],0,'A prime number has exactly two factors: 1 and itself.')]),
+ mqG('Section D · Fractions, decimals & percentages',[
+  mqN('Simplify the fraction 28/35.','4/5','HCF = 7 → 4/5',{s:1,fr:1}),
+  mqN('Convert 0.75 to a fraction (simplest form).','3/4','75/100 = 3/4',{s:1,fr:1}),
+  mqN('Convert 3/8 to a decimal.','0.375','3 ÷ 8 = 0.375'),
+  mqN('Convert 45% to a fraction in simplest form.','9/20','45/100 = 9/20',{s:1,fr:1}),
+  mqN('Convert 0.666… (6 repeating) to a fraction.','2/3','Let x = 0.666… → 10x − x = 6 → x = 6/9 = 2/3',{s:1,fr:1})]),
+ mqG('Section E · Ratios & percentages',[
+  mqN('Simplify the ratio 16 : 24','2:3','÷8 → 2 : 3',{ty:'ratio'}),
+  mqN('Simplify the ratio 20 : 30 : 40','2:3:4','÷10 → 2 : 3 : 4',{ty:'ratio'}),
+  mqN('Find 25% of 240.','60','240 ÷ 4 = 60'),
+  mqN('In a class the ratio of boys to girls is 3 : 5. If there are 24 boys, how many girls are there?','40','24 ÷ 3 = 8 per part → 5 × 8 = 40')])
+)},
+{id:'p40',ic:'📝',t:'نصفي تدريبي (40 درجة)',d:'8 أجزاء × 5 أسئلة: عوامل، أنواع الأعداد، كسور، نسب، أسس، قياس، معادلات.',q:[].concat(
+ mqG('Part A · Factors, multiples & prime',[
+  mqN('Find all factors of 48.\n(separate with commas)','1,2,3,4,6,8,12,16,24,48','48 = 1×48 = 2×24 = 3×16 = 4×12 = 6×8',{ty:'set',d:'1, 2, 3, 4, 6, 8, 12, 16, 24, 48'}),
+  mqN('Write the first five multiples of 9.','9,18,27,36,45','9×1, 9×2, 9×3, 9×4, 9×5',{ty:'set',ord:1,d:'9, 18, 27, 36, 45'}),
+  mqM('Is 97 prime or composite?',['Prime','Composite'],0,'97 is not divisible by 2, 3, 5 or 7 (and √97 < 10) → prime.'),
+  mqN('Find the HCF of 24 and 36.','12','24 = 2³×3, 36 = 2²×3² → 2²×3 = 12'),
+  mqN('Find the LCM of 8 and 12.','24','8 = 2³, 12 = 2²×3 → 2³×3 = 24')]),
+ mqG('Part B · Types of numbers',[
+  mqM('−7 is:',['A natural number','A whole number','An integer','An irrational number'],2,'Negative whole values are integers (not natural or whole).'),
+  mqM('0 is:',['A natural number','A whole number (but not natural)','An irrational number','A prime number'],1,'Whole numbers = 0, 1, 2, 3… Natural numbers start from 1.'),
+  mqM('√2 is:',['Rational','Irrational','An integer','A natural number'],1,'√2 = 1.41421… never ends or repeats.'),
+  mqM('5/8 is:',['Irrational','An integer','Rational','A whole number'],2,'It is a fraction of two integers (= 0.625).'),
+  mqM('12 is:',['A natural number','Irrational','A negative integer','Not a rational number'],0,'12 is a counting number (also an integer, a whole and a rational number).')]),
+ mqG('Part C · Operations on fractions',[
+  mqN('3/4 + 5/6 = ?\n(as a fraction or a mixed number)','19/12','9/12 + 10/12 = 19/12 = 1 7/12'),
+  mqN('9/10 − 2/5 = ?','1/2','9/10 − 4/10 = 5/10 = 1/2',{s:1,fr:1}),
+  mqN('7/8 × 4/9 = ?','7/18','28/72 = 7/18',{s:1,fr:1}),
+  mqN('5/6 ÷ 2/3 = ?','5/4','5/6 × 3/2 = 15/12 = 5/4 = 1 1/4'),
+  mqN('Simplify: 18/24','3/4','HCF = 6 → 3/4',{s:1,fr:1})]),
+ mqG('Part D · Decimals, fractions, percentages',[
+  mqN('Convert 0.75 to a fraction.','3/4','75/100 = 3/4',{s:1,fr:1}),
+  mqN('Convert 3/5 to a decimal.','0.6','3 ÷ 5 = 0.6'),
+  mqN('Convert 0.2 to a percentage.','20%','0.2 × 100 = 20%'),
+  mqN('Convert 45% to a decimal.','0.45','45 ÷ 100 = 0.45'),
+  mqN('Convert 7/8 to a percentage.','87.5%','7 ÷ 8 = 0.875 → 87.5%')]),
+ mqG('Part E · Ratio & percentages',[
+  mqN('Simplify the ratio 12 : 18','2:3','÷6 → 2 : 3',{ty:'ratio'}),
+  mqN('Divide 60 in the ratio 2 : 3.\n(write the two parts like 24:36)','24:36','2+3 = 5 parts → 60 ÷ 5 = 12 → 2×12 = 24 and 3×12 = 36',{ty:'ratio'}),
+  mqN('Find 25% of 200.','50','200 ÷ 4 = 50'),
+  mqN('Increase 80 by 10%.','88','80 × 1.1 = 88'),
+  mqN('15 is what percent of 60?','25%','15/60 = 1/4 = 25%')]),
+ mqG('Part F · Exponents',[
+  mqN('Evaluate 2⁴','16','2×2×2×2 = 16'),
+  mqN('Evaluate 5³ × 5²','3125','5⁵ = 3125'),
+  mqN('Evaluate (3²)³','729','3⁶ = 729'),
+  mqN('Evaluate 10⁰','1','Any non-zero number to the power 0 equals 1.'),
+  mqN('Evaluate 8² ÷ 8¹','8','8¹ = 8')]),
+ mqG('Part G · Measurements',[
+  mqN('Convert 3.5 km to m.','3500','× 1000'),
+  mqN('Convert 2500 g to kg.','2.5','÷ 1000'),
+  mqN('Convert 2 hours to minutes.','120','2 × 60'),
+  mqN('Area of a rectangle 8 cm × 5 cm (in cm²).','40','8 × 5 = 40 cm²'),
+  mqN('Perimeter of a square with side 7 cm (in cm).','28','4 × 7 = 28 cm')]),
+ mqG('Part H · Linear equations',[
+  mqN('Solve: x + 9 = 15','6','x = 15 − 9 = 6'),
+  mqN('Solve: 3x = 27','9','x = 27 ÷ 3'),
+  mqN('Solve: 2x + 5 = 13','4','2x = 8 → x = 4'),
+  mqN('Solve: 5x − 10 = 0','2','5x = 10 → x = 2'),
+  mqN('Solve: 4x + 3 = 19','4','4x = 16 → x = 4')])
+)},
+{id:'q1',ic:'🧪',t:'كويز 1 والتقريب والقياس',d:'أرقام معنوية، تقريب، صيغة قياسية، قياسات، وأسئلة المراجعة على نمط كاهوت.',q:[].concat(
+ mqG('Quiz 1 · Multiple choice',[
+  mqM('Which of the following is NOT a prime number?',['1','2','23','31'],0,'1 has only one factor, so it is not prime.'),
+  mqM('Calculate: 10 minus the product of 2 and −3.',['4','−4','16','−16'],2,'10 − (2 × −3) = 10 − (−6) = 16'),
+  mqM('Which is NOT equivalent to 10/16?',['5/8','0.625','62.5%','8/5'],3,'10/16 = 5/8 = 0.625 = 62.5%. 8/5 = 1.6.'),
+  mqM('7/12 to 2 decimal places is:',['0.55','0.58','0.59','0.60'],1,'7 ÷ 12 = 0.58333… → 0.58'),
+  mqM('OMR 45.5 million in standard form is:',['45.5×10⁶','4.55×10⁷','4.55×10⁸','4.55×10⁹'],1,'45 500 000 = 4.55 × 10⁷')]),
+ mqG('Quiz 1 · Problems',[
+  mqN('Find the HCF of 27, 54 and 108.','27','27 = 3³ divides 54 and 108 → HCF = 27'),
+  mqN('Find the LCM of 27, 54 and 108.','108','108 = 2²×3³ is a multiple of 27 and 54'),
+  mqN('A college has 120 students. 2.5% of them failed. How many passed?','117','2.5% of 120 = 3 → 120 − 3 = 117'),
+  mqN('OMR 4500 is divided in the ratio 3 : 5 : 7. What is the middle share?','1500','3+5+7 = 15 parts → 4500 ÷ 15 = 300 → 5 × 300 = 1500'),
+  mqN('OMR 4500 is divided in the ratio 3 : 5 : 7. How much more is the largest share than the smallest?','1200','7×300 − 3×300 = 2100 − 900 = 1200'),
+  mqN('(−4)² + ∛0.125 = 16.5. Write it to 1 significant figure.','20','16.5 → 1 s.f. = 20'),
+  mqN('Simplify: (3/5 − 2¼) ÷ 2(3⅘)\n(as a fraction)','-33/152','3/5 − 9/4 = −33/20; 2 × 19/5 = 38/5 → (−33/20) × (5/38) = −33/152',{s:1,fr:1}),
+  mqN('A person weighs 102 kg and wants to reach 85 kg, losing 0.5 kg per week. How many weeks will it take?','34','(102 − 85) ÷ 0.5 = 34'),
+  mqN('Convert 2600 mL to gallons (1 gallon = 4.55 L). Give 2 decimal places.','0.57','2.6 ÷ 4.55 = 0.5714… ≈ 0.57',{tol:0.0051}),
+  mqN('Convert 12½ mL to teaspoons (1 teaspoon = 5 mL).','2.5','12.5 ÷ 5 = 2.5')]),
+ mqG('Significant figures & rounding',[
+  mqN('How many significant figures in 2804 m?','4','All digits count (zero between non-zeros).'),
+  mqN('How many significant figures in 2.84 km?','3','2, 8, 4'),
+  mqN('How many significant figures in 5.029 m?','4','The zero is between non-zero digits → counts.'),
+  mqN('How many significant figures in 0.003068 m?','4','Leading zeros do not count: 3, 0, 6, 8'),
+  mqN('How many significant figures in 4.6×10⁵?','2','Only 4 and 6 count.'),
+  mqN('How many significant figures in 4.06×10⁻⁵?','3','4, 0, 6'),
+  mqN('Round 3.682417 to 4 significant figures.','3.682','5th digit is 4 → round down'),
+  mqN('Round 21.860051 to 4 significant figures.','21.86','Digits: 2 1 8 6 | 0051 → 21.86'),
+  mqN('Round 375.6523 to 4 significant figures.','375.7','Digits: 3 7 5 6 | 523 → round up → 375.7'),
+  mqN('Round 112.511 to 4 significant figures.','112.5','Digits: 1 1 2 5 | 11 → 112.5'),
+  mqN('Round 1.3511 to 1 decimal place.','1.4','Next digit is 5 → round up'),
+  mqN('Round 0.473 to 1 decimal place.','0.5','Next digit is 7 → round up'),
+  mqN('Round 5.687524 to 1 decimal place.','5.7','Next digit is 8 → round up'),
+  mqN('Round 7.555 to 1 decimal place.','7.6','Next digit is 5 → round up'),
+  mqN('Round 22.494 to 2 decimal places.','22.49','Next digit is 4 → round down'),
+  mqN('Round 79.2588 to 2 decimal places.','79.26','Next digit is 8 → round up'),
+  mqN('Round 0.03062 to 2 decimal places.','0.03','Next digit is 0 → round down'),
+  mqN('Round 3.4125 to 2 decimal places.','3.41','Next digit is 2 → round down'),
+  mqN('Add 6.201 cm + 7.4 cm + 0.68 cm + 12.0 cm and give the answer with the correct precision (cm).','26.3','Sum = 26.281; the least precise value (7.4, 12.0) has 1 d.p. → 26.3',{tol:0.0001}),
+  mqN('8.264 g − 7.8 g, with the correct precision (g).','0.5','= 0.464; least precise (7.8) has 1 d.p. → 0.5'),
+  mqN('10.4168 m − 6.0 m, with the correct precision (m).','4.4','= 4.4168; least precise (6.0) has 1 d.p. → 4.4')]),
+ mqG('Revision · Kahoot style',[
+  mqM('Which of the following is a prime number?',['1','13','21','51'],1,'21 = 3×7 and 51 = 3×17; 1 is not prime.'),
+  mqM('Calculate: 15 minus the product of 3 and its reciprocal.',['6','−6','14','16'],2,'3 × 1/3 = 1 → 15 − 1 = 14'),
+  mqM('Which is NOT equivalent to 10/18?',['5/9','0.56 (2 d.p.)','56% (2 s.f.)','9/5'],3,'10/18 = 5/9 = 0.5555… = 55.6%. 9/5 is its reciprocal.'),
+  mqN('Find the HCF of 18, 36 and 90.','18','18 divides 36 and 90 → HCF = 18'),
+  mqN('Find the LCM of 18, 36 and 90.','180','18 = 2×3², 36 = 2²×3², 90 = 2×3²×5 → 2²×3²×5 = 180'),
+  mqM('3.5 million in standard form is:',['3.5×10¹','3.5×10⁵','3.5×10⁶','3.5×10⁷'],2,'3 500 000 = 3.5 × 10⁶'),
+  mqN('Write 5/12 to 2 decimal places.','0.42','5 ÷ 12 = 0.41666… → 0.42'),
+  mqN('Falah scored 65% of 240 marks. How many marks did he lose?','84','35% of 240 = 84'),
+  mqN('(2⅚ + 7/12) − 5/12 = ?','3','17/6 + 1/6 = 18/6 = 3'),
+  mqN('Evaluate 121^(3/2) and give the answer to 2 significant figures.','1300','121^(3/2) = 11³ = 1331 → 1300',{tol:0.5}),
+  mqN('OMR 270 is divided in the ratio 3 : 6 : 9. How much more is the largest share than the smallest?','90','270 ÷ 18 = 15 → 9×15 − 3×15 = 90'),
+  mqN('Convert 1¼ tablespoons to mL (1 tbsp = 15 mL).','18.75','1.25 × 15 = 18.75'),
+  mqN('Convert 1¼ gallons to litres (1 gallon = 4.55 L). Give 2 decimal places.','5.69','1.25 × 4.55 = 5.6875 ≈ 5.69',{tol:0.0051}),
+  mqN('Convert 8.1 kg to pounds (1 lb = 0.454 kg). Give 2 decimal places.','17.84','8.1 ÷ 0.454 = 17.84',{tol:0.0051})]),
+ mqG('Previous mid-term worksheet',[
+  mqN('A canteen spends OMR 120 for 50 patients. At the same rate, how much for 120 patients?','288','120 ÷ 50 = 2.4 per patient → 2.4 × 120 = 288'),
+  mqN('OMR 270 is divided in the ratio 3 : 6 : 9. How much more is the middle share than the smallest?','45','15 per part → 6×15 − 3×15 = 45'),
+  mqN('What percentage of OMR 270 is OMR 70? Give 1 decimal place.','25.9%','70/270 × 100 = 25.9%',{tol:0.051}),
+  mqN('Find 85% of OMR 270.','229.5','270 × 0.85 = 229.5'),
+  mqN('Convert 87 m to feet (1 ft = 0.3048 m). Give 2 decimal places.','285.43','87 ÷ 0.3048 = 285.43',{tol:0.0051}),
+  mqN('Convert 4 572 cm to metres.','45.72','÷ 100'),
+  mqN('Convert 4 572 cm to kilometres.','0.04572','÷ 100 000'),
+  mqN('Simplify: 7² × 7³','16807','7⁵ = 16 807 (or write 7^5)',{a:['16807','7^5']}),
+  mqN('Simplify: 5¹³ ÷ 5⁸','3125','5⁵ = 3125',{a:['3125','5^5']}),
+  mqN('Write 81 as a product of prime factors.\n(like 3^4)','3^4','81 = 3×3×3×3 = 3⁴',{ty:'pf',d:'3⁴'}),
+  mqN('Write 144 as a product of prime factors.\n(like 2^4*3^2)','2^4*3^2','144 = 2⁴ × 3²',{ty:'pf',d:'2⁴ × 3²'}),
+  mqN('Write 360 as a product of prime factors.\n(like 2^3*3^2*5)','2^3*3^2*5','360 = 2³ × 3² × 5',{ty:'pf',d:'2³ × 3² × 5'}),
+  mqN('Evaluate 2⁴ × 3² × 5.','720','16 × 9 × 5 = 720'),
+  mqN('Write 5/8 as a decimal.','0.625','5 ÷ 8'),
+  mqN('Write 5/8 as a percentage.','62.5%','0.625 × 100'),
+  mqN('Write 5/12 as a percentage to 2 decimal places.','41.67%','5 ÷ 12 = 0.41666… → 41.67%',{tol:0.0051}),
+  mqN('Write 1/40 as a decimal.','0.025','1 ÷ 40'),
+  mqN('Write 1/40 as a percentage.','2.5%','0.025 × 100'),
+  mqN('Write 1205/10000 as a decimal.','0.1205','1205 ÷ 10000'),
+  mqN('Write 1205/10000 as a fraction in simplest form.','241/2000','÷5 → 241/2000',{s:1,fr:1})])
+)},
+{id:'mdl',ic:'💻',t:'نماذج اختبار Moodle التجريبية',d:'أسئلة على نمط اختبار Moodle: صح/خطأ، اختيار، إجابات قصيرة، ومطابقة التعريفات.',q:[].concat(
+ mqG('Moodle model 1',[
+  mqN('1⅓ + 7/10 − 4/15 = ?\n(as a mixed number or a fraction)','53/30','40/30 + 21/30 − 8/30 = 53/30 = 1 23/30'),
+  mqM('243 m + 2.7 km + 312 cm = ?',['3.278 km','2.95 km','345.2 km','557.7 km'],1,'243 m + 2700 m + 3.12 m = 2946.12 m ≈ 2.95 km'),
+  mqM('28, 35, 42, 49, 56 are all multiples of:',['3','7','8','12'],1,'28 = 7×4, 35 = 7×5, 42 = 7×6, 49 = 7×7, 56 = 7×8'),
+  mqT('For the formula d = (u + v)t / 2, when we change the subject to u we get u = 2d/t − v.',true,'2d = (u+v)t → 2d/t = u + v → u = 2d/t − v'),
+  mqM('Which of the following is NOT a prime number?',['13','37','49','67'],2,'49 = 7 × 7')]),
+ mqG('Moodle model 2',[
+  mqM('A hospital has a total capacity of 785 beds. Of these, 285 are reserved for adult men and 350 for adult women. How many beds are reserved for children?',['1420 beds','435 beds','65 beds','150 beds'],3,'785 − 285 − 350 = 150'),
+  mqM('A number increased by 9 is 15. Which translation is correct?',['y + 9 = 15','y + 15 = 9','15 − y = 9','9n + y = 15'],0,'“increased by 9” means + 9.'),
+  mqM('Round 30.09 to 3 significant figures.',['30.01','30.1','30.0','31.0'],1,'Digits 3, 0, 0 | 9 → round up → 30.1'),
+  mqM('20% of 95 = ?',['9','13','19','21'],2,'95 ÷ 5 = 19'),
+  mqT('All prime numbers are odd numbers.',false,'2 is prime and even.'),
+  mqT('The LCM of 3 and 5 is 15.',true,'3 and 5 share no factor → LCM = 3 × 5 = 15'),
+  mqT('The prime factorization of 465 is 3 × 5 × 23.',false,'3 × 5 × 23 = 345. Actually 465 = 3 × 5 × 31.')]),
+ mqG('Moodle model 3',[
+  mqT('(1/4) is greater than 0.3.',false,'1/4 = 0.25 < 0.3'),
+  mqT('The simplest form of the fraction 60/75 is 5/7.',false,'60/75 = 4/5 (÷15)'),
+  mqT('The reciprocal of (−5) is 1/5.',false,'The reciprocal of −5 is −1/5.'),
+  mqT('The sum of (22.82 + 2.2467) correct to two significant figures = 22.06',false,'22.82 + 2.2467 = 25.0667 → 25 (2 s.f.)'),
+  mqT('There are 1000 millilitres in one litre.',true,'')]),
+ mqG('Moodle model 4',[
+  mqT('When the number 305.698 is rounded to two decimal places the result is 305.70',true,'305.698 → 305.70 (the third decimal 8 rounds the 9 up).'),
+  mqN('Masha has two bags, each with the same number of sweets. She eats four sweets and then has 30 sweets left. How many sweets were in each bag to start with?','17','2x − 4 = 30 → 2x = 34 → x = 17'),
+  mqM('What is the correct statement for the expression 4(x − y)?',['The difference of x and y times 4','The product of 4 and y decreased by x','The product of 4 and x decreased by y','The difference of y and 4 times x'],0,'4(x − y) = 4 times the difference of x and y.'),
+  mqT('If a number is a perfect square, then you can find its exact cube root.',false,'e.g. 4 is a perfect square but ∛4 is not exact.'),
+  mqT('The equivalent of 12/48 in percent is 50%.',false,'12/48 = 1/4 = 25%'),
+  mqN('Find the LCM of 64 and 144.','576','64 = 2⁶, 144 = 2⁴×3² → 2⁶ × 3² = 576')]),
+ mqG('Moodle model 5',[
+  mqM('What is x in the algebraic expression 3x³ − 5?',['variable','letter','constant','term'],0,'x is the variable; −5 is the constant; 3x³ is a term.'),
+  mqT('The number 305.608 rounded to two significant figures is 310.00',false,'2 s.f. → 310 (writing 310.00 would show 5 s.f.).'),
+  mqT('A patient is to receive 30 millilitres of a medication. This is also the same as 6 teaspoons (1 tsp = 5 mL).',true,'30 ÷ 5 = 6'),
+  mqN('A blend of tea is made by mixing Lapsang with Assam in the ratio 3 : 5. I have only 600 g of Lapsang. How many grams of Assam do I need to make the blend using all the Lapsang?','1000','600 ÷ 3 = 200 per part → 5 × 200 = 1000 g')]),
+ mqG('Moodle model 6',[
+  mqT('A prime number is a whole number that has two, and only two, factors: 1 and itself.',true,''),
+  mqN('Which number is the HCF of 24 and 40?','8','24 = 2³×3, 40 = 2³×5 → 2³ = 8'),
+  mqM('Pluto is 5 920 000 000 kilometres from the sun. Write this distance in standard form.',['592×10⁷','0.592×10¹⁰','59.2×10⁸','5.92×10⁹'],3,'Standard form: 1 ≤ a < 10 → 5.92 × 10⁹'),
+  mqM('Write 18.45% in its simplest fraction form.',['369/200','369/2000','3.69/200'],1,'18.45/100 = 1845/10000 = 369/2000'),
+  mqM('6.75 is what percent of 45?',['25%','15%','6.67%','20%'],1,'6.75 ÷ 45 = 0.15 = 15%'),
+  mqM('Convert 5⅔ to a decimal and round to 1 d.p.',['5.7','0.56','6.5'],0,'5.6666… → 5.7')]),
+ mqG('Moodle model 7',[
+  mqT('The fraction form of 0.77… (repeating) is 77/100.',false,'0.7777… = 7/9; 0.7272… = 72/99. A repeating decimal is not a fraction over 100.'),
+  mqN('Write 5w − 2k − 2w − 3k + 5w in simplest form.','8w-5k','w terms: 5 − 2 + 5 = 8w; k terms: −2 − 3 = −5k',{ty:'alg',d:'8w − 5k'}),
+  mqM('Find the value of 81^(3/4).',['350','27','18','9'],1,'81^(1/4) = 3 → 3³ = 27'),
+  mqN('A mall has 250 employees. During one week of the COVID pandemic, 14% of the mall’s employees were absent. How many employees went to work?','215','14% of 250 = 35 → 250 − 35 = 215')]),
+ mqG('Moodle model 8',[
+  mqN('Write 2.4666… (6 repeating) as a mixed number.','2 7/15','0.4666… = 7/15 → 2 7/15 (= 37/15)'),
+  mqN('Find the HCF of 21, 28 and 35.','7','All three are multiples of 7.'),
+  mqN('The moon is a sphere with radius 1.74 × 10³ km. Surface area = 4πr². Find the surface area of the Moon in standard form (km²).\n(write it like 3.8×10^7)','3.8046×10^7','4π(1740)² = 38 045 943 ≈ 3.80 × 10⁷',{ty:'sci',tol:0.00501,d:'≈ 3.80 × 10⁷'}),
+  mqN('Jessica measures two line segments: 30 inches and 500 mm. How long are the two together in centimetres? (1 in = 2.54 cm)','126.2','30 × 2.54 = 76.2 cm; 500 mm = 50 cm → 126.2 cm'),
+  mqN('A medication cup contains 22.5 mL of solution. How many tablespoons are in the cup? (1 tbsp = 15 mL)','1.5','22.5 ÷ 15 = 1.5'),
+  mqN('Write 63 521.769 to the nearest hundred.','63500','63 521.769 → hundreds digit 5, next digit 2 → 63 500'),
+  mqN('The ratio of boys to girls in a class is 5 : 7. How many girls are there if the class has 36 students?','21','36 ÷ 12 = 3 per part → 7 × 3 = 21'),
+  mqT('The ratio “5 is to 15” in percent form is 33%.',true,'5/15 = 1/3 = 33.3% ≈ 33%'),
+  mqN('Write the ratio 25 : 35 in its simplest form.','5:7','÷5 → 5 : 7',{ty:'ratio'})]),
+ mqG('Moodle model 9 · Definitions',[
+  mqT('Algebraic expression is any combination of letters and numbers. It can include variables, constants and operating symbols such as plus and minus signs.',true,''),
+  mqT('The number 7 × 10⁷ is the same as 0.0000007.',false,'7 × 10⁷ = 70 000 000. (7 × 10⁻⁷ = 0.0000007)'),
+  mqDef('One of two or more numbers that divides a given number without a remainder.',0),
+  mqDef('A number that can be divided by another number a certain number of times without a remainder.',1),
+  mqDef('Digits that carry meaning contributing to a measurement’s resolution.',2),
+  mqDef('A system for writing very large or very small numbers in an easy way: a × 10ⁿ.',3),
+  mqDef('Shows the relationship between two or more variables and is calculated for a specific purpose.',4),
+  mqDef('Always written in the form ax + b = 0, where a and b are real numbers and x is a variable.',5),
+  mqN('Simplify: 3¹² × 3⁻⁹','27','3¹²⁻⁹ = 3³ = 27'),
+  mqN('Simplify: 7⁶ ÷ 7⁴','49','7⁶⁻⁴ = 7² = 49'),
+  mqN('Solve the equation: 3x + 5 − x = 6x − 15','5','2x + 5 = 6x − 15 → 20 = 4x → x = 5'),
+  mqN('The ratio of nurses to doctors is 20 : 1. If the total number of doctors and nurses is 210, how many doctors are there?','10','210 ÷ 21 = 10')])
+)},
+{id:'trig',ic:'📐',t:'واجب: زوايا الارتفاع والانخفاض',d:'ثلاث مسائل تطبيقية بالنسب المثلثية (sin, cos, tan). استخدم الآلة الحاسبة بوضع Degrees.',q:[
+ mqN('A wheelchair ramp in a hospital is 4.5 m long. How far does it rise from the ground if the angle of elevation of the ramp is 12°? (metres, 2 d.p.)','0.94','opposite = hypotenuse × sin θ = 4.5 × sin 12° = 0.9356… ≈ 0.94 m',{tol:0.0051}),
+ mqN('From a boat, the angle of elevation of the foot of a lighthouse on the edge of a cliff is 34°. If the cliff is 150 m high, how far is the boat from the base of the cliff? (metres, 1 d.p.)','222.4','tan 34° = 150 ÷ d → d = 150 ÷ tan 34° = 222.38… ≈ 222.4 m',{tol:0.051}),
+ mqN('A bird flies from the top of a 10.25 m tall tree, at an angle of depression of 38°, to catch a worm on the ground.\n(a) How far does the bird fly? (metres, 2 d.p.)','16.65','sin 38° = 10.25 ÷ h → h = 10.25 ÷ sin 38° = 16.648… ≈ 16.65 m',{tol:0.0051}),
+ mqN('Same bird and worm. (b) How far was the worm from the base of the tree? (metres, 2 d.p.)','13.12','tan 38° = 10.25 ÷ d → d = 10.25 ÷ tan 38° = 13.119… ≈ 13.12 m',{tol:0.0051})
+]}
+];
+(function(){
+ const sp=(id,parts)=>{const i=MQSETS.findIndex(x=>x.id===id),b=MQSETS[i],out=parts.map(p=>({id:p[0],ic:p[1],t:p[2],d:p[3],q:b.q.filter(x=>p[4].some(g=>x.g.indexOf(g)===0))}));MQSETS.splice.apply(MQSETS,[i,1].concat(out))};
+ sp('q1',[['q1','🧪','كويز 1 ومراجعة كاهوت','أسئلة كويز 1 (اختيار ومسائل) ومراجعة على نمط كاهوت: أعداد، نسب، صيغة قياسية، تحويلات.',['Quiz 1','Revision']],
+  ['sf','🔢','الأرقام المعنوية والتقريب','عدد الأرقام المعنوية، التقريب لأرقام معنوية ولمنازل عشرية، والدقة في الجمع والطرح.',['Significant']],
+  ['pyr','🗂️','ورقة نصفي سابقة','نسب وتناسب، تحويل وحدات، أسس، تحليل للعوامل الأولية، وجدول التحويل بين الكسر والعشري والنسبة.',['Previous']]]);
+ sp('mdl',[['mdl1','💻','نماذج Moodle (١)','صح/خطأ واختيار وإجابات قصيرة: أعداد أولية، تقريب، نسب، صيغ.',['Moodle model 1','Moodle model 2','Moodle model 3','Moodle model 4','Moodle model 5']],
+  ['mdl2','💻','نماذج Moodle (٢)','أسس، نسب، تحويلات، أعداد عشرية دورية، ومطابقة التعريفات.',['Moodle model 6','Moodle model 7','Moodle model 8','Moodle model 9']]]);
+})();
+
+/* ===== Math level 2: interactive quizzes (engine) ===== */
+const MQ={id:'',q:[],i:0,a:[],fin:false,shuf:0,all:0};
+let MQB={};try{MQB=JSON.parse(localStorage.getItem('ochs-mq')||'{}')||{}}catch(e){MQB={}}
+function mqSave(){try{localStorage.setItem('ochs-mq',JSON.stringify(MQB))}catch(e){}}
+const mqSet=id=>MQSETS.find(x=>x.id===id);
+const mqSupM={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+function mqClean(s){s=String(s==null?'':s).replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776)).replace(/٫/g,'.').replace(/[−–—]/g,'-').replace(/[×·⋅∙✕]/g,'*').replace(/÷/g,'/').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/،/g,',').replace(/[“”"']/g,'');
+ s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'^('+m.split('').map(c=>mqSupM[c]).join('')+')');
+ return s.toLowerCase().replace(/\s+/g,' ').trim()}
+function mqGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a}
+const mqUnit=/^%?\s*(?:[a-zµ°²³]{1,8}(?:\^?\(?\d\)?)?(?:\/[a-z]{1,4})?)?\.?$/;
+function mqNum(s0){let s=mqClean(s0);if(!s)return null;
+ s=s.replace(/^(omr|usd|\$)\s*/,'').replace(/^[a-z]\s*=\s*/,'');
+ if(/^-?\d{1,3}( \d{3})+(\.\d+)?$/.test(s))s=s.replace(/ /g,'');
+ if(/^-?\d{1,3}(,\d{3})+(\.\d+)?(?!\d)/.test(s))s=s.replace(/,/g,'');else s=s.replace(/(\d),(\d)/g,'$1.$2');
+ let m,v,rest,fr=0,simp=true;
+ const ok=r=>mqUnit.test(r.trim());
+ m=s.match(/^(-?\d*\.?\d+)\s*[*x]\s*10\s*\^\(?(-?\d+)\)?(.*)$/);
+ if(m&&ok(m[3]))return {v:parseFloat(m[1])*Math.pow(10,+m[2]),sci:1,man:parseFloat(m[1]),ex:+m[2],pct:/%/.test(m[3])};
+ m=s.match(/^(-?\d*\.?\d+)e(-?\d+)(.*)$/);
+ if(m&&ok(m[3]))return {v:parseFloat(m[1])*Math.pow(10,+m[2]),sci:1,man:parseFloat(m[1]),ex:+m[2]};
+ m=s.match(/^(-?)(\d+) (\d+)\/(\d+)(.*)$/);
+ if(m&&ok(m[5])){const d=+m[4];if(!d)return null;return {v:(m[1]?-1:1)*(+m[2]+ +m[3]/d),fr:1,simp:mqGcd(+m[3],d)===1,pct:/%/.test(m[5])}}
+ m=s.match(/^(-?\d*\.?\d+)\s*\/\s*(\d*\.?\d+)(.*)$/);
+ if(m&&ok(m[3])){const d=parseFloat(m[2]);if(!d)return null;return {v:parseFloat(m[1])/d,fr:1,simp:/^-?\d+$/.test(m[1])&&/^\d+$/.test(m[2])&&mqGcd(+m[1],+m[2])===1,pct:/%/.test(m[3])}}
+ m=s.match(/^(-?\d+)\^\(?(-?\d+)\)?(.*)$/);
+ if(m&&ok(m[3]))return {v:Math.pow(+m[1],+m[2]),pow:1};
+ m=s.match(/^(-?\d*\.?\d+)(.*)$/);
+ if(m&&ok(m[2]))return {v:parseFloat(m[1]),pct:/%/.test(m[2])};
+ return null}
+function mqPF(s){s=mqClean(s).replace(/^.*=/,'').replace(/(\d)\s*x\s*(?=\d)/g,'$1*').replace(/\s+/g,'').replace(/\*\*/g,'^');
+ const mp={};const ts=s.split('*');if(!ts.length)return null;
+ for(const t of ts){const m=t.match(/^\(?(\d+)\)?(?:\^\(?(\d+)\)?)?$/);if(!m)return null;const p=+m[1],e=m[2]?+m[2]:1;if(p<2)return null;
+  for(let d=2;d*d<=p;d++)if(p%d===0)return null;mp[p]=(mp[p]||0)+e}
+ return Object.keys(mp).sort((a,b)=>a-b).map(k=>k+'^'+mp[k]).join('*')}
+function mqAlg(s){s=mqClean(s).replace(/[\s*]/g,'').replace(/^[a-z]+=/,'');if(!s)return null;if(!/^[+-]?[0-9a-z.+-]+$/.test(s))return null;
+ const mp={};const re=/([+-]?)([^+-]+)/g;let m,n=0;
+ while((m=re.exec(s))){n++;const t=m[2].match(/^(\d*\.?\d*)([a-z]*)$/);if(!t)return null;const c=(t[1]===''?1:parseFloat(t[1]))*(m[1]==='-'?-1:1),k=t[2].split('').sort().join('');mp[k]=(mp[k]||0)+c}
+ return Object.keys(mp).filter(k=>Math.abs(mp[k])>1e-12).sort().map(k=>mp[k]+k).join('|')||'0'}
+function mqList(s){const a=mqClean(s).replace(/\band\b/g,',').split(/[\s,;]+/).filter(Boolean);if(!a.length)return null;const r=[];for(const x of a){const n=mqNum(x);if(!n||n.pct)return null;r.push(n.v)}return r}
+function mqIneq(s){s=mqClean(s).replace(/\s+/g,'').replace(/=>/g,'>=').replace(/=</g,'<=');let m=s.match(/^([a-z])?(<=|>=|<|>)(-?[\d.\/]+)$/);
+ if(m){const n=mqNum(m[3]);return n?m[2]+'|'+n.v:null}
+ m=s.match(/^(-?[\d.\/]+)(<=|>=|<|>)([a-z])$/);
+ if(m){const n=mqNum(m[1]);if(!n)return null;const f={'<':'>','>':'<','<=':'>=','>=':'<='}[m[2]];return f+'|'+n.v}
+ return null}
+function mqRatio(s){s=mqClean(s).replace(/\s*(:|to)\s*/g,':').replace(/\s+/g,'');const a=s.split(':');if(a.length<2)return null;const r=[];for(const x of a){if(!/^\d+(\.\d+)?$/.test(x))return null;r.push(+x)}return r.join(':')}
+function mqOne(q,u,a){const ty=q.ty||'num',tol=q.tol||0;
+ if(ty==='num'){const x=mqNum(u),y=mqNum(String(a));
+  if(x&&y){if(x.pct&&!y.pct)return false;
+   const fa=/\//.test(mqClean(a));if(!fa&&/\//.test(mqClean(u)))return false;
+   if(q.fr&&!x.fr)return false;if(q.s&&x.fr&&!x.simp)return false;
+   return Math.abs(x.v-y.v)<=Math.max(tol,1e-9*Math.max(1,Math.abs(y.v)))}
+  return mqClean(u).replace(/\s/g,'')===mqClean(a).replace(/\s/g,'')}
+ if(ty==='sci'){const x=mqNum(u),y=mqNum(String(a));if(!x||!y||!x.sci||x.man<1||x.man>=10)return false;
+  return x.ex===y.ex&&Math.abs(x.man-y.man)<=Math.max(tol,1e-9)}
+ if(ty==='pf'){const x=mqPF(u),y=mqPF(String(a));return !!x&&x===y}
+ if(ty==='alg'){const x=mqAlg(u),y=mqAlg(String(a));return !!x&&x===y}
+ if(ty==='set'){const x=mqList(u),y=mqList(String(a));if(!x||!y||x.length!==y.length)return false;
+  if(q.ord)return x.every((v,i)=>Math.abs(v-y[i])<1e-9);
+  const xs=x.slice().sort((p,r)=>p-r),ys=y.slice().sort((p,r)=>p-r);return xs.every((v,i)=>Math.abs(v-ys[i])<1e-9)}
+ if(ty==='ineq'){const x=mqIneq(u),y=mqIneq(String(a));return !!x&&x===y}
+ if(ty==='ratio'){const x=mqRatio(u),y=mqRatio(String(a));return !!x&&x===y}
+ return mqClean(u).replace(/[^a-z0-9\u0600-\u06ff]/g,'')===mqClean(a).replace(/[^a-z0-9\u0600-\u06ff]/g,'')}
+function mqOk(q,u){if(!String(u).trim())return false;return [].concat(q.a).some(a=>{try{return mqOne(q,u,a)}catch(e){return false}})}
+/* ---- UI ---- */
+function mqShow(q){return q.k==='m'?q.o[q.a]:q.k==='t'?(q.a?'صح (True)':'خطأ (False)'):(q.d||[].concat(q.a)[0])}
+function mqTop(){const m=document.getElementById('mqm');if(m&&m.scrollIntoView)m.scrollIntoView({block:'start',behavior:'smooth'})}
+function mqDraw(){const m=document.getElementById('mqm');if(m)m.innerHTML=mqView()}
+function mqStart(shuf,only){const s=mqSet(MQ.id);if(!s)return;let q=only||s.q.slice();
+ if(shuf&&!only){for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=q[i];q[i]=q[j];q[j]=t}}
+ MQ.q=q;MQ.i=0;MQ.a=[];MQ.fin=false;MQ.shuf=shuf;MQ.all=!only;mqDraw();mqTop()}
+function mqAns(j){const q=MQ.q[MQ.i];if(MQ.a[MQ.i])return;MQ.a[MQ.i]={v:j,ok:q.k==='t'?(j===0)===q.a:j===q.a};mqDraw()}
+function mqChk(){const q=MQ.q[MQ.i],el=document.getElementById('mqi');if(MQ.a[MQ.i])return;const v=(el&&el.value||'').trim();if(!v){toast('اكتب إجابتك أولًا');return}
+ MQ.a[MQ.i]={v:v,ok:mqOk(q,v)};mqDraw()}
+function mqGive(){if(MQ.a[MQ.i])return;MQ.a[MQ.i]={v:'',ok:false,sk:1};mqDraw()}
+function mqOv(){const a=MQ.a[MQ.i];if(a&&!a.ok){a.ok=true;a.ov=1;mqDraw()}}
+function mqNext(){if(MQ.i>=MQ.q.length-1){MQ.fin=true;const sc=mqScore(),s=mqSet(MQ.id);if(MQ.all&&s&&s.q.length===MQ.q.length){const b=MQB[MQ.id];if(!b||sc>b[0]||b[1]!==MQ.q.length){MQB[MQ.id]=[sc,MQ.q.length];mqSave()}}mqDraw();mqTop()}else{MQ.i++;mqDraw();mqTop()}}
+function mqScore(){return MQ.a.filter(x=>x&&x.ok).length}
+function mqRetry(){const miss=MQ.q.filter((q,i)=>!(MQ.a[i]&&MQ.a[i].ok));if(miss.length)mqStart(MQ.shuf,miss)}
+function mqTx(t){return esc(t).replace(/\n/g,'<br>')}
+function mqView(){const s=mqSet(MQ.id);if(!s)return '';
+ if(!MQ.q.length){const b=MQB[s.id],gs=[];s.q.forEach(x=>{if(x.g&&gs.indexOf(x.g)<0)gs.push(x.g)});
+  return `<div class="qgc"><p class="qgok">${esc(s.d)}</p><p class="qgn"><b>${s.q.length}</b> سؤالًا${b&&b[1]===s.q.length?` · أفضل نتيجة لك: <b dir="ltr">${b[0]} / ${b[1]}</b>`:''}</p>`
+   +(gs.length>1?`<details class="qgd"><summary>محتوى الاختبار (${gs.length} أقسام)</summary><ul class="qgul" dir="ltr" style="text-align:left">${gs.map(g=>'<li>'+esc(g)+'</li>').join('')}</ul></details>`:'')
+   +`<ul class="qgul"><li>بعد كل سؤال يظهر الحل الصحيح وطريقة الوصول إليه.</li><li>في الأسئلة الكتابية اكتب الجواب بأي صيغة صحيحة: <bdi dir="ltr">3/4</bdi> أو <bdi dir="ltr">0.75</bdi> أو <bdi dir="ltr">75%</bdi> حسب المطلوب، والأس بالرمز <bdi dir="ltr">^</bdi> مثل <bdi dir="ltr">2^4</bdi>، والضرب <bdi dir="ltr">*</bdi> أو <bdi dir="ltr">×</bdi>.</li><li>إن كان جوابك صحيحًا بصيغة لم يتعرّف عليها الاختبار فاضغط «إجابتي صحيحة».</li></ul>`
+   +`<button type="button" class="gqn" onclick="mqStart(0)">▶ ابدأ الاختبار</button><button type="button" class="qgln" onclick="mqStart(1)">🔀 ابدأ بترتيب عشوائي</button></div>`}
+ if(MQ.fin){const L=MQ.q.length,sc=mqScore(),pc=Math.round(sc/L*100),miss=MQ.q.map((q,i)=>[q,MQ.a[i]]).filter(x=>!(x[1]&&x[1].ok));
+  return `<div class="gqr ${pc>=80?'ok':pc>=60?'mid':'no'}"><b dir="ltr">${sc} / ${L}</b><em dir="ltr">${pc}%</em><span>${sc===L?'🏆 ممتاز! علامة كاملة':pc>=80?'👏 رائع':pc>=60?'👍 جيد، راجع الأخطاء':'📚 راجع الدرس وأعد المحاولة'}</span><button type="button" onclick="mqStart(${MQ.shuf})">↺ أعد الاختبار</button></div>`
+   +(miss.length?`<h4 class="gqm">الأسئلة التي أخطأت فيها (${miss.length})</h4>`+miss.map(x=>`<div class="gq gqmiss"><b dir="auto">${mqTx(x[0].q)}</b><p dir="auto">✔ ${esc(mqShow(x[0]))}</p>${x[0].e?`<small class="mqsol" dir="auto">${mqTx(x[0].e)}</small>`:''}</div>`).join('')+`<button type="button" class="gqn" onclick="mqRetry()">🎯 أعد الأسئلة التي أخطأت فيها فقط</button>`:'')
+   +`<p class="gqp"><a href="#mathquiz">← كل اختبارات Math</a></p>`}
+ const L=MQ.q.length,i=MQ.i,q=MQ.q[i],a=MQ.a[i],ans=!!a,last=i===L-1;let body;
+ if(q.k==='n')body=ans?`<div class="mqyo" dir="auto">${a.sk?'— لم تُجب —':'إجابتك: <bdi dir="ltr">'+esc(a.v)+'</bdi>'}</div>`:`<div class="qgfi"><input id="mqi" class="qgin mqin" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتب إجابتك" onkeydown="if(event.key==='Enter')mqChk()"><div class="mqbt"><button type="button" class="gqn" onclick="mqChk()">تحقق</button><button type="button" class="mqsk" onclick="mqGive()">أظهر الحل</button></div></div>`;
+ else{const opts=q.k==='t'?['صح (True)','خطأ (False)']:q.o,long=opts.some(t=>String(t).length>24),cor=q.k==='t'?(q.a?0:1):q.a;
+  body=`<div class="gqo ${q.k==='t'?'qgtf':''}"${long&&q.k!=='t'?' style="grid-template-columns:1fr"':''}>${opts.map((t,j)=>{const cl=!ans?'':(j===cor?'ok':(j===a.v?'no':'dim'));return `<button type="button" class="${cl}" dir="auto" ${ans?'disabled':''} onclick="mqAns(${j})">${esc(t)}</button>`}).join('')}</div>`}
+ const fb=ans?`<p class="gqe ${a.ok?'ok':'no'}">${a.ok?(a.ov?'✔ احتُسبت صحيحة.':'✔ إجابة صحيحة.'):'✖ الإجابة الصحيحة: <bdi dir="auto">'+esc(mqShow(q))+'</bdi>'}</p>`
+  +(q.e?`<div class="qgsrc mqsol" dir="auto">💡 ${mqTx(q.e)}</div>`:'')
+  +(!a.ok&&q.k==='n'&&!a.sk?'<button type="button" class="mqov" onclick="mqOv()">✔ إجابتي صحيحة بصيغة أخرى</button>':'')
+  +`<button type="button" class="gqn" onclick="mqNext()">${last?'عرض النتيجة 🏁':'السؤال التالي ←'}</button>`:'';
+ return `<div class="gqh"><span>السؤال <bdi dir="ltr"><b>${i+1}</b> / ${L}</bdi></span><span class="gqs">✔ ${mqScore()}</span></div><div class="gqbar"><i style="width:${Math.round((i+(ans?1:0))/L*100)}%"></i></div>`
+  +`<div class="gq">${q.g?`<span class="qgk" dir="ltr">${esc(q.g)}</span>`:''}<div class="gqt"><span>${i+1}</span><b dir="auto">${mqTx(q.q)}</b></div>${body}${fb}</div>`
+  +`<p class="gqp"><a href="javascript:mqBack()">إنهاء والعودة</a></p>`}
+function mqBack(){MQ.q=[];MQ.fin=false;mqDraw();mqTop()}
+function mqHub(){return ph('🧮','اختبارات Math التفاعلية','Basic Mathematics · FND 201 · الفصل الثاني')
+ +'<div class="box"><p style="margin:0;line-height:1.9">'+MQSETS.reduce((n,s)=>n+s.q.length,0)+' سؤالًا من نماذج الاختبارات والكويزات وتدريبات المادة، تُصحَّح فورًا مع شرح الحل.</p></div>'
+ +'<div class="grid">'+MQSETS.map(s=>{const b=MQB[s.id],done=b&&b[1]===s.q.length;return `<a class="card" href="#mq-${s.id}"><span class="ic">${s.ic}</span><b>${esc(s.t)}</b><small>${s.q.length} سؤالًا${done?' · ✓ '+b[0]+'/'+b[1]:''}</small></a>`}).join('')+'</div>'
+ +'<p class="note">الأسئلة مكتوبة من أوراق الاختبار والتدريبات المعطاة في المادة. إن رأيت جوابًا غير صحيح فاستخدم زر «أبلغ عن مشكلة» أسفل الصفحة.</p>'}
+function mqPage(id){const s=mqSet(id);MQ.id=id;MQ.q=[];MQ.i=0;MQ.a=[];MQ.fin=false;
+ return ph(s.ic,s.t,s.q.length+' سؤالًا')+'<div id="mqm" class="qg">'+mqView()+'</div><p class="gqp"><a href="#mathquiz">← كل اختبارات Math</a></p>'}
+const MQH=()=>'<h3 class="sec">🧮 اختبارات تفاعلية</h3><div class="grid"><a class="card" href="#mathquiz"><span class="ic">🧮</span><b>اختبارات Math التفاعلية</b><small>'+MQSETS.reduce((n,s)=>n+s.q.length,0)+' سؤالًا مع الحل · نصفي، كويزات، Moodle</small></a></div>';
+
+const MPF=[["Arithmetic Introduction", "الأسبوع 1 · مقدمة في الحساب", "docs/MP-Arithmetic-Introduction.pdf"], ["Types of Number", "الأسبوع 1 · أنواع الأعداد", "docs/MP-Types-of-Number.pdf"], ["Factors, Multiples & Prime", "الأسبوع 1 · العوامل والمضاعفات والأعداد الأولية", "docs/MP-Factors-Multiples-Prime.pdf"], ["Operations on Fractions", "الأسبوعان 2–3 · العمليات على الكسور", "docs/MP-Operations-on-Fractions.pdf"], ["Decimals, Fractions & Percentages", "الأسبوعان 2–3 · العشري والكسر والنسبة المئوية", "docs/MP-Decimals-Fractions-Percentages.pdf"], ["Ratio & Percentage", "الأسبوعان 2–3 · النسبة والتناسب والنسب المئوية", "docs/MP-Ratio-and-Percentage.pdf"], ["Exponents", "الأسبوع 4 · الأسس", "docs/MP-Exponents.pdf"], ["Measurements", "الأسبوع 5 · القياسات وتحويل الوحدات", "docs/MP-Measurements.pdf"], ["Linear Equations", "الأسبوع 6 · المعادلات الخطية", "docs/MP-Linear-Equations.pdf"], ["Simultaneous Linear Equations", "الأسبوعان 6–7 · المعادلات الآنية", "docs/MP-Simultaneous-Equations.pdf"], ["Sectors & Arcs", "الأسبوع 7 · القطاعات والأقواس", "docs/MP-Sectors-and-Arcs.pdf"], ["Angles", "الأسبوع 8 · الزوايا", "docs/MP-Angles.pdf"], ["Angle of Elevation & Depression", "الأسبوع 11 · زاويتا الارتفاع والانخفاض", "docs/MP-Elevation-Depression.pdf"], ["Course Syllabus FND 201", "توصيف المادة · الفصل الثاني 2025-26", "docs/MP-Course-Syllabus-FND201.pdf"]];
+
 /* ===== course syllabus ===== */
 const SYLD={"info": [["Program", "General Foundation Program"], ["Course Title", "English 1"], ["Course Code", "FND101"], ["Level", "1"], ["Contact Hours", "288 hours"], ["Pre-requisite", "Placement Test score 0% – 59.99%"], ["Co-requisite", "None"], ["Target level", "CEFR A2 (minimum)"]], "sched": [["Listening & Speaking (Q: Skills for Success 2)", "6", "72"], ["Reading & Writing (Q: Skills for Success 2)", "10", "120"], ["Grammar (Grammar in Use – Intermediate)", "4", "48"], ["English Vocabulary & Medical Terms", "2", "24"], ["CALL (Computer Assisted Language Learning)", "1", "12"], ["Introductory Units", "1", "12"], ["General Reading", "Self-study", "Moodle"], ["Total", "24", "288"]], "ca": [["Test 1 · Week 5 (Wed & Thu)", "Written", "Listening 20 · Reading 20 · Writing 20 · Grammar 15 · Introductory Units 15"], ["Test 2 · Week 9 (Sun–Wed)", "Oral", "Speaking – Group presentation: 20"], ["Test 3 · Week 10 (Mon–Tue)", "Written + Oral", "Book Review 20 · Vocabulary & Medical Terms: written 30 + oral 20"], ["Formative", "Portfolio", "Vocabulary Log · Reflection Journal · General Reading (3) · CALL · Classwork & homework · Moodle"]], "mid": [["Listening", "25"], ["Grammar", "25"], ["Reading", "25"], ["Writing", "25"]], "fin": [["Listening", "40"], ["Speaking (individual)", "40"], ["Reading", "40"], ["Writing", "40"], ["Grammar", "40"]], "ls": [["1", "Business and Marketing", "Listening for the main idea · Drawing attention to the main idea", "1–2"], ["2", "Psychology", "Cause & effect; take notes · Asking for and giving examples", "3"], ["3", "Social Psychology", "Prediction · Giving advice and making recommendations", "4"], ["Test 1", "Listening (Units 1–3) – 20 marks, written", "", "5"], ["4", "Technology", "Listening for specific information · Asking for and giving clarifications", "5"], ["5", "Sociology", "Listening for reasons and explanations · Expressing opinions", "6"], ["6", "Behavioural Science", "Listening for dates and numbers · Giving instructions", "7–8"], ["Mid Term", "Units 1–5", "", "7"], ["7", "Environmental Science", "Recognising speaker’s attitude · Summarising", "9"], ["Test 2", "Oral speaking – Unit 7, group, 10 minutes", "", "9"], ["8", "Public Health", "Recognising facts and opinions · Participating in a group discussion", "10–11"], ["Revision & Final (oral)", "Individual speaking on general topics (3–5 minutes)", "", "12"], ["Final (written)", "Listening – all units covered", "", "13"]], "rw": [["1", "Marketing", "Identify main ideas · Write a descriptive paragraph", "1–2"], ["2", "Psychology", "Get meaning from context · Brainstorm / write a proposal for business", "2–3"], ["3", "Social Psychology", "Identify supporting details · Support main idea & organise with a rough outline", "4"], ["Test 1", "Reading & Writing (Units 1–3)", "", "5"], ["4", "Technology", "Take notes · Write an opinion paragraph", "5"], ["5", "Business", "Skimming · Unity in paragraph & write a plan for a family business", "6"], ["Mid Term", "Reading & Writing (Units 1–4)", "", "7"], ["6", "Brain Science", "Identify author’s purpose · Write a paragraph describing a process", "7"], ["7", "Environmental Science", "Identify claim and support · Write an opinion paragraph", "8"], ["8", "Summary Writing", "One-paragraph summaries of a textbook section, a newspaper article and a story", "9"], ["Test 3", "Written – Book Review", "", "10"], ["10", "Public Health", "Synthesise information · Write an explanatory paragraph about an illness", "10"], ["9", "Email Writing", "Formal emails", "11"], ["Revision", "", "", "12"], ["Final", "Reading & Writing – all units covered", "", "13"]], "gr": [["80 & 81", "Noun + noun, ’s or of", "80.3, 80.4, 81.3, 81.4", "1"], ["71 (A,B), 72, 73 & 77", "Articles: a / an / the", "71.3, 72.2, 72.4, 73.1, 77.1", "2"], ["82", "Pronouns", "82.2, 82.4", "3"], ["98, 99 (A,B), 105 & 108", "Adjectives", "98.2, 99.1, 105.4, 108.1, 108.2", "4"], ["Test 1", "Units covered from week 1 to 3", "", "5"], ["100", "Adverbs", "100.1, 100.2", "5"], ["121 & 123", "Prepositions", "121.1, 123.3", "6"], ["113", "Conjunctions", "113.2, 113.3", "7"], ["Mid Term", "Units covered till week 6", "", "7"], ["92 (A,B,C) & 94 (A,B,C)", "Relative clauses", "92.2, 92.3, 94.3", "8"], ["2 (A–D), 1 & 4 (A–C)", "Present simple & present continuous", "2.1, 2.4, 1.1, 1.3, 4.3", "9"], ["5, 6 & 18 (A–D)", "Past simple, past continuous, used to", "5.1, 5.3, 6.4, 18.3", "10"], ["20 & 21", "Future: will, shall, be going to", "20.1, 21.3", "11"], ["Revision", "", "", "12"], ["Final", "All the units covered", "", "13"]], "voc": [["1–6", "PEOPLE – self-study (one unit per week)", "1–6"], ["14 & 15", "Jobs & At School and University", "1"], ["27", "Countries and Nationalities", "2"], ["18", "Holidays", "3"], ["16 & 17", "Communications & Your Phone (apps, voicemail, text)", "4"], ["19", "Shops & Shopping", "5"], ["25", "Free Time", "6"], ["10–13", "AT HOME – self-study (Food and Drink, In the Kitchen, In the bedroom & bathroom, In the living room)", "7–10"], ["51 & 52", "Days, Months, Seasons & Time Words", "7"], ["Chapter 1", "Introduction to Medical Terminology", "8–9"], ["Test 3", "Written (all units + Medical Terms Ch.1) and Oral pronunciation (20 words, 1 mark each)", "10"]], "intro": [["1", "Finding Your Way Around a Book", "Parts of a book and their functions, finding information, writing the reference", "1–2 (2 hrs)"], ["2", "Finding Your Way Around a Library", "Library layout, reference section, catalogues & periodicals, Dewey Decimal Classification", "3 (1 hr)"], ["3", "Finding Your Way Around a Monolingual Dictionary", "Dictionary organisation, looking up meaning, usage, spelling and grammar", "4–5 (2 hrs)"], ["Test 1", "Based on the three units", "", "5"]], "art": ["Diseases", "What is a Virus", "Healthy Eating", "Childhood Obesity", "Diseases and Illness", "Eating Disorders", "Focus: What’s Inside", "Got Allergies", "Healthy life expectancy", "Cyberchondria"], "sp": [["Fluency", "6"], ["Vocabulary", "6"], ["Grammatical accuracy", "6"], ["Pronunciation", "6"], ["Overall delivery", "6"], ["Notes", "6"], ["Time limit", "4"]], "links": [["esl-lab.com", "https://www.esl-lab.com/"], ["esolcourses.com – listening", "https://www.esolcourses.com/content/topicsmenu/listening.html"], ["englishpractice.com", "https://www.englishpractice.com/"], ["englishinteractive.net", "https://englishinteractive.net/"], ["englishteststore.net", "https://www.englishteststore.net/"], ["englishexercises.org", "https://www.englishexercises.org/"], ["ego4u.com", "https://www.ego4u.com/"], ["englisch-hilfen.de – grammar exercises", "https://www.englisch-hilfen.de/en/exercises_list/alle_grammar.htm"], ["rong-chang.com – listen", "https://www.rong-chang.com/listen.htm"], ["eslfast.com", "https://www.eslfast.com/robot/"], ["perfect-english-grammar.com – prepositions of place", "https://perfect-english-grammar.com/prepositions-of-place-exercise-1.html"]], "sym": [["frag", "Sentence fragment"], ["SP", "Spelling error"], ["P", "Punctuation error"], ["E", "Poor expression or grammatical error"], ["//", "New paragraph"], ["vt", "Incorrect verb tense"], ["v/f", "Incorrect verb form"], ["L", "Poor layout / presentation"], ["^", "Missing word / letter"], ["TS", "Topic-specific language"], ["√ / √√", "Good idea / very good idea"], ["agr", "Faulty agreement (s-v / p-a / p-t)"], ["run-on", "Run-on sentence"], ["wc", "Error in word choice"], ["Mixed", "Mixed sentence structure"], ["wm", "Word missing"], ["trans", "Faulty or weak transitions"], ["s/pl", "Singular and plural confused"], ["rep", "Unnecessary repetition"], ["passive", "Passive voice"], ["ref", "Faulty or unclear pronoun reference"], ["adj", "Adjective problem"], ["adv", "Adverb problem"], ["coh", "Coherence (topic sentence, supporting details, connectors)"], ["dev", "Development (add details, examples)"], ["mar", "Margins (use generous left and right margins)"], ["prep", "Wrong preposition / collocation"], ["wo", "Word order"]]};
 const SYLPDF='docs/FND101-Course-Syllabus-2026-27.pdf';
@@ -3265,7 +3678,7 @@ function trail(id){const t=[];let c=id;while(c){const r=route(c);if(!r)break;t.u
 function render(){
  const id=location.hash.slice(1)||'home',r=route(id)||route('home'),rid=route(id)?id:'home';
  if(rid!=='quiz')qs=null;
- document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 01-01-2027 · ل٢</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid))+rptHTML(rid);
+ document.getElementById('app').innerHTML=r[2]()+(rid==='home'?'<p class="ver">الإصدار 02-01-2027 · م٢</p>':'')+(['dashboard','edit-news','search','quiz','chat'].includes(rid)?'':blocksHTML(rid))+rptHTML(rid);
  const t=trail(rid),cr=document.getElementById('crumbs');
  cr.className=rid==='home'?'':'on';
  cr.innerHTML=t.map(([k,l],i)=>(i?'<span>›</span>':'')+(i===t.length-1?`<span class="cur">${l}</span>`:`<a href="#${k}">${k==='home'?'🏠 ':''}${l}</a>`)).join('');
